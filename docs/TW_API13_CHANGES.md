@@ -24,38 +24,25 @@ None. The branch is the upstream base unchanged.
 
 Target: `net9.0-windows`, `DalamudPackager` 13.0.0, .NET 9, assemblies from `$DALAMUD_HOME`.
 
-Build: locked restore, then a Release build against `$DALAMUD_HOME` with `-p:TreatWarningsAsErrors=false`. The override is needed because the Taiwan API 13 assemblies mark `IClientState.LocalPlayer` and `IGameObject.DataId` obsolete, and this historical source treats obsolete warnings as errors in Release. No source was changed for those warnings. The exact command line is not recorded.
+Build command, run from the repository root:
 
-Last verified build, 2026-08-08 (date from the Release output timestamps): `Build succeeded.`, 17 warnings, 0 errors.
-
-| Fact | Value |
-| --- | --- |
-| Package | `BossMod/bin/Release/BossMod/latest.zip` |
-| `DalamudApiLevel` | 13 |
-| `AssemblyVersion` | 0.0.0.0 |
-| Package size | 13,876,950 bytes |
-| Package SHA-256 | `b940fa445887b0bc759770be1a05fab00fa323d7eb7eeb4e3415e9b173ccfbef` |
-| Release DLL SHA-256 | `514ddf6437791366f83c827dd5bfdcc0d2abbceff6dda727aa48bd4bfd2d09bb` |
-
-Deploy: 34 Release files copied to `<deployRoot>/BossMod` and hash-verified. The earlier failed `2eb3b71` build had also deployed `Newtonsoft.Json.dll`, which this base does not emit, so it was removed as stale. The deploy folder now holds the same file set as the Release root, without the packager's own `BossMod` subfolder and without a nested `BossMod/BossMod`.
-
-A temporary source-backed harness checked the target framework, the `DalamudPackager` version, the absence of `_inventoryAckHook` and its signature, and the packaged `DalamudApiLevel`. Before the pin it failed as expected:
-
-```text
-AssertionError: Taiwan API13 baseline still contains the mandatory InventoryAck hook whose signature failed at runtime
-RED_REPRO_EXIT=1
+```bash
+dotnet restore BossMod/BossMod.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
+dotnet build BossMod/BossMod.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo -p:TreatWarningsAsErrors=false
 ```
 
-After the pin it passed:
+`-p:TreatWarningsAsErrors=false` is needed because the Taiwan API 13 assemblies mark `IClientState.LocalPlayer` and `IGameObject.DataId` obsolete, and this historical source treats obsolete warnings as errors in Release. No source was changed for those warnings.
 
-```text
-HEAD=f52507c33d013f21d33000d55773ab7d4b6800ec
-AD_HOC_TW_API13_BASELINE_VERIFY=PASS
-PACKAGE_API=13
-ASSEMBLY_VERSION=0.0.0.0
-```
+Last verified build: 2026-11-27, commit `2f55f9118`:
 
-The harness is a focused check, not a test suite, and does not prove that every remaining hard-coded signature resolves in game.
+- `DalamudApiLevel`: 13.
+- `AssemblyVersion`: 0.0.0.0.
+- Package: `BossMod/bin/Release/BossMod/latest.zip`.
+- `latest.zip` SHA-256: `46e37138a263b001bc21ae99e16cfbab0f055de179936665cb70cd13230b18b9`.
+
+This build supersedes the earlier record of 2026-08-08 (`Build succeeded.`, 17 warnings, 0 errors, package SHA-256 `b940fa44…`).
+
+An earlier deploy (date not recorded) copied 34 Release files to `<deployRoot>/BossMod` and hash-verified them. The earlier failed `2eb3b71` build had also deployed `Newtonsoft.Json.dll`, which this base does not emit, so it was removed as stale. The deploy folder then held the same file set as the Release root, without the packager's own `BossMod` subfolder and without a nested `BossMod/BossMod`. It was not redeployed on 2026-11-27. `<deployRoot>` is the machine's plugin collection folder, recorded in the home repo's gitignored `.local/dalamud.json`.
 
 ## Runtime verification
 
