@@ -28,17 +28,17 @@ Build command, run from the repository root:
 
 ```bash
 dotnet restore BossMod/BossMod.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
-dotnet build BossMod/BossMod.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo -p:TreatWarningsAsErrors=false
+dotnet build BossMod/BossMod.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo -p:TreatWarningsAsErrors=false -p:Version=0.0.0.1
 ```
 
 `-p:TreatWarningsAsErrors=false` is needed because the Taiwan API 13 assemblies mark `IClientState.LocalPlayer` and `IGameObject.DataId` obsolete, and this historical source treats obsolete warnings as errors in Release. No source was changed for those warnings.
 
-Last verified build: 2026-11-27, commit `2f55f9118`:
+Last verified build: 2026-11-27, commit `858750c90`:
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 0.0.0.0.
+- `AssemblyVersion`: 0.0.0.1.
 - Package: `BossMod/bin/Release/BossMod/latest.zip`.
-- `latest.zip` SHA-256: `46e37138a263b001bc21ae99e16cfbab0f055de179936665cb70cd13230b18b9`.
+- `latest.zip` SHA-256: `a6c8684098c9a8542a289fb4a2bc6934bc7deef4d116f6119dee46f9262f08fd`.
 
 This build supersedes the earlier record of 2026-08-08 (`Build succeeded.`, 17 warnings, 0 errors, package SHA-256 `b940fa44…`).
 
