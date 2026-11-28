@@ -28,17 +28,17 @@ Build command, run from the repository root:
 
 ```bash
 dotnet restore BossMod/BossMod.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
-dotnet build BossMod/BossMod.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo -p:TreatWarningsAsErrors=false -p:Version=0.0.0.1
+dotnet build BossMod/BossMod.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo -p:TreatWarningsAsErrors=false
 ```
 
 `-p:TreatWarningsAsErrors=false` is needed because the Taiwan API 13 assemblies mark `IClientState.LocalPlayer` and `IGameObject.DataId` obsolete, and this historical source treats obsolete warnings as errors in Release. No source was changed for those warnings.
 
-Last verified build: 2026-11-27, commit `858750c90`:
+Last verified build: 2026-11-29, commit `494ec5968`, through `scripts/build_plugins.py` in the home repo:
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 0.0.0.1.
-- Package: `BossMod/bin/Release/BossMod/latest.zip`.
-- `latest.zip` SHA-256: `a6c8684098c9a8542a289fb4a2bc6934bc7deef4d116f6119dee46f9262f08fd`.
+- `AssemblyVersion`: 0.0.0.0 in the DLL, upstream's own value: awgil/ffxiv_bossmod has no release tag at or before the base (its first, `v0.4.11.3`, is from 2025-12-22). The published manifest says 0.0.0.1 (Taiwan patch 1; see the home repo's `AGENTS.md`, Registry).
+- Package: `.local/packages/ffxiv_bossmod/latest.zip` in the home repo, the build's `BossMod/bin/Release/BossMod/latest.zip` with that manifest version.
+- `latest.zip` SHA-256: `6c0f1316dff4570a70be4f61719e79194e91793b562b22604580683a17691511`.
 
 This build supersedes the earlier record of 2026-08-08 (`Build succeeded.`, 17 warnings, 0 errors, package SHA-256 `b940fa44…`).
 
