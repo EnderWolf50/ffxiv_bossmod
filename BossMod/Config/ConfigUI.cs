@@ -92,12 +92,12 @@ public sealed class ConfigUI : IDisposable
     private void DrawSettings()
     {
         ImGui.SetNextItemWidth(300);
-        if (ImGui.InputTextEx("", "Search for a setting...", ref _searchText))
+        if (ImGui.InputTextEx("", Loc.T("Search for a setting..."), ref _searchText))
             FilterNodes();
 
         ImGui.SameLine();
         using (ImRaii.Disabled(_searchText.Length == 0))
-            if (ImGui.Button("Clear"))
+            if (ImGui.Button(Loc.T("Clear")))
             {
                 _searchText = "";
                 FilterNodes();
@@ -121,7 +121,7 @@ public sealed class ConfigUI : IDisposable
     private IEnumerable<List<string>> WalkNodes(UINode node)
     {
         // if node matches, show all children
-        if (Utils.TextMatch(node.Name, _searchText) || node.Tags.Any(t => Utils.TextMatch(t, _searchText)))
+        if (Utils.TextMatch(Loc.T(node.Name), _searchText) || node.Tags.Any(t => Utils.TextMatch(t, _searchText)))
         {
             yield return [node.Name, "*"];
             yield break;
@@ -134,7 +134,7 @@ public sealed class ConfigUI : IDisposable
             if (props == null)
                 continue;
 
-            if (Utils.TextMatch(props.Label, _searchText) || props.Tags.Any(t => Utils.TextMatch(t, _searchText)))
+            if (Utils.TextMatch(Loc.T(props.Label), _searchText) || props.Tags.Any(t => Utils.TextMatch(t, _searchText)))
                 yield return [node.Name, props.Label];
         }
 
@@ -171,7 +171,7 @@ public sealed class ConfigUI : IDisposable
             var value = field.GetValue(node);
             using (ImRaii.Disabled(disabled))
             {
-                if (DrawProperty(props.Label, props.Tooltip, node, field, value, root, tree, ws))
+                if (DrawProperty(Loc.T(props.Label), props.Tooltip, node, field, value, root, tree, ws))
                 {
                     node.Modified.Fire();
                 }
@@ -198,7 +198,7 @@ public sealed class ConfigUI : IDisposable
 
     private void DrawNodes(List<UINode> nodes)
     {
-        foreach (var n in _tree.Nodes(nodes.Where(n => MatchesFilter(n.Path)), n => new(n.Name)))
+        foreach (var n in _tree.Nodes(nodes.Where(n => MatchesFilter(n.Path)), n => new(Loc.T(n.Name))))
         {
             DrawNode(n.Node, _root, _tree, _ws, props => MatchesFilter([.. n.Path, props.Label]));
             DrawNodes(n.Children);
@@ -405,7 +405,7 @@ public sealed class ConfigUI : IDisposable
             foreach (var n in group.Names)
                 ImGui.TableSetupColumn(n);
             ImGui.TableSetupColumn("----");
-            ImGui.TableSetupColumn("Name");
+            ImGui.TableSetupColumn(Loc.T("Name"));
             ImGui.TableHeadersRow();
 
             var assignments = root.Get<PartyRolesConfig>().SlotsPerAssignment(ws.Party);

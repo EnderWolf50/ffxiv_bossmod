@@ -53,12 +53,12 @@ public class SlashCommandHandler
     public void AddHelp(string prefix, List<string> result, bool forceSimpleWithoutPrefix)
     {
         if (forceSimpleWithoutPrefix)
-            result.Add(SimpleDescription);
+            result.Add(Loc.T(SimpleDescription));
         else if (SimpleDescription.Length > 0)
-            result.Add($"{prefix} → {SimpleDescription}");
+            result.Add($"{prefix} → {Loc.T(SimpleDescription)}");
 
         if (ComplexDescription.Length > 0)
-            result.Add($"{prefix} {ComplexArgsHint} → {ComplexDescription}");
+            result.Add($"{prefix} {ComplexArgsHint} → {Loc.T(ComplexDescription)}");
         foreach (var sub in Subcommands)
             sub.Value.AddHelp($"{prefix} {sub.Key}", result, false);
     }
@@ -83,7 +83,7 @@ public sealed class SlashCommandProvider(ICommandManager commandManager, string 
     public void RegisterAlias(string alias, string prefix)
     {
         var handler = Subcommands[prefix];
-        commandManager.AddHandler(alias, new CommandInfo((cmd, args) => handler.Execute(args)) { HelpMessage = $"alias for {rootCommand} {prefix}" });
+        commandManager.AddHandler(alias, new CommandInfo((cmd, args) => handler.Execute(args)) { HelpMessage = Loc.F("alias for {0} {1}", rootCommand, prefix) });
         _aliases.Add(alias);
     }
 
@@ -92,7 +92,7 @@ public sealed class SlashCommandProvider(ICommandManager commandManager, string 
         Service.Log($"OnCommand: {cmd} {args}");
         if (!Execute(args))
         {
-            Service.ChatGui.PrintError($"Unrecognized slash command: {cmd} {args}");
+            Service.ChatGui.PrintError(Loc.F("Unrecognized slash command: {0} {1}", cmd, args));
             foreach (var h in BuildHelp(false))
                 Service.ChatGui.Print($"* {h}");
         }

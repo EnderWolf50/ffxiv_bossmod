@@ -23,7 +23,7 @@ public class BossModuleMainWindow : UIWindow
         var showZoneModule = ShowZoneModule();
         IsOpen = _mgr.Config.Enable && (_mgr.LoadedModules.Count > 0 || showZoneModule);
         ShowCloseButton = _mgr.ActiveModule != null && !showZoneModule;
-        WindowName = (showZoneModule ? $"Zone module ({_zmm.ActiveModule?.GetType().Name})" : _mgr.ActiveModule != null ? $"Boss module ({_mgr.ActiveModule.GetType().Name})" : "Loaded boss modules") + _windowID;
+        WindowName = (showZoneModule ? Loc.F("Zone module ({0})", _zmm.ActiveModule?.GetType().Name) : _mgr.ActiveModule != null ? Loc.F("Boss module ({0})", _mgr.ActiveModule.GetType().Name) : Loc.T("Loaded boss modules")) + _windowID;
         Flags = ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse;
         if (_mgr.Config.TrishaMode)
             Flags |= ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoBackground;
@@ -89,14 +89,14 @@ public class BossModuleMainWindow : UIWindow
 
     public override void Draw()
     {
-        using (var popup = ImRaii.PopupModal("Radar close behavior##radar_close"))
+        using (var popup = ImRaii.PopupModal(Loc.T("Radar close behavior##radar_close")))
             if (popup)
                 DrawRadarClosePopup();
 
         if (_showClosePopup)
         {
             _showClosePopup = false;
-            ImGui.OpenPopup("Radar close behavior##radar_close");
+            ImGui.OpenPopup(Loc.T("Radar close behavior##radar_close"));
         }
 
         if (ShowZoneModule())
@@ -140,22 +140,22 @@ public class BossModuleMainWindow : UIWindow
 
     private void DrawRadarClosePopup()
     {
-        ImGui.Text("What would you like to do?");
+        ImGui.Text(Loc.T("What would you like to do?"));
 
-        if (ImGui.RadioButton("Hide the radar window", _beh == RadarCloseBehavior.DisableRadar))
+        if (ImGui.RadioButton(Loc.T("Hide the radar window"), _beh == RadarCloseBehavior.DisableRadar))
             _beh = RadarCloseBehavior.DisableRadar;
-        if (ImGui.RadioButton($"Disable the current module (currently: {_mgr.ActiveModule})", _beh == RadarCloseBehavior.DisableActiveModule))
+        if (ImGui.RadioButton(Loc.F("Disable the current module (currently: {0})", _mgr.ActiveModule), _beh == RadarCloseBehavior.DisableActiveModule))
             _beh = RadarCloseBehavior.DisableActiveModule;
-        if (ImGui.RadioButton($"Disable the current category (currently: {_mgr.ActiveModule?.Info?.Category.ToString() ?? "unknown"})", _beh == RadarCloseBehavior.DisableActiveModuleCategory))
+        if (ImGui.RadioButton(Loc.F("Disable the current category (currently: {0})", _mgr.ActiveModule?.Info?.Category.ToString() ?? Loc.T("unknown")), _beh == RadarCloseBehavior.DisableActiveModuleCategory))
             _beh = RadarCloseBehavior.DisableActiveModuleCategory;
 
         ImGui.Dummy(new(0, 15));
 
-        ImGui.Checkbox("Remember my choice", ref _rememberCloseChoice);
+        ImGui.Checkbox(Loc.T("Remember my choice"), ref _rememberCloseChoice);
 
         ImGui.Dummy(new(0, 15));
 
-        if (ImGui.Button("OK"))
+        if (ImGui.Button(Loc.T("OK")))
         {
             if (_rememberCloseChoice)
             {
@@ -168,7 +168,7 @@ public class BossModuleMainWindow : UIWindow
             _rememberCloseChoice = false;
         }
         ImGui.SameLine();
-        if (ImGui.Button("Cancel"))
+        if (ImGui.Button(Loc.T("Cancel")))
         {
             _beh = default;
             _rememberCloseChoice = false;

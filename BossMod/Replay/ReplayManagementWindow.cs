@@ -67,7 +67,7 @@ public class ReplayManagementWindow : UIWindow
 
     public override void Draw()
     {
-        if (ImGui.Button(!IsRecording() ? "Start recording" : "Stop recording"))
+        if (ImGui.Button(!IsRecording() ? Loc.T("Start recording") : Loc.T("Stop recording")))
         {
             if (!IsRecording())
             {
@@ -84,7 +84,7 @@ public class ReplayManagementWindow : UIWindow
         {
             ImGui.InputText("###msg", ref _message, 1024);
             ImGui.SameLine();
-            if (ImGui.Button("Add log marker") && _message.Length > 0)
+            if (ImGui.Button(Loc.T("Add log marker")) && _message.Length > 0)
             {
                 _ws.Execute(new WorldState.OpUserMarker(_message));
                 _message = "";
@@ -92,7 +92,7 @@ public class ReplayManagementWindow : UIWindow
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Open Replay Folder") && _logDir != null)
+        if (ImGui.Button(Loc.T("Open Replay Folder")) && _logDir != null)
             _lastErrorMessage = OpenDirectory(_logDir);
 
         if (_lastErrorMessage.Length > 0)
@@ -113,7 +113,7 @@ public class ReplayManagementWindow : UIWindow
         SetVisible(false);
     }
 
-    private void UpdateTitle() => WindowName = $"Replay recording: {(_recorder != null ? "in progress..." : "idle")}{_windowID}";
+    private void UpdateTitle() => WindowName = Loc.F("Replay recording: {0}{1}", _recorder != null ? Loc.T("in progress...") : Loc.T("idle"), _windowID);
 
     public bool ShouldAutoRecord => _config.AutoRecord && (_config.AutoARR || !Service.Condition[Dalamud.Game.ClientState.Conditions.ConditionFlag.DutyRecorderPlayback]);
 
@@ -235,7 +235,7 @@ public class ReplayManagementWindow : UIWindow
     private string OpenDirectory(DirectoryInfo dir)
     {
         if (!dir.Exists)
-            return $"Directory '{dir}' not found.";
+            return Loc.F("Directory '{0}' not found.", dir);
 
         try
         {
@@ -245,7 +245,7 @@ public class ReplayManagementWindow : UIWindow
         catch (Exception e)
         {
             Service.Log($"Error opening directory {dir}: {e}");
-            return $"Failed to open folder '{dir}', open it manually.";
+            return Loc.F("Failed to open folder '{0}', open it manually.", dir);
         }
     }
 }

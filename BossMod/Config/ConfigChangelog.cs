@@ -30,11 +30,11 @@ class AIMigrationNotice : ChangelogNotice
     public override void Draw()
     {
         var link = "https://github.com/awgil/ffxiv_bossmod/wiki/AI-Migration-guide";
-        ImGui.TextUnformatted("AI is dead, long live AI!");
-        Bullet("AI feature is now deprecated and will be removed in one of the future versions.");
-        Bullet("The replacement is simple and much more flexible and powerful.");
-        Bullet($"See wiki ({link}) for details.");
-        if (ImGui.Button("Open wiki"))
+        ImGui.TextUnformatted(Loc.T("AI is dead, long live AI!"));
+        Bullet(Loc.T("AI feature is now deprecated and will be removed in one of the future versions."));
+        Bullet(Loc.T("The replacement is simple and much more flexible and powerful."));
+        Bullet(Loc.F("See wiki ({0}) for details.", link));
+        if (ImGui.Button(Loc.T("Open wiki")))
         {
             try
             {
@@ -54,9 +54,9 @@ class MultiPresetNotice : ChangelogNotice
 
     public override void Draw()
     {
-        ImGui.TextWrapped("You can now enable multiple presets at once.");
-        Bullet("A new built-in preset has been added - VBM AI. This provides the same functionality as the legacy AI feature. It will try to dodge AOEs and automatically target enemies.");
-        Bullet("The existing /vbm ar commands have unchanged behavior. For example, /vbm ar set <preset> will enable the given preset and disable all others. To use multi-preset functionality, you can use the new subcommands 'activate', 'deactivate', and 'togglemulti'.");
+        ImGui.TextWrapped(Loc.T("You can now enable multiple presets at once."));
+        Bullet(Loc.T("A new built-in preset has been added - VBM AI. This provides the same functionality as the legacy AI feature. It will try to dodge AOEs and automatically target enemies."));
+        Bullet(Loc.T("The existing /vbm ar commands have unchanged behavior. For example, /vbm ar set <preset> will enable the given preset and disable all others. To use multi-preset functionality, you can use the new subcommands 'activate', 'deactivate', and 'togglemulti'."));
     }
 }
 
@@ -66,7 +66,7 @@ class DashSafetyNotice : ChangelogNotice
 
     public override void Draw()
     {
-        ImGui.TextWrapped($"The option \"Try to prevent dashing into AOEs\" is now enabled by default. You can disable it in Settings -> Action Tweaks.");
+        ImGui.TextWrapped(Loc.T("The option \"Try to prevent dashing into AOEs\" is now enabled by default. You can disable it in Settings -> Action Tweaks."));
     }
 }
 
@@ -78,7 +78,7 @@ public class ConfigChangelogWindow : UIWindow
 
     private int StuffCount => Fields.Count + Notices.Count;
 
-    public ConfigChangelogWindow() : base("VBM Changelog", true, new(400, 300))
+    public ConfigChangelogWindow() : base(Loc.T("VBM Changelog"), true, new(400, 300))
     {
         PreviousVersion = GetPreviousPluginVersion();
         Service.Config.AssemblyVersion = GetCurrentPluginVersion();
@@ -99,7 +99,7 @@ public class ConfigChangelogWindow : UIWindow
 
     public override void Draw()
     {
-        ImGui.TextUnformatted($"The following config options have been added since version {PreviousVersion}:");
+        ImGui.TextUnformatted(Loc.F("The following config options have been added since version {0}:", PreviousVersion));
 
         ImGui.Separator();
 
@@ -109,7 +109,7 @@ public class ConfigChangelogWindow : UIWindow
         {
             using var id = ImRaii.PushId($"notice{n.GetType()}");
             n.Draw();
-            if (ImGui.Button("OK"))
+            if (ImGui.Button(Loc.T("OK")))
                 postIteration += () => Acknowledge(n);
 
             ImGui.Separator();
@@ -128,7 +128,7 @@ public class ConfigChangelogWindow : UIWindow
                 if (!string.IsNullOrEmpty(disp?.Tooltip))
                     UIMisc.HelpMarker(disp!.Tooltip);
                 ImGui.SameLine();
-                ImGui.TextUnformatted(disp?.Label ?? "unknown");
+                ImGui.TextUnformatted(disp?.Label ?? Loc.T("unknown"));
                 ImGui.SameLine();
                 if (ImGui.Button("Enable"))
                     postIteration += () => SetOption(f, true);

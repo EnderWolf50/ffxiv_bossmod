@@ -30,7 +30,7 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase db)
         }
         else
         {
-            ImGui.TextUnformatted("Select preset to edit or create a new one.");
+            ImGui.TextUnformatted(Loc.T("Select preset to edit or create a new one."));
         }
     }
 
@@ -44,14 +44,14 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase db)
             return;
         }
 
-        ImGui.OpenPopup("Unsaved modifications"); // TODO: why do i have to do it every frame???
+        ImGui.OpenPopup(Loc.T("Unsaved modifications")); // TODO: why do i have to do it every frame???
         bool modalOpen = true;
-        using var modal = ImRaii.PopupModal("Unsaved modifications", ref modalOpen, ImGuiWindowFlags.AlwaysAutoResize);
+        using var modal = ImRaii.PopupModal(Loc.T("Unsaved modifications"), ref modalOpen, ImGuiWindowFlags.AlwaysAutoResize);
         if (!modal)
             return;
-        ImGui.TextUnformatted($"Currently opened preset {_selectedPreset?.Preset.Name} has unsaved modifications.");
-        ImGui.TextUnformatted("To select a new preset, you need to either save or discard them.");
-        ImGui.TextUnformatted("How do you want to proceed?");
+        ImGui.TextUnformatted(Loc.F("Currently opened preset {0} has unsaved modifications.", _selectedPreset?.Preset.Name));
+        ImGui.TextUnformatted(Loc.T("To select a new preset, you need to either save or discard them."));
+        ImGui.TextUnformatted(Loc.T("How do you want to proceed?"));
         if (DrawSaveCurrentPresetButton())
         {
             SaveCurrentPreset();
@@ -64,12 +64,12 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase db)
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (ImGui.Button("Discard"))
+        if (ImGui.Button(Loc.T("Discard")))
         {
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (ImGui.Button("Cancel") || !modalOpen)
+        if (ImGui.Button(Loc.T("Cancel")) || !modalOpen)
         {
             _pendingSelectPresetIndex = -1;
         }
@@ -92,7 +92,7 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase db)
         ImGui.SameLine();
 
         ImGui.SetNextItemWidth(200);
-        using (var combo = ImRaii.Combo("Preset", _selectedPreset == null ? "" : _selectedPresetIndex < 0 ? "<new>" : (_selectedPresetDefault ? db.DefaultPresets : db.UserPresets)[_selectedPresetIndex].Name))
+        using (var combo = ImRaii.Combo(Loc.T("Preset"), _selectedPreset == null ? "" : _selectedPresetIndex < 0 ? Loc.T("<new>") : (_selectedPresetDefault ? db.DefaultPresets : db.UserPresets)[_selectedPresetIndex].Name))
         {
             if (combo)
             {

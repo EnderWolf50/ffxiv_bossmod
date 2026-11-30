@@ -10,7 +10,7 @@ public class BossModuleConfigWindow : UIWindow
     private readonly UITree _tree = new();
     private readonly UITabs _tabs = new();
 
-    public BossModuleConfigWindow(BossModuleRegistry.Info info, WorldState ws) : base($"{info.ModuleType.Name} config", true, new(1200, 800))
+    public BossModuleConfigWindow(BossModuleRegistry.Info info, WorldState ws) : base(Loc.F("{0} config", info.ModuleType.Name), true, new(1200, 800))
     {
         _node = info.ConfigType != null ? Service.Config.Get<ConfigNode>(info.ConfigType) : null;
         _ws = ws;
@@ -25,7 +25,7 @@ public class BossModuleConfigWindow : UIWindow
         if (_node != null)
             ConfigUI.DrawNode(_node, Service.Config, _tree, _ws);
         else
-            ImGui.TextUnformatted("This module does not expose any configuration");
+            ImGui.TextUnformatted(Loc.T("This module does not expose any configuration"));
     }
 
     private void DrawPartyRolesAssignmentsTab()

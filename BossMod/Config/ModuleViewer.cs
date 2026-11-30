@@ -137,7 +137,7 @@ public sealed class ModuleViewer : IDisposable
     private void DrawFilters()
     {
         ImGui.AlignTextToFramePadding();
-        ImGui.Text("Search:");
+        ImGui.Text(Loc.T("Search:"));
         ImGui.SameLine();
         ImGui.SetNextItemWidth(-1);
         DrawSearchBar();
@@ -152,7 +152,7 @@ public sealed class ModuleViewer : IDisposable
 
     private void DrawFiltersTable(string label, System.Action drawTable)
     {
-        ImGui.TextUnformatted(label);
+        ImGui.TextUnformatted(Loc.T(label));
         ImGui.Separator();
         using var _ = ImRaii.Table(label, 2, ImGuiTableFlags.SizingStretchProp);
         ImGui.TableSetupColumn("icon", ImGuiTableColumnFlags.WidthFixed, _iconSize.X);
@@ -161,12 +161,12 @@ public sealed class ModuleViewer : IDisposable
 
     private void DrawSearchBar()
     {
-        ImGui.InputTextWithHint("##search", "e.g. \"Ultimate\"", ref _searchText, 100, ImGuiInputTextFlags.CallbackCompletion);
+        ImGui.InputTextWithHint("##search", Loc.T("e.g. \"Ultimate\""), ref _searchText, 100, ImGuiInputTextFlags.CallbackCompletion);
 
         if (ImGui.IsItemHovered() && !ImGui.IsItemFocused())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Type here to search for any specific instance by its respective title.");
+            ImGui.Text(Loc.T("Type here to search for any specific instance by its respective title."));
             ImGui.EndTooltip();
         }
     }
@@ -187,11 +187,11 @@ public sealed class ModuleViewer : IDisposable
                 shiftRmb: () => ToggleFocus(ref _filterExpansions, bit),
                 context: () =>
                 {
-                    if (ImGui.MenuItem($"Hide expansion", "LMB", selected: _filterExpansions[bit]))
+                    if (ImGui.MenuItem(Loc.T("Hide expansion"), Loc.T("LMB"), selected: _filterExpansions[bit]))
                         _filterExpansions.Toggle(bit);
 
                     var isFocused = _filterExpansions == ~BitMask.Build(bit);
-                    if (ImGui.MenuItem($"Hide other expansions", "Shift + RMB", selected: isFocused))
+                    if (ImGui.MenuItem(Loc.T("Hide other expansions"), Loc.T("Shift + RMB"), selected: isFocused))
                         ToggleFocus(ref _filterExpansions, bit);
                 }
             );
@@ -218,16 +218,16 @@ public sealed class ModuleViewer : IDisposable
                 shiftRmb: () => ToggleFocus(ref _filterCategories, bit),
                 context: () =>
                 {
-                    if (ImGui.MenuItem($"Hide category", "LMB", selected: _filterCategories[bit]))
+                    if (ImGui.MenuItem(Loc.T("Hide category"), Loc.T("LMB"), selected: _filterCategories[bit]))
                         _filterCategories.Toggle(bit);
 
                     var isFocused = _filterCategories == ~BitMask.Build(bit);
-                    if (ImGui.MenuItem($"Hide other categories", "Shift + RMB", selected: isFocused))
+                    if (ImGui.MenuItem(Loc.T("Hide other categories"), Loc.T("Shift + RMB"), selected: isFocused))
                         ToggleFocus(ref _filterCategories, bit);
 
                     ImGui.Separator();
 
-                    if (ImGui.MenuItem("Disable all modules in this category", "", isDisabledCategory))
+                    if (ImGui.MenuItem(Loc.T("Disable all modules in this category"), "", isDisabledCategory))
                     {
                         modified = true;
                         if (isDisabledCategory)
@@ -291,7 +291,7 @@ public sealed class ModuleViewer : IDisposable
         }
 
         if (ImGui.IsItemHovered() && disabled)
-            ImGui.SetTooltip("All modules in this category are disabled. Individual module settings are ignored.");
+            ImGui.SetTooltip(Loc.T("All modules in this category are disabled. Individual module settings are ignored."));
         if (ImGui.IsItemClicked())
             click?.Invoke();
         if (ImGui.IsItemClicked(ImGuiMouseButton.Right) && shift)
@@ -404,10 +404,10 @@ public sealed class ModuleViewer : IDisposable
                 groupId |= module.GroupID;
                 var mcRow = Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value;
                 var mcSort = uint.Parse(mcRow.ShortCode.ToString().AsSpan(3), CultureInfo.InvariantCulture); // 'aozNNN'
-                var mcName = $"Stage {mcSort}: {FixCase(mcRow.Name)}";
+                var mcName = Loc.F("Stage {0}: {1}", mcSort, FixCase(mcRow.Name));
                 return (new(mcName, groupId, mcSort), new(module, BNpcName(module.NameID), module.SortOrder));
             case BossModuleInfo.GroupType.RemovedUnreal:
-                return (new("Removed Content", groupId, groupId), new(module, BNpcName(module.NameID), module.SortOrder));
+                return (new(Loc.T("Removed Content"), groupId, groupId), new(module, BNpcName(module.NameID), module.SortOrder));
             case BossModuleInfo.GroupType.Quest:
                 var questRow = Service.LuminaRow<Quest>(module.GroupID)!.Value;
                 groupId |= questRow.JournalGenre.RowId;
@@ -415,35 +415,35 @@ public sealed class ModuleViewer : IDisposable
                 return (new(questCategoryName, groupId, groupId), new(module, $"{questRow.Name}: {BNpcName(module.NameID)}", module.SortOrder));
             case BossModuleInfo.GroupType.Fate:
                 var fateRow = Service.LuminaRow<Fate>(module.GroupID)!.Value;
-                return (new($"{module.Expansion.ShortName()} FATE", groupId, groupId, _iconFATE), new(module, $"{fateRow.Name}: {BNpcName(module.NameID)}", module.SortOrder));
+                return (new(Loc.F("{0} FATE", module.Expansion.ShortName()), groupId, groupId, _iconFATE), new(module, $"{fateRow.Name}: {BNpcName(module.NameID)}", module.SortOrder));
             case BossModuleInfo.GroupType.Hunt:
                 groupId |= module.GroupID;
-                return (new($"{module.Expansion.ShortName()} Hunt {(BossModuleInfo.HuntRank)module.GroupID}", groupId, groupId, _iconHunt), new(module, BNpcName(module.NameID), module.SortOrder));
+                return (new(Loc.F("{0} Hunt {1}", module.Expansion.ShortName(), (BossModuleInfo.HuntRank)module.GroupID), groupId, groupId, _iconHunt), new(module, BNpcName(module.NameID), module.SortOrder));
             case BossModuleInfo.GroupType.BozjaCE:
                 groupId |= module.GroupID;
-                var ceName = $"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} CE";
+                var ceName = Loc.F("{0} CE", FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name));
                 return (new(ceName, groupId, groupId), new(module, Service.LuminaRow<DynamicEvent>(module.NameID)!.Value.Name.ToString(), module.SortOrder));
             case BossModuleInfo.GroupType.BozjaDuel:
                 groupId |= module.GroupID;
-                var duelName = $"{FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name)} Duel";
+                var duelName = Loc.F("{0} Duel", FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name));
                 return (new(duelName, groupId, groupId), new(module, Service.LuminaRow<DynamicEvent>(module.NameID)!.Value.Name.ToString(), module.SortOrder));
             case BossModuleInfo.GroupType.EurekaNM:
                 groupId |= module.GroupID;
                 var nmName = FixCase(Service.LuminaRow<ContentFinderCondition>(module.GroupID)!.Value.Name);
                 return (new(nmName, groupId, groupId), new(module, Service.LuminaRow<Fate>(module.NameID)!.Value.Name.ToString(), module.SortOrder));
             case BossModuleInfo.GroupType.GoldSaucer:
-                return (new("Gold saucer", groupId, groupId), new(module, $"{Service.LuminaRow<GoldSaucerTextData>(module.GroupID)?.Text}: {BNpcName(module.NameID)}", module.SortOrder));
+                return (new(Loc.T("Gold saucer"), groupId, groupId), new(module, $"{Service.LuminaRow<GoldSaucerTextData>(module.GroupID)?.Text}: {BNpcName(module.NameID)}", module.SortOrder));
             default:
-                return (new("Ungrouped", groupId, groupId), new(module, BNpcName(module.NameID), module.SortOrder));
+                return (new(Loc.T("Ungrouped"), groupId, groupId), new(module, BNpcName(module.NameID), module.SortOrder));
         }
     }
 
     private string ModuleHelpText(ModuleInfo info)
     {
         var sb = new StringBuilder();
-        sb.AppendLine(CultureInfo.CurrentCulture, $"Cooldown planning: {(info.Info.PlanLevel > 0 ? $"L{info.Info.PlanLevel}" : "not supported")}");
+        sb.AppendLine(Loc.F("Cooldown planning: {0}", info.Info.PlanLevel > 0 ? $"L{info.Info.PlanLevel}" : Loc.T("not supported")));
         if (info.Info.Contributors.Length > 0)
-            sb.AppendLine(CultureInfo.CurrentCulture, $"Contributors: {info.Info.Contributors}");
+            sb.AppendLine(Loc.F("Contributors: {0}", info.Info.Contributors));
         return sb.ToString();
     }
 
@@ -457,7 +457,7 @@ public sealed class ModuleViewer : IDisposable
         {
             foreach (var plan in plans.Plans)
             {
-                if (ImGui.Selectable($"Edit {cls} '{plan.Name}' ({plan.Guid})"))
+                if (ImGui.Selectable(Loc.F("Edit {0} '{1}' ({2})", cls, plan.Name, plan.Guid)))
                 {
                     UIPlanDatabaseEditor.StartPlanEditor(_planDB, plan);
                 }
@@ -467,7 +467,7 @@ public sealed class ModuleViewer : IDisposable
         var player = _ws.Party.Player();
         if (player != null)
         {
-            if (ImGui.Selectable($"New plan for {player.Class}..."))
+            if (ImGui.Selectable(Loc.F("New plan for {0}...", player.Class)))
             {
                 var plans = mplans.GetOrAdd(player.Class);
                 var plan = new Plan($"New {plans.Plans.Count + 1}", info.ModuleType) { Guid = Guid.NewGuid().ToString(), Class = player.Class, Level = info.PlanLevel };

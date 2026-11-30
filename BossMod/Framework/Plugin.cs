@@ -59,6 +59,7 @@ public sealed class Plugin : IDalamudPlugin
 #endif
 
         dalamud.Create<Service>();
+        Loc.Init(dalamud);
         Service.IsDev = dalamud.IsDev;
         Service.LogHandlerDebug = (string msg) => Service.Logger.Debug(msg);
         Service.LogHandlerVerbose = (string msg) => Service.Logger.Verbose(msg);
@@ -137,6 +138,7 @@ public sealed class Plugin : IDalamudPlugin
         _zonemod.Dispose();
         _bossmod.Dispose();
         ActionDefinitions.Instance.Dispose();
+        Loc.Dispose();
     }
 
     private void RegisterSlashCommands()
@@ -187,7 +189,7 @@ public sealed class Plugin : IDalamudPlugin
             if (preset != null)
                 SetOrToggle(preset, toggle, exclusive);
             else
-                Service.ChatGui.PrintError($"Failed to find preset '{presetName}'");
+                Service.ChatGui.PrintError(Loc.F("Failed to find preset '{0}'", presetName.ToString()));
         }
 
         void ClearByName(ReadOnlySpan<char> presetName)
@@ -199,7 +201,7 @@ public sealed class Plugin : IDalamudPlugin
                 _rotation.Deactivate(preset);
             }
             else
-                Service.ChatGui.PrintError($"Failed to find preset '{presetName}'");
+                Service.ChatGui.PrintError(Loc.F("Failed to find preset '{0}'", presetName.ToString()));
         }
 
         cmd.SetSimpleHandler("toggle autorotation ui", () => _wndRotation.SetVisible(!_wndRotation.IsOpen));
@@ -259,7 +261,7 @@ public sealed class Plugin : IDalamudPlugin
             }
             else
             {
-                Service.ChatGui.PrintError($"[AI] [Follow] Error: can't find {masterString} in our party");
+                Service.ChatGui.PrintError(Loc.F("[AI] [Follow] Error: can't find {0} in our party", masterString.ToString()));
             }
             return true;
         });
@@ -291,13 +293,13 @@ public sealed class Plugin : IDalamudPlugin
 
     private void VbmaiHandler(string _, string __)
     {
-        Service.ChatGui.PrintError("/vbmai: Legacy AI mode is deprecated. Please use /vbm cfg AIConfig (args...) instead. This command will be removed in a future update.");
+        Service.ChatGui.PrintError(Loc.T("/vbmai: Legacy AI mode is deprecated. Please use /vbm cfg AIConfig (args...) instead. This command will be removed in a future update."));
     }
 
     private void OpenConfigUI(string showTab = "")
     {
         _configUI.ShowTab(showTab);
-        _ = new UISimpleWindow("Boss Mod Settings", _configUI.Draw, true, new(300, 300));
+        _ = new UISimpleWindow(Loc.T("Boss Mod Settings"), _configUI.Draw, true, new(300, 300));
     }
 
     private void DrawUI()

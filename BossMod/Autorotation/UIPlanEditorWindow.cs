@@ -11,7 +11,7 @@ public class UIPlanEditorWindow : UIWindow
     private readonly CooldownPlannerColumns _planner;
     private int _selectedPhase;
 
-    public UIPlanEditorWindow(PlanDatabase db, Plan plan, StateMachine sm) : base($"Cooldown planner: {plan.Guid}", true, new(1200, 900))
+    public UIPlanEditorWindow(PlanDatabase db, Plan plan, StateMachine sm) : base(Loc.F("Cooldown planner: {0}", plan.Guid), true, new(1200, 900))
     {
         _db = db;
         _original = plan;

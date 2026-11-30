@@ -60,7 +60,7 @@ sealed class AIManager(RotationModuleManager autorot, ActionManagerEx amex, Move
         }
 
         _controller.Update(player, autorot.Hints, WorldState.CurrentTime);
-        AIStatus = $"AI: {(Behaviour != null ? $"on, {$"master={master?.Name}[{(int)Config.FollowSlot + 1}]"}" : "off")}";
+        AIStatus = Loc.F("AI: {0}", Behaviour != null ? Loc.F("on, {0}", Loc.F("master={0}[{1}]", master?.Name, (int)Config.FollowSlot + 1)) : Loc.T("off"));
         var dist = _controller.NaviTargetPos != null && player != null ? (_controller.NaviTargetPos.Value - player.Position).Length() : 0;
         NaviStatus = $"Navi={_controller.NaviTargetPos?.ToString() ?? "<none>"} (d={dist:f3}, max-cast={MathF.Min(Behaviour?.ForceMovementIn ?? float.MaxValue, 1000):f3})";
     }

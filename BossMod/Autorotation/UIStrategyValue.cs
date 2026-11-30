@@ -18,10 +18,10 @@ public static class UIStrategyValue
     {
         var opt = cfg.Options[value.Option];
         return [
-            $"Option: {opt.UIName}",
-            $"Comment: {value.Comment}",
-            $"Priority: {(float.IsNaN(value.PriorityOverride) ? $"default ({opt.DefaultPriority:f})" : value.PriorityOverride.ToString("f"))}",
-            $"Target: {PreviewTarget(ref value, moduleInfo)}"
+            Loc.F("Option: {0}", opt.UIName),
+            Loc.F("Comment: {0}", value.Comment),
+            Loc.F("Priority: {0}", float.IsNaN(value.PriorityOverride) ? Loc.F("default ({0:f})", opt.DefaultPriority) : value.PriorityOverride.ToString("f")),
+            Loc.F("Target: {0}", PreviewTarget(ref value, moduleInfo))
         ];
     }
 
@@ -44,7 +44,7 @@ public static class UIStrategyValue
     {
         var modified = false;
         modified |= DrawEditorOption(ref value, cfg, level);
-        modified |= ImGui.InputText("Comment", ref value.Comment, 512);
+        modified |= ImGui.InputText(Loc.T("Comment"), ref value.Comment, 512);
         modified |= DrawEditorPriority(ref value);
         modified |= DrawEditorTarget(ref value, cfg.Options[value.Option].SupportedTargets, moduleInfo);
         return modified;
@@ -53,7 +53,7 @@ public static class UIStrategyValue
     public static bool DrawEditorOption(ref StrategyValue value, StrategyConfig cfg, int? level, string label = "Option")
     {
         var modified = false;
-        using (var combo = ImRaii.Combo(label, cfg.Options[value.Option].UIName))
+        using (var combo = ImRaii.Combo(Loc.T(label), cfg.Options[value.Option].UIName))
         {
             if (combo)
             {
@@ -78,7 +78,7 @@ public static class UIStrategyValue
     {
         var modified = false;
         var overridePriority = !float.IsNaN(value.PriorityOverride);
-        if (ImGui.Checkbox("Override priority", ref overridePriority))
+        if (ImGui.Checkbox(Loc.T("Override priority"), ref overridePriority))
         {
             modified = true;
             value.PriorityOverride = overridePriority ? ActionQueue.Priority.Low : float.NaN;
@@ -109,13 +109,13 @@ public static class UIStrategyValue
 
             using var indent = ImRaii.PushIndent();
             ImGui.SetNextItemWidth(100);
-            using (var combo = ImRaii.Combo("###baseline", PriorityBaselines[baselineIndex].Name))
+            using (var combo = ImRaii.Combo("###baseline", Loc.T(PriorityBaselines[baselineIndex].Name)))
             {
                 if (combo)
                 {
                     for (int i = 0; i < PriorityBaselines.Length; ++i)
                     {
-                        if (ImGui.Selectable(PriorityBaselines[i].Name, i == baselineIndex))
+                        if (ImGui.Selectable(Loc.T(PriorityBaselines[i].Name), i == baselineIndex))
                         {
                             modified = true;
                             value.PriorityOverride = PriorityBaselines[i].Value + priorityDelta;
@@ -139,7 +139,7 @@ public static class UIStrategyValue
     public static bool DrawEditorTarget(ref StrategyValue value, ActionTargets supportedTargets, BossModuleRegistry.Info? moduleInfo)
     {
         var modified = false;
-        using (var combo = ImRaii.Combo("Target", value.Target.ToString()))
+        using (var combo = ImRaii.Combo(Loc.T("Target"), value.Target.ToString()))
         {
             if (combo)
             {
@@ -159,19 +159,19 @@ public static class UIStrategyValue
         switch (value.Target)
         {
             case StrategyTarget.PartyByAssignment:
-                modified |= DrawEditorTargetParamCombo<PartyRolesConfig.Assignment>(ref value.TargetParam, "Assignment");
+                modified |= DrawEditorTargetParamCombo<PartyRolesConfig.Assignment>(ref value.TargetParam, Loc.T("Assignment"));
                 break;
             case StrategyTarget.PartyWithLowestHP:
                 if (supportedTargets.HasFlag(ActionTargets.Self))
-                    modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.IncludeSelf, "Allow self", false);
-                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeTanks, "Allow tanks", true);
-                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeHealers, "Allow healers", true);
-                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeMelee, "Allow melee", true);
-                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeRanged, "Allow ranged", true);
-                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeNoPredictedDamage, "Only if more damage is expected", false);
+                    modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.IncludeSelf, Loc.T("Allow self"), false);
+                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeTanks, Loc.T("Allow tanks"), true);
+                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeHealers, Loc.T("Allow healers"), true);
+                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeMelee, Loc.T("Allow melee"), true);
+                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeRanged, Loc.T("Allow ranged"), true);
+                modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeNoPredictedDamage, Loc.T("Only if more damage is expected"), false);
                 break;
             case StrategyTarget.EnemyWithHighestPriority:
-                modified |= DrawEditorTargetParamCombo<StrategyEnemySelection>(ref value.TargetParam, "Criterion");
+                modified |= DrawEditorTargetParamCombo<StrategyEnemySelection>(ref value.TargetParam, Loc.T("Criterion"));
                 break;
             case StrategyTarget.EnemyByOID:
                 if (moduleInfo?.ObjectIDType != null)
@@ -186,7 +186,7 @@ public static class UIStrategyValue
                 break;
             case StrategyTarget.PointWaymark:
                 var wm = (Waymark)value.TargetParam;
-                if (UICombo.Enum("Waymark", ref wm))
+                if (UICombo.Enum(Loc.T("Waymark"), ref wm))
                 {
                     value.TargetParam = (int)wm;
                     modified = true;
@@ -203,10 +203,10 @@ public static class UIStrategyValue
             }
             else
             {
-                modified |= ImGui.DragFloat("Offset", ref value.Offset1, 0.1f, 0, 30);
-                modified |= ImGui.DragFloat("Direction", ref value.Offset2, 1, -180, 180);
+                modified |= ImGui.DragFloat(Loc.T("Offset"), ref value.Offset1, 0.1f, 0, 30);
+                modified |= ImGui.DragFloat(Loc.T("Direction"), ref value.Offset2, 1, -180, 180);
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip($"In degrees; 0 is south, increases CCW (so 90 is E, 180 is N, -90 is W)");
+                    ImGui.SetTooltip(Loc.T("In degrees; 0 is south, increases CCW (so 90 is E, 180 is N, -90 is W)"));
             }
         }
 

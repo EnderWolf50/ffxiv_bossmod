@@ -11,13 +11,13 @@ public static class UIMisc
     {
         var isDisabled = disabled.Any(d => d.disabled);
         using var disable = ImRaii.Disabled(isDisabled);
-        var res = ImGui.Button(label, new(width, 0));
+        var res = ImGui.Button(Loc.T(label), new(width, 0));
         if (isDisabled && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
             using var tooltip = ImRaii.Tooltip();
             foreach (var d in disabled)
                 if (d.disabled)
-                    ImGui.TextUnformatted(d.reason);
+                    ImGui.TextUnformatted(Loc.T(d.reason));
         }
         return res;
     }
@@ -99,7 +99,7 @@ public static class UIMisc
         {
             using var tooltip = ImRaii.Tooltip();
             using var wrap = ImRaii.TextWrapPos(ImGui.GetFontSize() * 35f);
-            ImGui.TextUnformatted(helpText());
+            ImGui.TextUnformatted(Loc.T(helpText()));
         }
     }
     public static void HelpMarker(string helpText, FontAwesomeIcon icon = FontAwesomeIcon.InfoCircle) => HelpMarker(() => helpText, icon);

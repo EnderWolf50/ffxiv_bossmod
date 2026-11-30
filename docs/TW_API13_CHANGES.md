@@ -18,7 +18,7 @@
 
 ## Changes
 
-None. The branch is the upstream base unchanged.
+- Traditional Chinese (Taiwan) interface, framework only (2026-12-01). `BossMod/Loc.cs` (the home repo's catalog template) loads the embedded `BossMod/Localization/zh-TW.json` (448 entries from `docs/zh-TW-inventory.tsv`) and shows it only while Dalamud's `UiLanguage` is `tw`; `Plugin` calls `Loc.Init` after `Service` is created and `Loc.Dispose` on dispose. Literals are wrapped in `Loc.T`/`Loc.F`; `[PropertyDisplay]` and `[ConfigDisplay]` attribute texts stay English in source and are translated where they are drawn (`ConfigUI.DrawNode`/`DrawNodes` and the settings search, `UICombo.EnumString`, `UIMisc.Button`, `UIMisc.HelpMarker`, `UITabs.Draw`, `AboutTab.DrawSection`, `ModuleViewer.DrawFiltersTable`), and slash-command descriptions are translated in `SlashCommandHandler.AddHelp`, so config keys, `/vbm cfg` field names and command tokens are unchanged. Hard-coded: the manifest `Punchline` and `Description` in `BossMod/BossMod.json`. Translated: chat output, command help, `/vbm cfg` output, window titles, the settings tree, the AI window, the autorotation window and preset editor, the cooldown planner's top level, the replay manager, the changelog window and the About tab. Left English for a later round (inventory `P2`, empty `zh`): the encounter modules under `BossMod/Modules/` and `BossMod/QuestBattle/`, the per-job autorotation strategy tables under `BossMod/Autorotation/`, the debug windows and replay analysis views. Translations shared with BossModReborn were copied from its inventory by identical English.
 
 ## Build and package
 
@@ -50,6 +50,7 @@ Confirmed in game: the `2eb3b71` build failed plugin construction with the `KeyN
 
 Pending:
 
+- With Dalamud's language set to `tw` (`LanguageOverride`), open `/vbm` and check that the settings tree, tabs, tooltips, the AI window (`/vbm ai`), the autorotation window (`/vbm ar`) and preset editor, the replay manager (`/vbm r`) and chat messages show Chinese; switch Dalamud to English and check the same windows return to English without a reload.
 - Reload the plugin in the Taiwan client and confirm plugin construction completes.
 - Confirm all remaining mandatory signatures resolve.
 - Exercise boss modules, autorotation, movement and pathfinding, the inventory-dependent behavior this base has, and disposal and reload.

@@ -117,6 +117,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <EmbeddedResource Include="Modules\Global\DeepDungeon\*.json" />
+    <EmbeddedResource Include="Localization\zh-TW.json" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' == 'Release'">

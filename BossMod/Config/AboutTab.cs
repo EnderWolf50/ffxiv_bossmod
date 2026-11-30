@@ -18,7 +18,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
     {
         using var wrap = ImRaii.TextWrapPos(0);
 
-        ImGui.TextUnformatted("Boss Mod (vbm) provides boss fight radar, auto-rotation, cooldown planning, and AI. All of its modules can be toggled individually. Support for it can be found in the Discord server linked at the bottom of this tab.");
+        ImGui.TextUnformatted(Loc.T("Boss Mod (vbm) provides boss fight radar, auto-rotation, cooldown planning, and AI. All of its modules can be toggled individually. Support for it can be found in the Discord server linked at the bottom of this tab."));
         ImGui.Spacing();
         DrawSection("Radar",
         [
@@ -57,22 +57,22 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
             "Useful for creating boss modules, analyzing problems with them, and making CD plans.",
             "When asking for help, make sure to provide a replay! Please note that replays will contain your player name!",
             "Enabled in Settings > Show replay management UI (or enable auto recording).",
-            $"Files are located in '{replayDir}'.",
+            Loc.F("Files are located in '{0}'.", replayDir),
         ]);
         ImGui.Spacing();
         ImGui.Spacing();
 
         using (ImRaii.PushColor(ImGuiCol.Button, DiscordColor.ABGR))
-            if (ImGui.Button("Puni.sh Discord", new(180, 0)))
+            if (ImGui.Button(Loc.T("Puni.sh Discord"), new(180, 0)))
                 _lastErrorMessage = OpenLink("https://discord.gg/Zzrcc8kmvy");
         ImGui.SameLine();
-        if (ImGui.Button("Boss Mod Repository", new(180, 0)))
+        if (ImGui.Button(Loc.T("Boss Mod Repository"), new(180, 0)))
             _lastErrorMessage = OpenLink("https://github.com/awgil/ffxiv_bossmod");
         ImGui.SameLine();
-        if (ImGui.Button("Boss Mod Wiki Tutorials", new(180, 0)))
+        if (ImGui.Button(Loc.T("Boss Mod Wiki Tutorials"), new(180, 0)))
             _lastErrorMessage = OpenLink("https://github.com/awgil/ffxiv_bossmod/wiki");
         ImGui.SameLine();
-        if (ImGui.Button("Open Replay Folder", new(180, 0)) && replayDir != null)
+        if (ImGui.Button(Loc.T("Open Replay Folder"), new(180, 0)) && replayDir != null)
             _lastErrorMessage = OpenDirectory(replayDir);
 
         if (_lastErrorMessage.Length > 0)
@@ -92,7 +92,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
 
         using (ImRaii.PushColor(ImGuiCol.Text, TitleColor.ABGR))
         {
-            ImGui.TextUnformatted(title);
+            ImGui.TextUnformatted(Loc.T(title));
         }
 
         ImGui.Separator();
@@ -101,7 +101,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
         {
             ImGui.Bullet();
             ImGui.SameLine();
-            ImGui.TextUnformatted(point);
+            ImGui.TextUnformatted(Loc.T(point));
         }
     }
 
@@ -115,14 +115,14 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
         catch (Exception e)
         {
             Service.Log($"Error opening link {link}: {e}");
-            return $"Failed to open link '{link}', open it manually in the browser.";
+            return Loc.F("Failed to open link '{0}', open it manually in the browser.", link);
         }
     }
 
     private string OpenDirectory(DirectoryInfo dir)
     {
         if (!dir.Exists)
-            return $"Directory '{dir}' not found.";
+            return Loc.F("Directory '{0}' not found.", dir);
 
         try
         {
@@ -132,7 +132,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
         catch (Exception e)
         {
             Service.Log($"Error opening directory {dir}: {e}");
-            return $"Failed to open folder '{dir}', open it manually.";
+            return Loc.F("Failed to open folder '{0}', open it manually.", dir);
         }
     }
 }

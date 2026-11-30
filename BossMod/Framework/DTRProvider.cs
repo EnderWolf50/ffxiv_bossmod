@@ -25,7 +25,7 @@ internal sealed class DTRProvider : IDisposable
         _ai = ai;
 
         _autorotationEntry.OnClick = _ => _wantOpenPopup = true;
-        _aiEntry.Tooltip = "Left Click => Toggle Enabled, Right Click => Toggle DrawUI";
+        _aiEntry.Tooltip = Loc.T("Left Click => Toggle Enabled, Right Click => Toggle DrawUI");
 
         // FIXME: onClick event should have the mouse flags now
         _aiEntry.OnClick = _ =>
@@ -47,12 +47,12 @@ internal sealed class DTRProvider : IDisposable
     public void Update()
     {
         _autorotationEntry.Shown = _mgr.Config.ShowDTR != AutorotationConfig.DtrStatus.None;
-        var (icon, name) = _mgr.Presets.Count == 0 ? (BitmapFontIcon.SwordSheathed, "Idle") : _mgr.IsForceDisabled ? (BitmapFontIcon.SwordSheathed, "Disabled") : (BitmapFontIcon.SwordUnsheathed, string.Join(", ", _mgr.PresetNames));
+        var (icon, name) = _mgr.Presets.Count == 0 ? (BitmapFontIcon.SwordSheathed, Loc.T("Idle")) : _mgr.IsForceDisabled ? (BitmapFontIcon.SwordSheathed, Loc.T("Disabled")) : (BitmapFontIcon.SwordUnsheathed, string.Join(", ", _mgr.PresetNames));
         Payload prefix = _mgr.Config.ShowDTR == AutorotationConfig.DtrStatus.TextOnly ? new TextPayload("vbm: ") : new IconPayload(icon);
         _autorotationEntry.Text = new SeString(prefix, new TextPayload(name));
 
         _aiEntry.Shown = _aiConfig.ShowDTR;
-        _aiEntry.Text = "AI: " + (_ai.Behaviour == null ? "Off" : "On");
+        _aiEntry.Text = Loc.T("AI: ") + (_ai.Behaviour == null ? Loc.T("Off") : Loc.T("On"));
 
         if (_wantOpenPopup && _mgr.Player != null)
         {
