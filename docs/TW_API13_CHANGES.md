@@ -2,9 +2,9 @@
 
 ## Lineage
 
-- Upstream: <https://github.com/awgil/ffxiv_bossmod> (remote `origin`, default branch `master`).
+- Upstream: <https://github.com/awgil/ffxiv_bossmod> (remote `upstream`, default branch `master`). The fork is remote `origin`.
 - Base: `f52507c33d013f21d33000d55773ab7d4b6800ec`, no tag, committed 2025-10-06 ("Merge branch 'master' of https://github.com/awgil/ffxiv_bossmod").
-- The base is deliberately earlier than upstream's last API 13 revision. That revision is `2eb3b7132ddee2bcb22207d6fb6a317037cf7f42` (2025-12-15), the parent of `837769020` "api 14" (2025-12-16), which moves `DalamudPackager` from 13.0.0 to 14.0.0. `git log f52507c..origin/master -G'Dalamud.NET.Sdk|DalamudApiLevel'` first finds `4fad660f2` "use regular dalamud sdk" (2025-12-17), which switches to `Dalamud.NET.Sdk/14.0.0`.
+- The base is deliberately earlier than upstream's last API 13 revision. That revision is `2eb3b7132ddee2bcb22207d6fb6a317037cf7f42` (2025-12-15), the parent of `837769020` "api 14" (2025-12-16), which moves `DalamudPackager` from 13.0.0 to 14.0.0. `git log f52507c..upstream/master -G'Dalamud.NET.Sdk|DalamudApiLevel'` first finds `4fad660f2` "use regular dalamud sdk" (2025-12-17), which switches to `Dalamud.NET.Sdk/14.0.0`.
 - Why the base is earlier: a build of `2eb3b71` packaged as API 13 but failed during plugin construction on the Taiwan client:
 
 	```text
@@ -14,7 +14,7 @@
 	```
 
 	The signature belongs to the mandatory `InventoryAck` hook that upstream `75f9a969f152a8c1dc03d8e564417ec9eb0327c4` "track inventory" (2025-10-20) added. Its constructor-time `HookFromSignature` call failed `WorldStateGameSync` construction and then the plugin constructor. `DalamudApiLevel = 13` proves plugin API compatibility, not compatibility with the Taiwan `ffxiv_dx11.exe` machine code. No replacement signature was guessed. The base predates the hook, so upstream behavior, modules, and fixes after 2025-10-06 are absent.
-- Compared against: the BossModReborn `7.3.5.0` line, which was previously runtime-validated on the Taiwan client and shares this official BossMod baseline. It served as game-version alignment evidence only. All code and history come from awgil/ffxiv_bossmod.
+- Compared against: the BossModReborn `7.3.5.0` line, which shares this official BossMod baseline, as game-version alignment evidence only. No in-game check of BossModReborn `7.3.5.0` is recorded: the claim that it ran on the Taiwan client came from `cycleapple/RotationSolverReborn`, a different plugin. cycleapple's own BossModReborn fork is on the `7.3.8` line with its own `InventoryAck` fix (see the BossModReborn record). All code and history come from awgil/ffxiv_bossmod.
 
 ## Changes
 
