@@ -3,13 +3,13 @@ id	file	line	state	priority	en	terms	zh	note
 96562c6ded	BossMod/AI/AIBehaviour.cs	232	translate	P1	Disable movement		停用移動	
 b74c7c2268	BossMod/AI/AIConfig.cs	3	translate	P1	AI Configuration		AI 設定	wrapped at use: ConfigUI.DrawNodes tree node
 c5ecc88a16	BossMod/AI/AIConfig.cs	9	translate	P1	Enable AI		啟用 AI	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-aa6841390a	BossMod/AI/AIConfig.cs	9	translate	P1	Disclaimer: AI is very experimental, use at your own risk!		免責聲明：AI 仍非常實驗性，使用風險自負！	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+aa6841390a	BossMod/AI/AIConfig.cs	9	translate	P1	Disclaimer: AI is very experimental, use at your own risk!		免責聲明：AI 仍處於高度實驗階段，使用風險自負！	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 5709feb8f6	BossMod/AI/AIConfig.cs	12	translate	P1	Show in-game UI		顯示遊戲內介面	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 5348ad5b91	BossMod/AI/AIConfig.cs	15	translate	P1	Show AI status in the in-game UI's title bar		在遊戲內介面的標題列顯示 AI 狀態	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 4696a25e63	BossMod/AI/AIConfig.cs	18	translate	P1	Show AI status in the server info bar	server info bar=基本情報列#glossary	在基本情報列顯示 AI 狀態	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 37de6e67f7	BossMod/AI/AIConfig.cs	21	translate	P1	Delay on Movement (seconds)	Movement=移動#Addon:1302:0;Movement=移動動作#Addon:5990:0;Movement=移動方式#Addon:8313:0;Movement=行動方式#Addon:15323:0	移動延遲（秒）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 b60cb97f2b	BossMod/AI/AIConfig.cs	21	translate	P1	Keep this value low! Too high and it won't move in time for some mechanics		請將此值設低！太高會無法及時移動以應對某些機制	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-0e55e0909a	BossMod/AI/AIConfig.cs	26	translate	P1	Follow slot	!Follow=自動跟隨#Addon:70:0	跟隨位置	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+0e55e0909a	BossMod/AI/AIConfig.cs	26	translate	P1	Follow slot	!Follow=自動跟隨#Addon:70:0	依小隊欄位跟隨	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 5ed634bf64	BossMod/AI/AIConfig.cs	29	translate	P1	Disable movement		停用移動	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 5c07dd51de	BossMod/AI/AIConfig.cs	32	translate	P1	Disable auto-target	!Disable Auto-target=關閉自動選取目標#Action:43366:0	停用自動選取目標	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 ec1dfa3988	BossMod/AI/AIConfig.cs	35	translate	P1	Focus target master	Focus Target=焦點目標#Addon:633:0	將跟隨對象設為焦點目標	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
@@ -33,10 +33,10 @@ d36cbc990c	BossMod/AI/AIWindow.cs	54	translate	P1	<unknown>		<未知>
 9d78aed591	BossMod/ActionQueue/ClassShared.cs	5	translate	P1	Cross-class actions	!Cross=十字快速鍵#Addon:7742:0	跨職業技能	wrapped at use: ConfigUI.DrawNodes tree node
 5818b51e9d	BossMod/ActionQueue/ClassShared.cs	8	translate	P1	Align dash actions with camera direction (Lost Swift, Occult Featherfoot, etc)	Lost Swift=失傳敏捷#Item:30907:0;Occult Featherfoot=魔獵步#Action:41600:0	依鏡頭方向施放突進技能（失傳敏捷、魔獵步等）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 808abfe3cc	BossMod/ActionTweaks/ActionTweaksConfig.cs	3	translate	P1	Action Tweaks		技能調整	wrapped at use: ConfigUI.DrawNodes tree node
-1ed1927c18	BossMod/ActionTweaks/ActionTweaksConfig.cs	7	translate	P1	Remove extra lag-induced animation lock delay from instant casts (read tooltip!)	animation lock=動作僵直#glossary	移除瞬發技能因延遲產生的額外動作僵直（請閱讀說明！）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+1ed1927c18	BossMod/ActionTweaks/ActionTweaksConfig.cs	7	translate	P1	Remove extra lag-induced animation lock delay from instant casts (read tooltip!)	animation lock=動作僵直#glossary	移除瞬發技能因網路延遲而增加的動作僵直時間（請查看滑鼠提示！）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 eed6cc3722	BossMod/ActionTweaks/ActionTweaksConfig.cs	7	translate	P1	Do NOT use with XivAlexander or NoClippy - this should automatically disable itself if they are detected, but double check first!	!Double Check=雙將#Action:36979:0	請勿與 XivAlexander 或 NoClippy 同時使用——偵測到它們時應會自動停用，但請先再次確認！	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-08a1c6afa2	BossMod/ActionTweaks/ActionTweaksConfig.cs	10	translate	P1	Animation lock max. simulated delay (read tooltip!)	animation lock=動作僵直#glossary	動作僵直最大模擬延遲（請閱讀說明！）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-04297193a9	BossMod/ActionTweaks/ActionTweaksConfig.cs	10	translate	P1	Configures the maximum simulated delay in milliseconds when using animation lock removal - this is required and cannot be reduced to zero. Setting this to 20ms will enable triple-weaving when using autorotation. The minimum setting to remove triple-weaving is 26ms. The minimum of 20ms has been accepted by FFLogs and should not cause issues with your logs.	animation lock=動作僵直#glossary;weaving=穿插能力技#glossary	以毫秒設定移除動作僵直時的最大模擬延遲——此值為必要，無法降為零。設為 20ms 時，使用 Autorotation 會三重穿插能力技。避免三重穿插能力技的最低設定為 26ms。最低值 20ms 已被 FFLogs 接受，不應對你的 log 造成問題。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+08a1c6afa2	BossMod/ActionTweaks/ActionTweaksConfig.cs	10	translate	P1	Animation lock max. simulated delay (read tooltip!)	animation lock=動作僵直#glossary	動作僵直的最大模擬延遲（請查看滑鼠提示！）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+04297193a9	BossMod/ActionTweaks/ActionTweaksConfig.cs	10	translate	P1	Configures the maximum simulated delay in milliseconds when using animation lock removal - this is required and cannot be reduced to zero. Setting this to 20ms will enable triple-weaving when using autorotation. The minimum setting to remove triple-weaving is 26ms. The minimum of 20ms has been accepted by FFLogs and should not cause issues with your logs.	animation lock=動作僵直#glossary;!weaving=穿插能力技#glossary	設定移除動作僵直時的最大模擬延遲，單位為毫秒。此值必須設定，且無法降為零。設為 20ms 時，Autorotation 可在一個 GCD 內穿插 3 個能力技。要避免這種情況，至少須設為 26ms。FFLogs 已接受 20ms 作為最低值，應不會影響你的戰鬥記錄。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 e37c973269	BossMod/ActionTweaks/ActionTweaksConfig.cs	14	translate	P1	Remove extra framerate-induced cooldown delay		移除因幀率產生的額外冷卻延遲	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 85e84fb56b	BossMod/ActionTweaks/ActionTweaksConfig.cs	14	translate	P1	Dynamically adjusts cooldown and animation locks to ensure queued actions resolve immediately regardless of framerate limitations		動態調整冷卻與動作僵直，確保排入佇列的技能不受幀率限制立即執行	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 09a8621cad	BossMod/ActionTweaks/ActionTweaksConfig.cs	17	translate	P1	Prevent movement while casting		詠唱時防止移動	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
@@ -50,17 +50,17 @@ c44d69fc29	BossMod/ActionTweaks/ActionTweaksConfig.cs	30	translate	P1	LMB + RMB	
 8d10189b49	BossMod/ActionTweaks/ActionTweaksConfig.cs	34	internal-id	-	slidecast			search tag
 4bc2394d33	BossMod/ActionTweaks/ActionTweaksConfig.cs	37	translate	P1	Automatically cancel a cast when target is dead		目標死亡時自動取消詠唱	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 e3b2a20d6c	BossMod/ActionTweaks/ActionTweaksConfig.cs	40	translate	P1	Prevent movement and action execution when pyretic-like mechanics are imminent (set to 0 to disable, otherwise increase threshold depending on your ping).	ping=Ping#glossary	熱病類機制即將生效時防止移動與執行技能（設為 0 停用，否則依你的 Ping 提高門檻）。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-58b5ec95c3	BossMod/ActionTweaks/ActionTweaksConfig.cs	44	translate	P1	Auto misdirection: prevent movement under misdirection if angle between normal movement and misdirected is greater than this threshold (set to 180 to disable).		自動處理方向錯亂：方向錯亂時，若正常移動與錯亂後方向的夾角大於此門檻則防止移動（設為 180 停用）。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+58b5ec95c3	BossMod/ActionTweaks/ActionTweaksConfig.cs	44	translate	P1	Auto misdirection: prevent movement under misdirection if angle between normal movement and misdirected is greater than this threshold (set to 180 to disable).		自動處理精神失常：受到精神失常影響時，若原本的移動方向與受到影響後的方向夾角超過此門檻，就阻止移動（設為 180 可停用）。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 4037ab515a	BossMod/ActionTweaks/ActionTweaksConfig.cs	48	translate	P1	Use actions on mouseover target		對滑鼠指向的目標使用技能	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 a5c615ee08	BossMod/ActionTweaks/ActionTweaksConfig.cs	51	translate	P1	Smart ability targeting		智慧能力技目標選擇	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 1c7264e619	BossMod/ActionTweaks/ActionTweaksConfig.cs	51	translate	P1	If the usual (mouseover/primary) target is not valid for an action, select the next best target automatically (e.g. co-tank for Shirk)		若一般（滑鼠指向／主要）目標對技能無效，自動選擇次佳目標（例如退避選擇另一名坦克）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 bc7f1b48ad	BossMod/ActionTweaks/ActionTweaksConfig.cs	54	translate	P1	Use custom queueing for manually pressed actions		手動按下的技能使用自訂佇列	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-a521f1cf60	BossMod/ActionTweaks/ActionTweaksConfig.cs	54	translate	P1	This setting allows better integration with autorotations and will prevent you from triple-weaving or drifting GCDs if you press a healing ability while autorotation is going on	weaving=穿插能力技#glossary	此設定能與 Autorotation 更好地配合，在 Autorotation 運作中按下治療技能時，可避免三重穿插能力技或使 GCD 延後	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+a521f1cf60	BossMod/ActionTweaks/ActionTweaksConfig.cs	54	translate	P1	This setting allows better integration with autorotations and will prevent you from triple-weaving or drifting GCDs if you press a healing ability while autorotation is going on	!weaving=穿插能力技#glossary	此設定讓手動技能更能與 Autorotation 配合。在 Autorotation 運作時按下治療能力技，這項設定可避免在一個 GCD 內穿插 3 個能力技或使 GCD 延後。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 0f5e59f82b	BossMod/ActionTweaks/ActionTweaksConfig.cs	57	translate	P1	Try to prevent dashing into AOEs		盡量避免突進到 AOE 中	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 9bd3e441b5	BossMod/ActionTweaks/ActionTweaksConfig.cs	57	translate	P1	"Prevent automatic use of targeted dashes (like WAR Onslaught) if they would move you into a dangerous area. May not work as expected in instances that do not have modules.\n\nThis option will also apply to manually pressed dashes if you have ""Use custom queueing for manually pressed actions"" enabled."		若指定目標的突進技能（如戰士的猛攻）會讓你移入危險區域，則防止自動使用。在沒有模組的副本中可能無法如預期運作。\n\n若啟用「手動按下的技能使用自訂佇列」，此選項也會套用到手動按下的突進技能。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 8f9490ff80	BossMod/ActionTweaks/ActionTweaksConfig.cs	57	preserve	-	0.0.0.290			
 c34fee18ab	BossMod/ActionTweaks/ActionTweaksConfig.cs	60	translate	P1	Apply the previous option to all dashes, not just gap closers		將上一個選項套用到所有突進技能，而不只是接近目標的技能	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-6c67599930	BossMod/ActionTweaks/ActionTweaksConfig.cs	60	translate	P1	Includes backdashes (e.g. SAM Yaten), teleports (e.g. NIN Shukuchi), and fixed-length dashes (e.g. DRG Elusive Jump)	Elusive Jump=迴避跳躍#Action:94:0	包含後跳（例如武士的夜天）、瞬移（例如忍者的縮地）及固定距離的突進（例如龍騎士的迴避跳躍）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+6c67599930	BossMod/ActionTweaks/ActionTweaksConfig.cs	60	translate	P1	Includes backdashes (e.g. SAM Yaten), teleports (e.g. NIN Shukuchi), and fixed-length dashes (e.g. DRG Elusive Jump)	Elusive Jump=迴避跳躍#Action:94:0	包含後跳（例如武士的必殺劍・夜天）、瞬移（例如忍者的縮地）及固定距離的突進（例如龍騎士的迴避跳躍）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 9331747c22	BossMod/ActionTweaks/ActionTweaksConfig.cs	63	translate	P1	Automatically manage auto attacks		自動管理自動攻擊	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 962acfc9fc	BossMod/ActionTweaks/ActionTweaksConfig.cs	63	translate	P1	This setting prevents starting autos early during countdown, starts them automatically at pull, when switching targets and when using any actions that don't explicitly cancel autos.	pull=開怪#glossary	此設定可防止戰鬥開始倒數期間提早開始自動攻擊，並在開怪、切換目標及使用任何不會明確取消自動攻擊的技能時自動開始自動攻擊。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 0e332df1d3	BossMod/ActionTweaks/ActionTweaksConfig.cs	66	translate	P1	Automatically dismount to execute actions		自動跳下坐騎以執行技能	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
@@ -81,7 +81,7 @@ e34ea66f85	BossMod/ActionTweaks/ClassActions/DRGConfig.cs	15	translate	P1	Camera
 09a107635a	BossMod/ActionTweaks/ClassActions/DRGConfig.cs	18	translate	P1	Camera-relative, forwards	Camera=靠近玩家#Addon:4044:0;Camera=鏡頭#Addon:6078:0	以鏡頭為準，向前	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 4ba9111768	BossMod/ActionTweaks/ClassActions/DRGConfig.cs	22	translate	P1	Elusive Jump direction	Elusive Jump=迴避跳躍#Action:94:0	迴避跳躍方向	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 a352706a97	BossMod/ActionTweaks/ClassActions/GNBConfig.cs	6	translate	P1	Prevent use of 'Lightning Shot' too early when in pre-pull	Lightning Shot=雷電彈#Action:16143:0;pull=開怪#glossary	開怪前防止過早使用「雷電彈」	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-7678047180	BossMod/ActionTweaks/ClassActions/MCHConfig.cs	6	translate	P1	Pause autorotation while channeling Flamethrower		引導火焰噴射器時暫停 Autorotation	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+7678047180	BossMod/ActionTweaks/ClassActions/MCHConfig.cs	6	translate	P1	Pause autorotation while channeling Flamethrower		持續施放火焰噴射器時暫停 Autorotation	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 3787f72b6d	BossMod/ActionTweaks/ClassActions/PCTConfig.cs	6	translate	P1	Align Smudge with camera direction		依鏡頭方向施放速塗	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 032c09883b	BossMod/ActionTweaks/ClassActions/PLDConfig.cs	6	translate	P1	Prevent use of 'Holy Spirit' too early when in pre-pull	Holy Spirit=聖靈#Action:7384:0;pull=開怪#glossary	開怪前防止過早使用「聖靈」	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 7c7041ca59	BossMod/ActionTweaks/ClassActions/PLDConfig.cs	9	translate	P1	Prevent use of 'Shield Lob' too early when in pre-pull (if Holy Spirit is not unlocked)	Shield Lob=投盾#Action:24:0;pull=開怪#glossary;Holy Spirit=聖靈#Action:7384:0	開怪前防止過早使用「投盾」（若尚未解鎖聖靈）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
@@ -111,7 +111,7 @@ b749850611	BossMod/ActionTweaks/OutOfCombatActionsTweak.cs	10	preserve	-	0.0.0.2
 927e084e9c	BossMod/ActionTweaks/SmartRotationTweak.cs	3	translate	P1	Smart character orientation		智慧角色朝向	wrapped at use: ConfigUI.DrawNodes tree node
 24029e63dd	BossMod/ActionTweaks/SmartRotationTweak.cs	3	preserve	-	0.0.0.229			
 dc40d463f2	BossMod/ActionTweaks/SmartRotationTweak.cs	6	translate	P1	Enable the feature		啟用此功能	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-fa971dde44	BossMod/ActionTweaks/SmartRotationTweak.cs	6	translate	P1	Replace in-game 'auto face target' option with a smarter alternative.\nWhen using an action, changes direction only if target is not in frontal cone.\nDuring cast, keep character facing the target.	Face Target=面向目標#Addon:4891:0	以更聰明的方式取代遊戲內「自動面向目標」選項。\n使用技能時，只在目標不在正面扇形範圍內時才改變方向。\n詠唱期間，讓角色保持面向目標。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+fa971dde44	BossMod/ActionTweaks/SmartRotationTweak.cs	6	translate	P1	Replace in-game 'auto face target' option with a smarter alternative.\nWhen using an action, changes direction only if target is not in frontal cone.\nDuring cast, keep character facing the target.	Face Target=面向目標#Addon:4891:0	以更聰明的方式取代遊戲內「發動技能時轉身面向目標」選項。\n使用技能時，只在目標不在正面扇形範圍內時才改變方向。\n詠唱期間，讓角色保持面向目標。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 60db6bf2dc	BossMod/ActionTweaks/SmartRotationTweak.cs	9	translate	P1	Automatically avoid gazes		自動避開凝視	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 e95fd0985f	BossMod/ActionTweaks/SmartRotationTweak.cs	12	translate	P1	Time before gaze activation to start avoiding		凝視生效前多久開始避開	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 928b088966	BossMod/Autorotation/AutorotationConfig.cs	3	translate	P1	Autorotation		Autorotation	wrapped at use: ConfigUI.DrawNodes tree node
@@ -329,8 +329,8 @@ f9c86ea26f	BossMod/Autorotation/RotationDatabase.cs	14	preserve	-	/presets
 20dffbbd24	BossMod/Autorotation/RotationDatabase.cs	15	preserve	-	/plans			
 a6d736549e	BossMod/Autorotation/RotationModule.cs	5	translate	P1	Work-in-progress - expect it to break a lot (or just be straight broken)		開發中——預期經常出錯（或根本無法運作）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 5b5021c5cb	BossMod/Autorotation/RotationModule.cs	8	translate	P1	Basic - expect the standard rotation to work, but not much more - suitable for leveling or casual content, expect green/blue logs		基本——標準技能循環可運作，但僅止於此——適合練等或休閒內容，預期綠／藍 log	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-cf758ce8f4	BossMod/Autorotation/RotationModule.cs	11	translate	P1	OK - expect to execute reasonable actions in most circumstances, recover from deaths, have basic planning support - suitable for savages, expect blue/purple logs		尚可——多數情況下會執行合理的技能，能從死亡中恢復，具基本規劃支援——適合零式，預期藍／紫 log	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-3126e57b8f	BossMod/Autorotation/RotationModule.cs	14	translate	P1	Good - expect to execute optimal actions in most cases, and planner should cover the remaining situations - suitable for all content, expect purple/orange logs	!Good=高品質#Addon:227:0;!Good=不錯#Addon:11251:0	良好——多數情況下會執行最佳技能，其餘情況由規劃器處理——適合所有內容，預期紫／橙 log	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+cf758ce8f4	BossMod/Autorotation/RotationModule.cs	11	translate	P1	OK - expect to execute reasonable actions in most circumstances, recover from deaths, have basic planning support - suitable for savages, expect blue/purple logs		尚可：多數情況下會使用合適的技能，並能在角色死亡後恢復運作。具備基本規劃支援，適合零式，預期可取得藍／紫 log。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+3126e57b8f	BossMod/Autorotation/RotationModule.cs	14	translate	P1	Good - expect to execute optimal actions in most cases, and planner should cover the remaining situations - suitable for all content, expect purple/orange logs	!Good=高品質#Addon:227:0;!Good=不錯#Addon:11251:0	良好：多數情況下會執行最佳技能，其餘情況應可由規劃器處理。適合所有內容，預期可取得紫／橙 log。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 a7e9ff73f7	BossMod/Autorotation/RotationModule.cs	17	translate	P1	Excellent - expect to be able to get orange/pink logs consistently if you utilize planner correctly	!Excellent=最高品質#Addon:228:0	優秀——若正確使用規劃器，預期能穩定取得橙／粉 log	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 4305f57089	BossMod/Autorotation/RotationModule.cs	25	translate	P1	[1] High-level strategy module. Responsible for targeting and enemy prioritization.		[1] 高階策略模組。負責選擇目標與敵人優先順序。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 49b9ad369f	BossMod/Autorotation/RotationModule.cs	28	translate	P1	[2] Standard rotation/utility module. Responsible for deciding which actions to use and setting up goal zones.		[2] 標準技能循環／輔助模組。負責決定使用哪些技能並設定目標區域。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
@@ -2554,7 +2554,7 @@ c3d7faef0d	BossMod/Autorotation/UIPresetDatabaseEditor.cs	61	translate	P1	Save a
 f6dd64c544	BossMod/Autorotation/UIPresetDatabaseEditor.cs	61	translate	P1	Can't save new preset as copy		無法將新預設集另存複本	wrapped at use: UIMisc.Button
 1779f93322	BossMod/Autorotation/UIPresetDatabaseEditor.cs	67	translate	P1	Discard		捨棄	
 b676ff3e80	BossMod/Autorotation/UIPresetDatabaseEditor.cs	72	translate	P1	Cancel		取消	
-fc6dd3dca8	BossMod/Autorotation/UIPresetDatabaseEditor.cs	82	translate	P1	To start using autorotation, create a *preset*.\nPreset configures rotation *modules* and their *strategies*.\nModule is a piece of code that evaluates game state and fills prioritized list of candidate actions.\nThe autorotation framework selects the highest priority action from the list to execute on next opportunity.\nEach module can be further configured by a set of *strategies*, which customize different aspects of its behaviour.\nFor example, you might want to create a 'single target' and 'aoe' presets, which would use the same modules, but would configure their strategies differently.\nYou could optionally assign keyboard modifiers to each strategy value; such value would only be applied if modifier is held.\nThis allows you, for example, to set up preset so that it delays 2-minute burst if shift is held.	Preset=預設#Addon:14686:0;Preset=預設樣式#Addon:15020:0	要開始使用 Autorotation，請建立 *預設集*。\n預設集用來設定技能循環 *模組* 及其 *策略*。\n模組是一段程式碼，會評估遊戲狀態並填入依優先度排序的候選技能清單。\nAutorotation 框架會從清單中選出優先度最高的技能，在下一個時機執行。\n每個模組都能再透過一組 *策略* 設定，自訂其行為的各個面向。\n例如，你可以建立「單體」與「AOE」兩個預設集，使用相同模組，但設定不同的策略。\n也可以為每個策略值指定鍵盤修飾鍵，該值只在按住修飾鍵時套用。\n例如，可設定預設集在按住 Shift 時延後 2 分鐘爆發。	wrapped at use: UIMisc.HelpMarker
+fc6dd3dca8	BossMod/Autorotation/UIPresetDatabaseEditor.cs	82	translate	P1	To start using autorotation, create a *preset*.\nPreset configures rotation *modules* and their *strategies*.\nModule is a piece of code that evaluates game state and fills prioritized list of candidate actions.\nThe autorotation framework selects the highest priority action from the list to execute on next opportunity.\nEach module can be further configured by a set of *strategies*, which customize different aspects of its behaviour.\nFor example, you might want to create a 'single target' and 'aoe' presets, which would use the same modules, but would configure their strategies differently.\nYou could optionally assign keyboard modifiers to each strategy value; such value would only be applied if modifier is held.\nThis allows you, for example, to set up preset so that it delays 2-minute burst if shift is held.	Preset=預設#Addon:14686:0;Preset=預設樣式#Addon:15020:0	要開始使用 Autorotation，請建立 *預設集*。\n預設集用來設定技能循環 *模組* 及其 *策略*。\n模組是一段程式碼，會評估遊戲狀態並填入依優先度排序的候選技能清單。\nAutorotation 框架會從清單中選出優先度最高的技能，在下一個時機執行。\n每個模組都能再透過一組 *策略* 設定，自訂其行為的各個面向。\n例如，你可以建立「單體」與「AOE」兩個預設集，使用相同模組，但設定不同的策略。\n也可以為每個策略值指定鍵盤修飾鍵，該值只在按住修飾鍵時套用。\n例如，可設定預設集在按住 Shift 時，將每兩分鐘一次的爆發往後延。	wrapped at use: UIMisc.HelpMarker
 9aca5146d0	BossMod/Autorotation/UIPresetDatabaseEditor.cs	95	translate	P1	Preset	Preset=預設#Addon:14686:0;Preset=預設樣式#Addon:15020:0	預設集	
 7702151c22	BossMod/Autorotation/UIPresetDatabaseEditor.cs	95	preserve	-				
 a42ed9d5ef	BossMod/Autorotation/UIPresetDatabaseEditor.cs	95	translate	P1	<new>		<新增>	
@@ -3485,7 +3485,7 @@ f579ae2f36	BossMod/Autorotation/Utility/RoleTankUtility.cs	35	review	-	None			au
 788fd7f78a	BossMod/Autorotation/Utility/RoleTankUtility.cs	36	review	-	Use stance if not already active			autorotation strategy table, later round
 6987472472	BossMod/Autorotation/Utility/RoleTankUtility.cs	37	review	-	Remove			autorotation strategy table, later round
 054dd4f825	BossMod/Autorotation/Utility/RoleTankUtility.cs	37	review	-	Remove stance if active			autorotation strategy table, later round
-2d52175e92	BossMod/BossMod.json	5	hardcoded	P0	Don't fail at raid mechanics anymore		不再在團隊任務機制上失誤	
+2d52175e92	BossMod/BossMod.json	5	hardcoded	P0	Don't fail at raid mechanics anymore		別再解錯大型任務的機制	
 a7019eaed7	BossMod/BossMod.json	6	hardcoded	P0	A bunch of utilities to simplify bosses.		一系列簡化頭目戰的工具。	
 456d48c3f6	BossMod/BossModule/AIHintsBuilder.cs	279	log	-	[AutoHints] Unknown cast type {0} for {1}			
 233dbc5aff	BossMod/BossModule/AIHintsBuilder.cs	341	log	-	[AutoHints] No omen data for {0} '{1}'...			
@@ -3502,10 +3502,10 @@ b0be9179e6	BossMod/BossModule/AIHintsConfig.cs	14	translate	P1	This setting only
 6872247605	BossMod/BossModule/AIHintsConfig.cs	17	translate	P1	Guessed angle for unknown cone AOEs		未知扇形 AOE 的推測角度	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 2c472b8a0b	BossMod/BossModule/AIHintsConfig.cs	17	preserve	-	0.3.0.0			
 9b4bdb6820	BossMod/BossModule/AIHintsConfig.cs	17	translate	P1	This setting only applies when no module is active.		此設定只在沒有啟用中的模組時套用。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-d788d2e68e	BossMod/BossModule/AIHintsConfig.cs	23	translate	P1	Best-effort guess; ignore large untelegraphed circles, which are usually raidwides		盡力推測；忽略沒有預兆的大型圓形，這類通常是全體攻擊	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+d788d2e68e	BossMod/BossModule/AIHintsConfig.cs	23	translate	P1	Best-effort guess; ignore large untelegraphed circles, which are usually raidwides		盡量推測，並忽略沒有範圍提示的大型圓形攻擊，這類攻擊通常是全體攻擊。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 b2f1b67914	BossMod/BossModule/AIHintsConfig.cs	25	translate	P1	Best-effort guess; hint all actions		盡力推測；提示所有技能	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 cfb330b65f	BossMod/BossModule/AIHintsConfig.cs	27	translate	P1	Ignore entirely		完全忽略	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-20f9265dd5	BossMod/BossModule/AIHintsConfig.cs	31	translate	P1	Behavior for actions without AOE indicators	!Behavior=行動方式#Addon:8316:0	沒有 AOE 預兆的技能的處理方式	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+20f9265dd5	BossMod/BossModule/AIHintsConfig.cs	31	translate	P1	Behavior for actions without AOE indicators	!Behavior=行動方式#Addon:8316:0	未顯示 AOE 範圍的技能之處理方式	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 f6ceec296e	BossMod/BossModule/AIHintsConfig.cs	31	preserve	-	0.3.0.0			
 7c299d8656	BossMod/BossModule/AIHintsConfig.cs	31	translate	P1	This setting only applies when no module is active.		此設定只在沒有啟用中的模組時套用。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 e70af96456	BossMod/BossModule/AIHintsConfig.cs	34	translate	P1	Run generic solver for 'Helper'-type actors	solver=求解器#glossary	對「Helper」類型的單位執行通用求解器	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
@@ -3593,7 +3593,7 @@ f9fa3a69cf	BossMod/BossModule/BossModuleConfig.cs	67	translate	P1	Changes the wh
 f432c0fffa	BossMod/BossModule/BossModuleConfig.cs	77	translate	P1	Show waymarks on radar		在雷達上顯示場地標記	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 c6ebf5fdda	BossMod/BossModule/BossModuleConfig.cs	80	translate	P1	Always show all alive party members	!Show All=顯示全部#Addon:555:0;!Show All=顯示所有影子#Addon:4215:0;!Show All=完全顯示#Addon:7823:0;!Show All=全部顯示#Addon:7925:0;!Show All=顯示所有人#Addon:7965:0;!Show All=顯示所有物品#Addon:8900:0;!Show All=全顯示#Addon:13160:0;Party Members=小隊隊員#Addon:960:0;Party Members=小隊#Addon:3992:0;Party Members=隊員介紹#Addon:14946:0;Party Members=允許小隊成員入場#Addon:15345:0	總是顯示所有存活的小隊隊員	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 63cc047703	BossMod/BossModule/BossModuleConfig.cs	83	translate	P1	Allow drawing non-party players on radar		允許在雷達上繪製非小隊成員的玩家	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-2ac4cb9552	BossMod/BossModule/BossModuleConfig.cs	83	translate	P1	This option only affects certain categories of content, like adventuring forays.		此選項只影響特定類別的內容，例如冒險者分隊。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+2ac4cb9552	BossMod/BossModule/BossModuleConfig.cs	83	translate	P1	This option only affects certain categories of content, like adventuring forays.		此選項只影響特定類別的內容，例如特殊地圖探索。	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 7f7f080f1b	BossMod/BossModule/BossModuleConfig.cs	86	translate	P1	Show role-based colors on otherwise uncolored players in the radar		雷達中未上色的玩家依職能顯示顏色	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 fd08a979bb	BossMod/BossModule/BossModuleConfig.cs	89	translate	P1	Always show focus targeted party member	Party Member=小隊#Addon:1228:0;Party Member=小隊隊員#OnlineStatus:37:6	總是顯示設為焦點目標的小隊隊員	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 128f7f9acb	BossMod/BossModule/BossModuleConfig.cs	93	translate	P1	Show text hints in separate window		在獨立視窗顯示文字提示	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
@@ -3758,7 +3758,7 @@ f44999c2f5	BossMod/BossModule/StateMachineWindow.cs	20	translate	P2	Draw unnamed
 4875f8f9e4	BossMod/BossModule/StateMachineWindow.cs	22	translate	P2	Draw raidwide nodes only			framework detail, later round
 b346028cb6	BossMod/BossModule/TriangulationCache.cs	57	review	-	Evict={0}, Reuse={1}, Reqs={2} ({3} unique)	Evict=從室友中除名#Addon:6720:0		framework detail, later round
 3c82d9bcc8	BossMod/BossModule/ZoneModule.cs	26	preserve	-				
-60af382e42	BossMod/BossModule/ZoneModuleConfig.cs	3	translate	P1	Full duty automation	automation=自動化#glossary	完整任務自動化	wrapped at use: ConfigUI.DrawNodes tree node
+60af382e42	BossMod/BossModule/ZoneModuleConfig.cs	3	translate	P1	Full duty automation	!automation=自動化#glossary	全程自動執行任務	wrapped at use: ConfigUI.DrawNodes tree node
 98d52149c9	BossMod/BossModule/ZoneModuleConfig.cs	6	translate	P1	Required maturity for zone modules to be loaded	zone=區域#glossary	載入區域模組所需的成熟度	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 3fc1652fd6	BossMod/BossModule/ZoneModuleConfig.cs	9	translate	P1	Enable automatic execution of quest battles / solo duties	Quest Battles=任務戰鬥#Addon:2274:0	啟用自動執行任務戰鬥／單人任務	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 41b6d57b3f	BossMod/BossModule/ZoneModuleConfig.cs	12	translate	P1	Draw waypoints in game world	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;!World=World#Addon:13634:0;!World=World名#Addon:15833:0	在遊戲世界中繪製路徑點	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
@@ -3879,7 +3879,7 @@ efb78a2a8d	BossMod/Config/AboutTab.cs	42	translate	P1	Replaces autorotations in 
 6355770ecf	BossMod/Config/AboutTab.cs	47	translate	P1	AI		AI	wrapped at use: AboutTab.DrawSection
 8297d86a77	BossMod/Config/AboutTab.cs	49	translate	P1	Automates movement during boss fights.	boss=頭目#glossary	自動化頭目戰中的移動。	wrapped at use: AboutTab.DrawSection
 2c95b319ef	BossMod/Config/AboutTab.cs	50	translate	P1	Automatically moves your character based on safe zones determined by a boss's module, visible on the radar.	boss=頭目#glossary	依照頭目模組判定的安全區域自動移動角色，可在雷達上看到。	wrapped at use: AboutTab.DrawSection
-40d310e9c7	BossMod/Config/AboutTab.cs	51	translate	P1	Should not be used in any group content.		不應在任何團體內容中使用。	wrapped at use: AboutTab.DrawSection
+40d310e9c7	BossMod/Config/AboutTab.cs	51	translate	P1	Should not be used in any group content.		不應在任何組隊內容中使用。	wrapped at use: AboutTab.DrawSection
 b374710817	BossMod/Config/AboutTab.cs	52	translate	P1	Can be hooked by other plugins to automate entire duties.		可供其他插件串接以自動化整個任務。	wrapped at use: AboutTab.DrawSection
 b06a2e58ea	BossMod/Config/AboutTab.cs	55	translate	P1	Replays		回顧記錄	wrapped at use: AboutTab.DrawSection
 060e4302ab	BossMod/Config/AboutTab.cs	57	translate	P1	Useful for creating boss modules, analyzing problems with them, and making CD plans.	boss=頭目#glossary	可用於製作頭目模組、分析模組問題及制定冷卻規劃。	wrapped at use: AboutTab.DrawSection
@@ -3911,7 +3911,7 @@ ca5d0638d1	BossMod/Config/ColorConfig.cs	22	translate	P1	Arena: typical safe for
 22c34248ad	BossMod/Config/ColorConfig.cs	28	translate	P1	Arena: non-enemy important object (untargetable origin of a tether, interactible object, etc)		場地：非敵人的重要物件（無法選取的連線來源、可互動物件等）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 6220bd716f	BossMod/Config/ColorConfig.cs	31	translate	P1	Arena: player character		場地：玩家角色	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 cade153f85	BossMod/Config/ColorConfig.cs	34	translate	P1	Arena: interesting player, important for a mechanic		場地：需注意的玩家，對機制很重要	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-2efdd2150b	BossMod/Config/ColorConfig.cs	37	translate	P1	Arena: vulnerable player, needs special attention		場地：易傷玩家，需特別注意	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+2efdd2150b	BossMod/Config/ColorConfig.cs	37	translate	P1	Arena: vulnerable player, needs special attention		場地：容易受傷的玩家，需特別注意	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 c7cb0cce33	BossMod/Config/ColorConfig.cs	40	translate	P1	Arena: generic/irrelevant player (can be overridden by role-specific colors, depending on settings)		場地：一般／無關玩家（依設定可被職能顏色覆寫）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 f705ce354e	BossMod/Config/ColorConfig.cs	43	translate	P1	Arena: player not in current party/alliance (usually not drawn on map)	!Current Party=小隊成員#Addon:12702:0	場地：不在目前小隊／團隊的玩家（通常不繪製在地圖上）	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 f383c2d7c1	BossMod/Config/ColorConfig.cs	46	translate	P1	Arena: generic/irrelevant tank		場地：一般／無關的防護職業	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
@@ -3935,9 +3935,9 @@ e6450b9bbb	BossMod/Config/ConfigChangelog.cs	36	translate	P1	See wiki ({0}) for 
 cc892ccc73	BossMod/Config/ConfigChangelog.cs	37	translate	P1	Open wiki		開啟 wiki	
 827da48a0b	BossMod/Config/ConfigChangelog.cs	45	log	-	Error opening link: {0}			
 4af060943b	BossMod/Config/ConfigChangelog.cs	57	translate	P1	You can now enable multiple presets at once.		現在可以同時啟用多個預設集。	
-87a1c08408	BossMod/Config/ConfigChangelog.cs	58	translate	P1	A new built-in preset has been added - VBM AI. This provides the same functionality as the legacy AI feature. It will try to dodge AOEs and automatically target enemies.		新增了內建預設集 VBM AI。它提供與舊版 AI 功能相同的功能，會嘗試閃避 AOE 並自動選取敵人為目標。	
+87a1c08408	BossMod/Config/ConfigChangelog.cs	58	translate	P1	A new built-in preset has been added - VBM AI. This provides the same functionality as the legacy AI feature. It will try to dodge AOEs and automatically target enemies.		新增了內建預設集 VBM AI，作用與舊版 AI 相同。它會嘗試閃避 AOE，並自動選取敵人為目標。	
 47405a3152	BossMod/Config/ConfigChangelog.cs	59	translate	P1	The existing /vbm ar commands have unchanged behavior. For example, /vbm ar set <preset> will enable the given preset and disable all others. To use multi-preset functionality, you can use the new subcommands 'activate', 'deactivate', and 'togglemulti'.		現有的 /vbm ar 指令行為不變。例如，/vbm ar set <preset> 會啟用指定的預設集並停用其他所有預設集。若要使用多預設集功能，可使用新的子指令「activate」、「deactivate」與「togglemulti」。	
-dc8b8695bb	BossMod/Config/ConfigChangelog.cs	69	translate	P1	"The option ""Try to prevent dashing into AOEs"" is now enabled by default. You can disable it in Settings -> Action Tweaks."		選項「Try to prevent dashing into AOEs」現在預設為啟用。可在 設定 -> 技能調整 中停用。	
+dc8b8695bb	BossMod/Config/ConfigChangelog.cs	69	translate	P1	"The option ""Try to prevent dashing into AOEs"" is now enabled by default. You can disable it in Settings -> Action Tweaks."		「盡量避免突進到 AOE 中」現在預設為啟用。可在「設定」的「技能調整」中停用此選項。	
 e6d7b4f636	BossMod/Config/ConfigChangelog.cs	81	translate	P0	VBM Changelog		VBM 更新記錄	
 1998f01553	BossMod/Config/ConfigChangelog.cs	102	translate	P1	The following config options have been added since version {0}:		自版本 {0} 以來新增了下列設定選項：	
 acfe5ca4aa	BossMod/Config/ConfigChangelog.cs	110	internal-id	-	notice{0}			
@@ -4117,7 +4117,7 @@ af7625b474	BossMod/Config/ModuleViewer.cs	148	translate	P1	Expansion		資料片	
 bdfd22466d	BossMod/Config/ModuleViewer.cs	149	translate	P1	Category	Category=種類#Addon:612:0;Category=索引#Addon:5490:0;Category=全部條目#Addon:5495:0;Category=範圍#Addon:6624:0;Category=分類#Addon:9075:0;Category=主分類#Addon:13502:0;Category=類別#Addon:14644:0;Category=海島產品分類#Addon:15167:0	類別	wrapped at use: ModuleViewer.DrawFiltersTable
 f331bf9b4c	BossMod/Config/ModuleViewer.cs	158	internal-id	-	icon			table column id
 ec0802e217	BossMod/Config/ModuleViewer.cs	164	preserve	-				
-1a52049458	BossMod/Config/ModuleViewer.cs	164	translate	P1	"e.g. ""Ultimate"""		例如「絕境戰」	
+1a52049458	BossMod/Config/ModuleViewer.cs	164	translate	P1	"e.g. ""Ultimate"""		例如「絕」	
 e37da09049	BossMod/Config/ModuleViewer.cs	169	translate	P1	Type here to search for any specific instance by its respective title.	!instance=分線#glossary	在此輸入副本名稱以搜尋特定副本。	
 ed842af743	BossMod/Config/ModuleViewer.cs	178	internal-id	-	expac_{0}			
 8848217fce	BossMod/Config/ModuleViewer.cs	190	translate	P1	Hide expansion		隱藏資料片	
@@ -4867,7 +4867,7 @@ cc30198556	BossMod/Framework/ActionManagerEx.cs	647	log	-	[AMEx] UAL #{0} {1} @ 
 ca5a93a4aa	BossMod/Framework/Camera.cs	57	preserve	-	world_overlay			
 6e717cd5d8	BossMod/Framework/DTRProvider.cs	17	internal-id	-	vbm-autorotation			DTR entry id
 7c3df31f78	BossMod/Framework/DTRProvider.cs	18	internal-id	-	vbm-ai			DTR entry id
-49f23183b7	BossMod/Framework/DTRProvider.cs	28	translate	P1	Left Click => Toggle Enabled, Right Click => Toggle DrawUI		左鍵點擊 => 切換啟用，右鍵點擊 => 切換 DrawUI	
+49f23183b7	BossMod/Framework/DTRProvider.cs	28	translate	P1	Left Click => Toggle Enabled, Right Click => Toggle DrawUI		按滑鼠左鍵以開啟或關閉 AI，按滑鼠右鍵以顯示或隱藏 AI 介面	
 f2c8db2248	BossMod/Framework/DTRProvider.cs	50	translate	P1	Idle		待命	
 edcbb4b4e5	BossMod/Framework/DTRProvider.cs	50	translate	P1	Disabled		停用	
 d219a9b5e5	BossMod/Framework/DTRProvider.cs	50	preserve	-	, 			
@@ -4993,7 +4993,7 @@ ca05417b74	BossMod/Framework/Plugin.cs	241	preserve	-	<preset>			command token
 a130df2414	BossMod/Framework/Plugin.cs	253	translate	P0	toggle AI mode		切換 AI 模式	command help, wrapped at use: SlashCommandHandler.AddHelp
 ea32bfabbc	BossMod/Framework/Plugin.cs	254	preserve	-	follow			command token
 16d40fae7f	BossMod/Framework/Plugin.cs	254	preserve	-	<name>/slot<N>			command token
-10e4eda371	BossMod/Framework/Plugin.cs	254	translate	P0	enable AI mode and follow party member with specified name or at specified slot	Party Member=小隊#Addon:1228:0;Party Member=小隊隊員#OnlineStatus:37:6	啟用 AI 模式，並跟隨指定名稱或指定位置的小隊隊員	command help, wrapped at use: SlashCommandHandler.AddHelp
+10e4eda371	BossMod/Framework/Plugin.cs	254	translate	P0	enable AI mode and follow party member with specified name or at specified slot	Party Member=小隊#Addon:1228:0;Party Member=小隊隊員#OnlineStatus:37:6	啟用 AI 模式，並依指定名稱或小隊欄位跟隨隊員	command help, wrapped at use: SlashCommandHandler.AddHelp
 98d5c22b01	BossMod/Framework/Plugin.cs	256	preserve	-	slot			
 e8686b294f	BossMod/Framework/Plugin.cs	264	translate	P0	[AI] [Follow] Error: can't find {0} in our party	!Follow=自動跟隨#Addon:70:0	[AI] [Follow] 錯誤：小隊中找不到 {0}	
 fcf9c1e296	BossMod/Framework/Plugin.cs	270	preserve	-				
@@ -12887,14 +12887,14 @@ c8d29f1e0c	BossMod/Replay/ReplayBuilder.cs	390	log	-	Double confirmation ${0}/{1
 eff1b9b5fb	BossMod/Replay/ReplayManagementConfig.cs	5	translate	P1	Replays		回顧記錄	wrapped at use: ConfigUI.DrawNodes tree node
 a624e28dff	BossMod/Replay/ReplayManagementConfig.cs	8	translate	P1	Show replay management UI	replay=回顧記錄#glossary	顯示回顧記錄管理介面	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 3f811e02da	BossMod/Replay/ReplayManagementConfig.cs	11	translate	P1	Auto record replays on duty start/end or outdoor module start/end		任務開始／結束或野外模組開始／結束時自動錄製回顧記錄	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
-84f2dde14d	BossMod/Replay/ReplayManagementConfig.cs	14	translate	P1	Auto record in Duty Recorder replays	Duty Recorder=任務回顧#Addon:3050:0	在任務回顧中自動錄製	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+84f2dde14d	BossMod/Replay/ReplayManagementConfig.cs	14	translate	P1	Auto record in Duty Recorder replays	Duty Recorder=任務回顧#Addon:3050:0	播放「任務回顧」中的回顧記錄時自動錄製	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 cd76bff43d	BossMod/Replay/ReplayManagementConfig.cs	14	translate	P1	Requires auto-record to be turned on		需要開啟自動錄製	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 648f4656c4	BossMod/Replay/ReplayManagementConfig.cs	17	translate	P1	Max replays to keep before removal		刪除前保留的回顧記錄上限	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 7ea8fc0091	BossMod/Replay/ReplayManagementConfig.cs	21	translate	P1	Record and store server packets in the replay	replay=回顧記錄#glossary	在回顧記錄中錄製並儲存伺服器封包	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 fe403124fb	BossMod/Replay/ReplayManagementConfig.cs	24	translate	P1	Dump server packets into dalamud.log	!Dalamud=Dalamud#glossary	將伺服器封包傾印到 dalamud.log	wrapped at use: ConfigUI.DrawNode
 85095d01d5	BossMod/Replay/ReplayManagementConfig.cs	27	translate	P1	Ignore packets for other players when dumping to dalamud.log	Other Players=其他玩家#Addon:7979:0;!Dalamud=Dalamud#glossary	傾印到 dalamud.log 時忽略其他玩家的封包	wrapped at use: ConfigUI.DrawNode
 279de44dff	BossMod/Replay/ReplayManagementConfig.cs	30	translate	P1	Dump client packets into dalamud.log	!Dalamud=Dalamud#glossary	將用戶端封包傾印到 dalamud.log	wrapped at use: ConfigUI.DrawNode
-0c720d2972	BossMod/Replay/ReplayManagementConfig.cs	33	translate	P1	Format for recorded logs		錄製記錄的格式	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
+0c720d2972	BossMod/Replay/ReplayManagementConfig.cs	33	translate	P1	Format for recorded logs		錄製用的記錄檔格式	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 32e13d4e4f	BossMod/Replay/ReplayManagementConfig.cs	36	translate	P1	Open previously open replays on plugin reload	plugin=插件#glossary	重新載入插件時開啟先前開啟的回顧記錄	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 7fdb427a53	BossMod/Replay/ReplayManagementConfig.cs	39	translate	P1	Remember playback position for previously opened replays		記住先前開啟之回顧記錄的播放位置	wrapped at use: ConfigUI.DrawNode / UICombo.EnumString
 f2105fb5eb	BossMod/Replay/ReplayManagementWindow.cs	18	preserve	-				
@@ -12940,14 +12940,14 @@ b42a12960a	BossMod/Replay/ReplayManager.cs	169	internal-id	-	ctx
 a6d1ad18aa	BossMod/Replay/ReplayManager.cs	180	translate	P1	Convert to short text	Convert=轉換#Addon:8647:0;Convert=確定#Addon:13730:0;Convert=變為界內#Addon:13735:0	轉換為簡短文字	
 5e3b4cd1e9	BossMod/Replay/ReplayManager.cs	182	translate	P1	Convert to uncompressed binary	Convert=轉換#Addon:8647:0;Convert=確定#Addon:13730:0;Convert=變為界內#Addon:13735:0	轉換為未壓縮二進位	
 86fd5a902a	BossMod/Replay/ReplayManager.cs	184	translate	P1	Convert to compressed binary	Convert=轉換#Addon:8647:0;Convert=確定#Addon:13730:0;Convert=變為界內#Addon:13735:0	轉換為壓縮二進位	
-cdbbdf0b58	BossMod/Replay/ReplayManager.cs	190	translate	P1	Unload		卸載	
+cdbbdf0b58	BossMod/Replay/ReplayManager.cs	190	translate	P1	Unload		解除載入	
 a1541ab139	BossMod/Replay/ReplayManager.cs	190	translate	P1	Cancel		取消	
 4bf813e91a	BossMod/Replay/ReplayManager.cs	199	preserve	-	{0}			
 d0d3ca7a7d	BossMod/Replay/ReplayManager.cs	210	translate	P1	Select all	Select All=全選#Addon:14923:0	全選	
 7fabb5c487	BossMod/Replay/ReplayManager.cs	210	translate	P1	Unselect all	Unselect=解除設定#Addon:1313:0;Unselect=解除選擇#Addon:10091:0	全部解除選擇	
 cca290fc68	BossMod/Replay/ReplayManager.cs	218	translate	P1	Analyze selected		分析所選	
-cb885d7660	BossMod/Replay/ReplayManager.cs	223	translate	P1	Unload selected		卸載所選	
-22ce080d79	BossMod/Replay/ReplayManager.cs	233	translate	P1	Unload all		全部卸載	
+cb885d7660	BossMod/Replay/ReplayManager.cs	223	translate	P1	Unload selected		解除載入所選項目	
+22ce080d79	BossMod/Replay/ReplayManager.cs	233	translate	P1	Unload all		解除載入全部項目	
 5d36c883d5	BossMod/Replay/ReplayManager.cs	245	internal-id	-				
 39809b7b4d	BossMod/Replay/ReplayManager.cs	247	preserve	-	...			
 f71d836665	BossMod/Replay/ReplayManager.cs	249	preserve	-	select_log			
