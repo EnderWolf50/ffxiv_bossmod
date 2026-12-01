@@ -45,9 +45,9 @@ class DoReMisery(BossModule module) : Components.GenericAOEs(module)
         {
             hints.Add(string.Join(" -> ", _nextShapes.Select(s => s switch
             {
-                AOEShapeCircle => "Out",
-                AOEShapeDonut => "In",
-                AOEShapeCone => "Back",
+                AOEShapeCircle => Loc.T("Out"),
+                AOEShapeDonut => Loc.T("In"),
+                AOEShapeCone => Loc.T("Back"),
                 _ => "???"
             })));
         }

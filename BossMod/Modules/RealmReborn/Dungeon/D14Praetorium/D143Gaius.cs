@@ -51,7 +51,7 @@ class AddEnrage(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_enrage != default)
-            hints.Add($"Enrage in {(_enrage - WorldState.CurrentTime).TotalSeconds:f1}s");
+            hints.Add(Loc.F("Enrage in {0:f1}s", (_enrage - WorldState.CurrentTime).TotalSeconds));
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)

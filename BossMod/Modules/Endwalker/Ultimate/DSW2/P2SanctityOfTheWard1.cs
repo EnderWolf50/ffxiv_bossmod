@@ -213,7 +213,7 @@ class P2SanctityOfTheWard1Hints(BossModule module) : BossComponent(module)
                 }
 
                 if (_groupSwapHints.Length == 0)
-                    _groupSwapHints = "none";
+                    _groupSwapHints = Loc.T("none");
             }
 
             // second safe spot could be either 3rd or 5th explosion
@@ -247,7 +247,7 @@ class P2SanctityOfTheWard1Hints(BossModule module) : BossComponent(module)
         if (!_inited)
             return;
         if (_groupSwapHints.Length > 0)
-            hints.Add($"Swap: {_groupSwapHints}");
+            hints.Add(Loc.F("Swap: {0}", _groupSwapHints));
         if (_flares != null && _flares.ChargeAngle != default)
             hints.Add($"Move: {(_flares.ChargeAngle.Rad < 0 ? "clockwise" : "counterclockwise")} {(_chargeEarly ? "early" : "late")}");
     }

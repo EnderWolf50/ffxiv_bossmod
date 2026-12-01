@@ -6,7 +6,7 @@ class Hints(BossModule module) : BossComponent(module)
     {
         var converter = Module.Enemies(OID.Converter).FirstOrDefault(x => x.IsTargetable);
         if (converter != null)
-            hints.Add($"Activate the {converter.Name} or wipe!");
+            hints.Add(Loc.F("Activate the {0} or wipe!", converter.Name));
         if (Module.Enemies(OID.DangerousSahagins).Any(x => x.IsTargetable && !x.IsDead))
             hints.Add("Kill Sahagins or lose control!");
         if (Module.Enemies(OID.Spume).Any(x => x.IsTargetable && !x.IsDead))

@@ -66,14 +66,14 @@ class Forecast(BossModule module) : Components.GenericAOEs(module)
     {
         if (_shapes.Count > 0)
         {
-            hints.Add($"Sequence: {string.Join(" -> ", _shapes.Select(s => s switch
+            hints.Add(Loc.F("Sequence: {0}", string.Join(" -> ", _shapes.Select(s => s switch
             {
-                AOEShapeDonut => "In",
-                AOEShapeCircle => "Out",
-                AOEShapeRect => "Behind",
-                AOEShapeCross => "Cross",
+                AOEShapeDonut => Loc.T("In"),
+                AOEShapeCircle => Loc.T("Out"),
+                AOEShapeRect => Loc.T("Behind"),
+                AOEShapeCross => Loc.T("Cross"),
                 _ => "???"
-            }))}");
+            }))));
         }
     }
 

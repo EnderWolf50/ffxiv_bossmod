@@ -29,7 +29,7 @@ class UpliftStompDead : Components.UniformStackSpread
     {
         if (OrderPerSlot[slot] > 0)
         {
-            hints.Add($"Bait order: {OrderPerSlot[slot]}", false);
+            hints.Add(Loc.F("Bait order: {0}", OrderPerSlot[slot]), false);
         }
 
         if (Spreads.Count > 0)

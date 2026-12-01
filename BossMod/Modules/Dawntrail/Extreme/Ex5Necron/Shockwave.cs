@@ -18,15 +18,15 @@ class Aetherblight(BossModule module) : Components.GenericAOEs(module)
     {
         static string readable(Blight b) => b switch
         {
-            Blight.Circle => "Out",
-            Blight.Donut => "In",
-            Blight.InverseRect => "Center",
-            Blight.Rect => "Walls",
+            Blight.Circle => Loc.T("Out"),
+            Blight.Donut => Loc.T("In"),
+            Blight.InverseRect => Loc.T("Center"),
+            Blight.Rect => Loc.T("Walls"),
             _ => null!
         };
 
         if (_order.Count > 0)
-            hints.Add($"Next: {string.Join(" -> ", _order.Select(readable))}");
+            hints.Add(Loc.F("Next: {0}", string.Join(" -> ", _order.Select(readable))));
     }
 
     public override IEnumerable<AOEInstance> ActiveAOEs(int slot, Actor actor) => _nextActivation == default ? [] : RenderAOEs().Take(1).SelectMany(x => x);

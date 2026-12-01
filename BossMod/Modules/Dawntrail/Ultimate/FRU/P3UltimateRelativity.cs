@@ -37,7 +37,7 @@ class P3UltimateRelativity(BossModule module) : Components.CastCounter(module, d
             return;
 
         var isSupport = actor.Class.IsSupport();
-        var hint = string.Join(" > ", Enumerable.Range(NumCasts, 7 - NumCasts).Select(i => Hint(States[slot], isSupport, i)));
+        var hint = string.Join(" > ", Enumerable.Range(NumCasts, 7 - NumCasts).Select(i => Loc.T(Hint(States[slot], isSupport, i))));
         hints.Add(hint, false);
     }
 

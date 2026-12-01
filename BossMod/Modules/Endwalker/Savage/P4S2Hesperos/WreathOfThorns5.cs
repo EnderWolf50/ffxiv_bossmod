@@ -14,7 +14,7 @@ class WreathOfThorns5(BossModule module) : BossComponent(module)
         int order = _playersOrder.IndexOf(actor.InstanceID);
         if (order >= 0)
         {
-            hints.Add($"Order: {order + 1}", false);
+            hints.Add(Loc.F("Order: {0}", order + 1), false);
 
             if (order >= _castsDone && order < _towersOrder.Count)
             {
@@ -30,7 +30,7 @@ class WreathOfThorns5(BossModule module) : BossComponent(module)
 
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"Order: {string.Join(" -> ", _playersOrder.Skip(_castsDone).Select(id => WorldState.Actors.Find(id)?.Name ?? "???"))}");
+        hints.Add(Loc.F("Order: {0}", string.Join(" -> ", _playersOrder.Skip(_castsDone).Select(id => WorldState.Actors.Find(id)?.Name ?? "???"))));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

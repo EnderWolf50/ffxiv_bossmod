@@ -30,7 +30,7 @@ class P1FallOfFaith(BossModule module) : Components.CastCounter(module, default)
         if (order > 4)
             hints.Add($"Help group {(order < 7 ? 1 : 2)}", false);
         else if (order > 0)
-            hints.Add($"Order: {order}", false);
+            hints.Add(Loc.F("Order: {0}", order), false);
 
         if (ActiveBaits(slot, actor, true).Any(bait => bait.shape.Check(actor.Position, bait.origin, bait.dir)))
             hints.Add("GTFO from baited aoe!");
@@ -41,7 +41,7 @@ class P1FallOfFaith(BossModule module) : Components.CastCounter(module, default)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_tetherTargets.Count > NumCasts)
-            hints.Add(string.Join(" -> ", Enumerable.Range(NumCasts, _tetherTargets.Count - NumCasts).Select(i => _fireTethers[i] ? "Fire" : "Lightning")));
+            hints.Add(string.Join(" -> ", Enumerable.Range(NumCasts, _tetherTargets.Count - NumCasts).Select(i => _fireTethers[i] ? Loc.T("Fire") : Loc.T("Lightning"))));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

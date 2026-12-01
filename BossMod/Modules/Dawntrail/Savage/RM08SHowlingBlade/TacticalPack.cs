@@ -288,7 +288,7 @@ class EarthyWindborneEnd : BossComponent
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Debuffs[slot].Order > 0)
-            hints.Add($"Order: {Debuffs[slot].Order}", false);
+            hints.Add(Loc.F("Order: {0}", Debuffs[slot].Order), false);
 
         if (ShouldCleanse(slot))
             hints.Add("Cleanse!");

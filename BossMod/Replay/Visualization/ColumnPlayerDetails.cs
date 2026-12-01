@@ -107,7 +107,7 @@ public class ColumnPlayerDetails : Timeline.ColumnGroup
                 bool haveDifferentPhaseTimes = false;
                 for (int i = 0; i < _tree.Phases.Count; ++i)
                 {
-                    _planner.Modified |= ImGui.SliderFloat($"{_tree.Phases[i].Name}###phase-duration-{i}", ref _planner.Plan.PhaseDurations.Ref(i), 0, _tree.Phases[i].MaxTime, $"%.1f (replay: {_tree.Phases[i].Duration:f1} / {_tree.Phases[i].MaxTime:f1})");
+                    _planner.Modified |= ImGui.SliderFloat($"{Loc.T(_tree.Phases[i].Name)}###phase-duration-{i}", ref _planner.Plan.PhaseDurations.Ref(i), 0, _tree.Phases[i].MaxTime, $"%.1f (replay: {_tree.Phases[i].Duration:f1} / {_tree.Phases[i].MaxTime:f1})");
                     haveDifferentPhaseTimes |= _planner.Plan.PhaseDurations[i] != _tree.Phases[i].Duration;
                 }
 

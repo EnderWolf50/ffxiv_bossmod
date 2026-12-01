@@ -12,7 +12,7 @@ class P2Fireball(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Target == null)
-            hints.Add($"Next fireball in ~{(NextAt - WorldState.CurrentTime).TotalSeconds:f1}s");
+            hints.Add(Loc.F("Next fireball in ~{0:f1}s", (NextAt - WorldState.CurrentTime).TotalSeconds));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -46,7 +46,7 @@ class P2Conflagrate(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Target == null)
-            hints.Add($"Next conflagrate in ~{(NextAt - WorldState.CurrentTime).TotalSeconds:f1}s");
+            hints.Add(Loc.F("Next conflagrate in ~{0:f1}s", (NextAt - WorldState.CurrentTime).TotalSeconds));
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)

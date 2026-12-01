@@ -299,7 +299,7 @@ public abstract class BossModule : IDisposable
         using var color = ImRaii.PushColor(ImGuiCol.Text, 0xffffff00);
         foreach (var hint in hints)
         {
-            ImGui.TextUnformatted(hint);
+            ImGui.TextUnformatted(Loc.T(hint));
             ImGui.SameLine();
         }
         ImGui.NewLine();
@@ -310,7 +310,7 @@ public abstract class BossModule : IDisposable
         foreach ((var hint, bool risk) in hints)
         {
             using var color = ImRaii.PushColor(ImGuiCol.Text, risk ? ArenaColor.Danger : ArenaColor.Safe);
-            ImGui.TextUnformatted(hint);
+            ImGui.TextUnformatted(Loc.T(hint));
             ImGui.SameLine();
         }
         ImGui.NewLine();

@@ -365,7 +365,7 @@ class Obey(BossModule module) : Components.GenericAOEs(module)
         if (aoes.Count == 0)
             return;
 
-        hints.Add(string.Join(" -> ", aoes.Select(a => a.Shape is AOEShapeDonut ? "Donut" : "Cross")));
+        hints.Add(string.Join(" -> ", aoes.Select(a => a.Shape is AOEShapeDonut ? Loc.T("Donut") : Loc.T("Cross"))));
     }
 }
 

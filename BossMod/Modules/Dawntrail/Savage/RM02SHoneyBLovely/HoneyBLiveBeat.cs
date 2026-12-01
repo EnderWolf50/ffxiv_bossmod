@@ -157,7 +157,7 @@ class HoneyBLiveBeat3BigBurst(BossModule module) : Components.UniformStackSpread
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Order[slot] != 0)
-            hints.Add($"Order: {Order[slot]}", false);
+            hints.Add(Loc.F("Order: {0}", Order[slot]), false);
         base.AddHints(slot, actor, hints);
     }
 

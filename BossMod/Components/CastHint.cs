@@ -12,7 +12,7 @@ public class CastHint(BossModule module, Enum? aid, string hint, bool showCastTi
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Active && Hint.Length > 0)
-            hints.Add(ShowCastTimeLeft ? $"{Hint} {Casters[0].CastInfo?.NPCRemainingTime ?? 0:f1}s left" : Hint);
+            hints.Add(ShowCastTimeLeft ? Loc.F("{0} {1:f1}s left", Loc.T(Hint), Casters[0].CastInfo?.NPCRemainingTime ?? 0) : Hint);
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -77,8 +77,8 @@ public class CastInterruptHint : CastHint
             return;
         var actionStr = !CanBeStunned ? "Interrupt" : !CanBeInterrupted ? "Stun" : "Interrupt/stun";
         var nameStr = ShowNameInHint && Casters.Count == 1 ? " " + Casters[0].Name : "";
-        Hint = $"{actionStr}{nameStr}!";
+        Hint = $"{Loc.T(actionStr)}{nameStr}!";
         if (HintExtra.Length > 0)
-            Hint += $" ({HintExtra})";
+            Hint += $" ({Loc.T(HintExtra)})";
     }
 }

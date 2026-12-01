@@ -31,7 +31,7 @@ class ThirdArtOfDarknessCleave(BossModule module) : Components.GenericAOEs(modul
             var playerSide = actor.Position.X - Module.Center.X;
             var (a, m) = Mechanics.FirstOrDefault(kv => (kv.Key.Position.X - Module.Center.X) * playerSide > 0);
             if (a != null && m.Count > 0)
-                hints.Add($"Order: {string.Join(" > ", m.Select(m => m.mechanic))}", false);
+                hints.Add(Loc.F("Order: {0}", string.Join(" > ", m.Select(m => m.mechanic))), false);
         }
         base.AddHints(slot, actor, hints);
     }

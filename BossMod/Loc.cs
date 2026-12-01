@@ -57,7 +57,7 @@ internal static class Loc
         {
             if (!Deferred.TryGetValue(key, out var deferred) || !translations.TryGetValue(deferred.Template, out var template))
                 return english;
-            translated = string.Format(CultureInfo.CurrentCulture, template, deferred.Args);
+            translated = string.Format(CultureInfo.CurrentCulture, template, Array.ConvertAll(deferred.Args, static arg => arg is string text ? T(text) : arg));
         }
 
         return suffix < 0 ? translated : translated + english[suffix..];

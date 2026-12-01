@@ -81,7 +81,7 @@ public abstract class ColumnStateMachine(Timeline timeline, StateMachineTree tre
             var nodeText = TextDisplay switch
             {
                 NodeTextDisplay.ID => $"{node.State.ID:X8}",
-                NodeTextDisplay.IDName => $"{node.State.ID:X8} '{node.State.Name}'",
+                NodeTextDisplay.IDName => $"{node.State.ID:X8} '{Loc.T(node.State.Name)}'",
                 _ => ""
             };
             if (nodeText.Length > 0)

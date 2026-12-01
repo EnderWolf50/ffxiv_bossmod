@@ -33,7 +33,7 @@ class HydrofallHydrobullet(BossModule module) : Components.UniformStackSpread(mo
     {
         var firstMech = Math.Max(ActiveMechanic, 0);
         if (Mechanics.Count > firstMech)
-            hints.Add(string.Join(" -> ", Mechanics.Skip(firstMech).Select(m => m.Spread ? "Spread" : "Stack")));
+            hints.Add(string.Join(" -> ", Mechanics.Skip(firstMech).Select(m => m.Spread ? Loc.T("Spread") : Loc.T("Stack"))));
     }
 
     public override void OnStatusGain(Actor actor, ActorStatus status)

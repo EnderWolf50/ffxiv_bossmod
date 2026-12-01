@@ -13,7 +13,7 @@ class AllaganRot(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_rotHolderSlot >= 0)
-            hints.Add($"Rot: {(_rotExpiration[_rotHolderSlot] - WorldState.CurrentTime).TotalSeconds:f1}s");
+            hints.Add(Loc.F("Rot: {0:f1}s", (_rotExpiration[_rotHolderSlot] - WorldState.CurrentTime).TotalSeconds));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

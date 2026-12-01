@@ -13,7 +13,7 @@ class FortuneFluxOrder(BossModule module) : BossComponent(module)
     {
         var order = string.Join(" > ", Mechanics.Skip(NumComplete).Select(m => m.mechanic));
         if (order.Length > 0)
-            hints.Add($"Order: {order}");
+            hints.Add(Loc.F("Order: {0}", order));
     }
 
     public override void OnTethered(Actor source, ActorTetherInfo tether)

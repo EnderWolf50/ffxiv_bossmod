@@ -101,7 +101,7 @@ class P3DiveFromGrace(BossModule module) : Components.CastTowers(module, AID.Dar
     {
         var state = _playerStates[slot];
         if (state.JumpOrder > 0)
-            hints.Add($"Order: {state.JumpOrder}", false);
+            hints.Add(Loc.F("Order: {0}", state.JumpOrder), false);
         if (_haveDirections)
             hints.Add($"Spot: {state.AssignedSpot switch
             {

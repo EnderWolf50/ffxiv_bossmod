@@ -14,7 +14,7 @@ class Palladion(BossModule module) : BossComponent(module)
     {
         var order = Array.IndexOf(JumpTargets, actor);
         if (order >= 0)
-            hints.Add($"Order: {order + 1}", false);
+            hints.Add(Loc.F("Order: {0}", order + 1), false);
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)

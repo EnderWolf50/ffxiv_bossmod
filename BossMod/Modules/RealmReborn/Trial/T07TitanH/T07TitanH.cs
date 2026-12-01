@@ -41,7 +41,7 @@ class Hints(BossModule module) : BossComponent(module)
         }
         if (_heartSpawn != default && heartExists)
         {
-            hints.Add($"Heart enrage in: {Math.Max(62 - (WorldState.CurrentTime - _heartSpawn).TotalSeconds, 0.0f):f1}s");
+            hints.Add(Loc.F("Heart enrage in: {0:f1}s", Math.Max(62 - (WorldState.CurrentTime - _heartSpawn).TotalSeconds, 0.0f)));
         }
     }
 }

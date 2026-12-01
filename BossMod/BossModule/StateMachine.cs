@@ -109,8 +109,8 @@ public class StateMachine(List<StateMachine.Phase> phases)
 
     public void Draw()
     {
-        (var activeName, var next) = ActiveState != null ? BuildComplexStateNameAndDuration(ActiveState, TimeSinceTransition, true) : ("Inactive", null);
-        ImGui.TextUnformatted($"Cur: {activeName}");
+        (var activeName, var next) = ActiveState != null ? BuildComplexStateNameAndDuration(ActiveState, TimeSinceTransition, true) : (Loc.T("Inactive"), null);
+        ImGui.TextUnformatted(Loc.F("Cur: {0}", activeName));
 
         var future = BuildStateChain(next, " ---> ");
         if (future.Length == 0)
@@ -119,7 +119,7 @@ public class StateMachine(List<StateMachine.Phase> phases)
         }
         else
         {
-            ImGui.TextUnformatted($"Then: {future}");
+            ImGui.TextUnformatted(Loc.F("Then: {0}", future));
         }
     }
 
@@ -158,11 +158,11 @@ public class StateMachine(List<StateMachine.Phase> phases)
 
     private (string, State?) BuildComplexStateNameAndDuration(State start, float timeActive, bool writeTime)
     {
-        var res = new StringBuilder(start.Name);
+        var res = new StringBuilder(Loc.T(start.Name));
         var timeLeft = MathF.Max(0, start.Duration - timeActive);
         if (writeTime && res.Length > 0)
         {
-            res.Append($" in {timeLeft:f1}s");
+            res.Append(Loc.F(" in {0:f1}s", timeLeft));
             timeLeft = 0;
         }
 
@@ -174,11 +174,11 @@ public class StateMachine(List<StateMachine.Phase> phases)
             {
                 if (res.Length > 0)
                     res.Append(" + ");
-                res.Append(start.Name);
+                res.Append(Loc.T(start.Name));
 
                 if (writeTime && timeLeft > 0)
                 {
-                    res.Append($" in {timeLeft:f1}s");
+                    res.Append(Loc.F(" in {0:f1}s", timeLeft));
                     timeLeft = 0;
                 }
             }
@@ -188,7 +188,7 @@ public class StateMachine(List<StateMachine.Phase> phases)
         {
             if (res.Length == 0)
                 res.Append("???");
-            res.Append($" in {timeLeft:f1}s");
+            res.Append(Loc.F(" in {0:f1}s", timeLeft));
         }
 
         return (res.ToString(), start.NextStates?.Length == 1 ? start.NextStates[0] : null);

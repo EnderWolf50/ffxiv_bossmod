@@ -25,7 +25,7 @@ class InvocationOfVengeance(BossModule module) : Components.UniformStackSpread(m
         if (_spreadResolve == default || _stackResolve == default)
             return;
         var orderHint = _spreadResolve > _stackResolve ? $"Stack -> Spread" : $"Spread -> Stack";
-        hints.Add($"Debuff order: {orderHint}");
+        hints.Add(Loc.F("Debuff order: {0}", orderHint));
     }
 
     public override void OnStatusGain(Actor actor, ActorStatus status)

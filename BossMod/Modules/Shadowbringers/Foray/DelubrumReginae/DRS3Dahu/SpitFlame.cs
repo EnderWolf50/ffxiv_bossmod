@@ -16,7 +16,7 @@ class SpitFlame(BossModule module) : Components.UniformStackSpread(module, 0, 4,
         base.AddHints(slot, actor, hints);
         if (Array.IndexOf(_targets, actor) is var order && order >= 0)
         {
-            hints.Add($"Order: {order + 1}", false);
+            hints.Add(Loc.F("Order: {0}", order + 1), false);
             if (!_adds.Any(add => add.Position.InCircle(actor.Position, SpreadRadius)))
                 hints.Add("Hit at least one add!");
         }

@@ -10,7 +10,7 @@ class Quote(BossModule module) : BossComponent(module)
     {
         if (PendingMechanics.Count > 0)
         {
-            hints.Add(string.Join(" > ", PendingMechanics.Select(aid => aid switch
+            hints.Add(string.Join(" > ", PendingMechanics.Select(aid => Loc.T(aid switch
             {
                 AID.IronChariot => "Out",
                 AID.LunarDynamo => "In",
@@ -18,7 +18,7 @@ class Quote(BossModule module) : BossComponent(module)
                 AID.RavenDive or AID.MeteorStream => "Spread",
                 AID.DalamudDive => "Tankbuster",
                 _ => "???"
-            })));
+            }))));
         }
     }
 

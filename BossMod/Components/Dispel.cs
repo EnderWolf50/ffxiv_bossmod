@@ -16,7 +16,7 @@ public class DispelHint(BossModule module, uint statusID, Enum? action = default
         if (Targets.FirstOrDefault() is { } target)
         {
             if (includeTargetName)
-                hints.Add($"Dispel {target.Name}!", false);
+                hints.Add(Loc.F("Dispel {0}!", target.Name), false);
             else
                 hints.Add("Dispel!", false);
         }

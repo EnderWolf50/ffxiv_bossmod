@@ -10,7 +10,7 @@ class RottenHeartBigBurst(BossModule module) : Components.CastCounter(module, AI
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_order[slot] > NumCasts)
-            hints.Add($"Order: {_order[slot]}", ResolveImminent(slot));
+            hints.Add(Loc.F("Order: {0}", _order[slot]), ResolveImminent(slot));
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

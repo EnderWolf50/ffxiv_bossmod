@@ -57,7 +57,7 @@ class ChestThump(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (casting && NumCasts == 0)
-            hints.Add($"Raidwide");
+            hints.Add(Loc.F("Raidwide"));
         if (casting && NumCasts > 0)
             hints.Add($"Raidwide x5");
     }

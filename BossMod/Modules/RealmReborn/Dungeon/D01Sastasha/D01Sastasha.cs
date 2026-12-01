@@ -37,5 +37,5 @@ public class D01Sastasha(WorldState ws) : ZoneModule(ws)
     }
 
     public override bool WantDrawHints() => _switchColor != Switch.Resolved;
-    public override List<string> CalculateGlobalHints() => [$"Correct switch: {_switchColor}"];
+    public override List<string> CalculateGlobalHints() => [Loc.F("Correct switch: {0}", _switchColor)];
 }

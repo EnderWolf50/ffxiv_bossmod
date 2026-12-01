@@ -413,7 +413,7 @@ class ReplayDetailsWindow : UIWindow
                 foreach ((var hint, bool risk) in hints)
                 {
                     ImGui.PushStyleColor(ImGuiCol.Text, risk ? 0xff00ffff : 0xff00ff00);
-                    ImGui.TextUnformatted(hint);
+                    ImGui.TextUnformatted(Loc.T(hint));
                     ImGui.PopStyleColor();
                     ImGui.SameLine();
                 }

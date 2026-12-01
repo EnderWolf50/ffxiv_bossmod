@@ -32,7 +32,7 @@ class Hints(BossModule module) : BossComponent(module)
         }
         if (_nailSpawn != default && nail != null && nail.IsTargetable && !nail.IsDead)
         {
-            hints.Add($"Nail enrage in: {Math.Max(35 - (WorldState.CurrentTime - _nailSpawn).TotalSeconds, 0.0f):f1}s");
+            hints.Add(Loc.F("Nail enrage in: {0:f1}s", Math.Max(35 - (WorldState.CurrentTime - _nailSpawn).TotalSeconds, 0.0f)));
         }
     }
 }

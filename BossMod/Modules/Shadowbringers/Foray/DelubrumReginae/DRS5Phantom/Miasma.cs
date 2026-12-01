@@ -41,7 +41,7 @@ class Miasma(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_order != Order.Unknown)
-            hints.Add($"Order: {(_order == Order.HighLow ? "high > low" : "low > high")}");
+            hints.Add(Loc.F("Order: {0}", (_order == Order.HighLow ? "high > low" : "low > high")));
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

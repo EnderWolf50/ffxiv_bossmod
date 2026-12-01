@@ -319,7 +319,7 @@ class UWUStates : StateMachineBuilder
         ComponentCondition<P3Tumult>(id, delay, comp => comp.NumCasts > 0, "Raidwide 1")
             .ActivateOnEnter<P3Tumult>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        return ComponentCondition<P3Tumult>(id + numHits - 1, 0.1f + 1.1f * (numHits - 1), comp => comp.NumCasts >= numHits, $"Raidwide {numHits}")
+        return ComponentCondition<P3Tumult>(id + numHits - 1, 0.1f + 1.1f * (numHits - 1), comp => comp.NumCasts >= numHits, Loc.FDeferred("Raidwide {0}", numHits))
             .DeactivateOnExit<P3Tumult>()
             .SetHint(StateMachine.StateHint.Raidwide);
     }

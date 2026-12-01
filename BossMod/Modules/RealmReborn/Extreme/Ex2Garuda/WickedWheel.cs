@@ -8,7 +8,7 @@ class WickedWheel(BossModule module) : Components.CastCounter(module, AID.Wicked
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_expectedNext != default)
-            hints.Add($"Wicked wheel in ~{Math.Max((_expectedNext - WorldState.CurrentTime).TotalSeconds, 0)}s");
+            hints.Add(Loc.F("Wicked wheel in ~{0}s", Math.Max((_expectedNext - WorldState.CurrentTime).TotalSeconds, 0)));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

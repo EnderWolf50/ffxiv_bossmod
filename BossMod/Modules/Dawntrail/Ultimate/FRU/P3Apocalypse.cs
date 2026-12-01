@@ -107,7 +107,7 @@ class P3ApocalypseDarkWater(BossModule module) : Components.UniformStackSpread(m
         if (state.AssignedGroup > 0)
             hints.Add($"Group: {state.AssignedGroup}", false);
         if (state.Order > 0)
-            hints.Add($"Order: {state.Order}", false);
+            hints.Add(Loc.F("Order: {0}", state.Order), false);
     }
 
     public override void AddGlobalHints(GlobalHints hints)
@@ -201,7 +201,7 @@ class P3ApocalypseDarkWater(BossModule module) : Components.UniformStackSpread(m
             _swaps += $"{(_swaps.Length > 0 ? ", " : "")}{Raid[slot]?.Name} <-> {Raid[partnerSlot]?.Name}";
         }
         //ReportError($"FOO: {debugSwap:X2} == {_swaps}");
-        _swaps = $"Swaps: {(_swaps.Length > 0 ? _swaps : "none")}";
+        _swaps = Loc.FDeferred("Swaps: {0}", (_swaps.Length > 0 ? _swaps : "none"));
     }
 
     private bool IsSwapValid(BitMask assignmentSwaps, ReadOnlySpan<int> slotPerAssignment)

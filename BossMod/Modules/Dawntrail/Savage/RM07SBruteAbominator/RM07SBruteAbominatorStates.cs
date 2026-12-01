@@ -98,7 +98,7 @@ class RM07SBruteAbombinatorStates : StateMachineBuilder
         Cast(id, AID.BrutalImpact, delay, 5, "Raidwide 1")
             .ActivateOnEnter<BrutalImpact>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<BrutalImpact>(id + 2, duration, b => b.NumCasts == numCasts, $"Raidwide {numCasts}")
+        ComponentCondition<BrutalImpact>(id + 2, duration, b => b.NumCasts == numCasts, Loc.FDeferred("Raidwide {0}", numCasts))
             .DeactivateOnExit<BrutalImpact>();
     }
 

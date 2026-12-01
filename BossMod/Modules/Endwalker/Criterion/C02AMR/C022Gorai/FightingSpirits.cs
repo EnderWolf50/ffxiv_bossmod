@@ -13,7 +13,7 @@ class WorldlyPursuitBait(BossModule module) : Components.GenericBaitAway(module,
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_order[slot] >= 0)
-            hints.Add($"Order: {_order[slot] + 1}", false);
+            hints.Add(Loc.F("Order: {0}", _order[slot] + 1), false);
         base.AddHints(slot, actor, hints);
     }
 

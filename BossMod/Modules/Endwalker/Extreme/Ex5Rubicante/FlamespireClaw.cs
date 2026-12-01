@@ -14,7 +14,7 @@ class FlamespireClaw(BossModule module) : Components.GenericBaitAway(module, AID
         var order = _order[slot];
         if (order != 0 && NumCasts < 8)
         {
-            hints.Add($"Order: {order}", false);
+            hints.Add(Loc.F("Order: {0}", order), false);
             bool shouldBeTethered = order switch
             {
                 1 => NumCasts is 1 or 2,

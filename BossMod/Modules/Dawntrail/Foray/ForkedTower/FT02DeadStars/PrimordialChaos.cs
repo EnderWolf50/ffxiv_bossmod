@@ -70,8 +70,8 @@ class Ooze(BossModule module) : Components.GenericAOEs(module)
         if (st != 0)
         {
             var stacks = Math.Abs(st);
-            var ele = st < 0 ? "Ice" : "Fire";
-            hints.Add($"Debuff: {ele} x{stacks}", false);
+            var ele = st < 0 ? Loc.T("Ice") : Loc.T("Fire");
+            hints.Add(Loc.F("Debuff: {0} x{1}", ele, stacks), false);
         }
     }
 }

@@ -24,7 +24,7 @@ class CurtainCall(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_playersInBreakOrder != null)
-            hints.Add($"Order: {string.Join(" -> ", _playersInBreakOrder.Skip(_numCasts).Select(OrderTextForPlayer))}");
+            hints.Add(Loc.F("Order: {0}", string.Join(" -> ", _playersInBreakOrder.Skip(_numCasts).Select(OrderTextForPlayer))));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

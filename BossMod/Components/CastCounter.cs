@@ -49,7 +49,7 @@ public class DebugCasts(BossModule module, Enum[] aids, AOEShape shape, float ex
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_casts.Count > 0)
-            hints.Add($"Casts of {string.Join(", ", WatchedActions)}: {string.Join(", ", _casts)}");
+            hints.Add(Loc.F("Casts of {0}: {1}", string.Join(", ", WatchedActions), string.Join(", ", _casts)));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

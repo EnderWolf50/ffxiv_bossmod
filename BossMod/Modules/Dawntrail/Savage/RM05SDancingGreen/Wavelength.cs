@@ -121,7 +121,7 @@ class Wavelength(BossModule module) : BossComponent(module)
     {
         var ps = PlayerStates[slot];
         if (ps.Order > 0)
-            hints.Add($"Order: {ps.Order}", false);
+            hints.Add(Loc.F("Order: {0}", ps.Order), false);
 
         foreach (var (i, player) in Raid.WithSlot())
         {

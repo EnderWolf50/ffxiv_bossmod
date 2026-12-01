@@ -59,12 +59,12 @@ class NaturalAlignment(BossModule module) : Components.GenericStackSpread(module
         bool firstPart = CurMechanicProgress == (CurMechanicInverted ? 1 : 0);
         var hint = CurMechanic switch
         {
-            Mechanic.StackSpread => firstPart ? "Stack" : "Spread",
-            Mechanic.FireIce => firstPart ? "Fire" : "Ice",
+            Mechanic.StackSpread => firstPart ? Loc.T("Stack") : Loc.T("Spread"),
+            Mechanic.FireIce => firstPart ? Loc.T("Fire") : Loc.T("Ice"),
             _ => ""
         };
         if (hint.Length > 0)
-            hints.Add($"Next NA: {hint}");
+            hints.Add(Loc.F("Next NA: {0}", hint));
     }
 
     public override void OnStatusGain(Actor actor, ActorStatus status)

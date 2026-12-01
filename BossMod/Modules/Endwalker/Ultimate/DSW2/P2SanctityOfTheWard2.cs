@@ -120,7 +120,7 @@ class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTowers(mod
     {
         if (Active)
         {
-            hints.Add($"Prey: {(_preyOnTH ? "T/H" : "DD")}, swap {_preySwap}, prey towers {_preyHint}");
+            hints.Add(Loc.F("Prey: {0}, swap {1}, prey towers {2}", (_preyOnTH ? Loc.T("T/H") : Loc.T("DD")), _preySwap, _preyHint));
         }
     }
 
@@ -321,7 +321,7 @@ class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTowers(mod
         }
         else
         {
-            _preySwap = "none";
+            _preySwap = Loc.T("none");
         }
     }
 
