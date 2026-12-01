@@ -13550,11 +13550,8 @@ d92181deb5	BossMod/Timeline/CooldownPlannerColumns.cs	47	internal-id	-	modules
 f65099874d	BossMod/Timeline/CooldownPlannerColumns.cs	74	internal-id	-	###up{0}			
 98a1dabdcd	BossMod/Timeline/CooldownPlannerColumns.cs	78	preserve	-	v			
 2b262acb35	BossMod/Timeline/CooldownPlannerColumns.cs	78	internal-id	-	###down{0}			
-3592e07620	BossMod/Timeline/CooldownPlannerColumns.cs	83	internal-id	-				
 8dfadb04d8	BossMod/Timeline/CooldownPlannerColumns.cs	91	translate	P2	Hold shift to remove	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0		framework detail, later round
-c384dad321	BossMod/Timeline/CooldownPlannerColumns.cs	100	internal-id	-				
 2e750ac0cc	BossMod/Timeline/CooldownPlannerColumns.cs	116	translate	P2	columns			framework detail, later round
-0fc906b919	BossMod/Timeline/CooldownPlannerColumns.cs	122	internal-id	-				
 ebd5adf370	BossMod/Timeline/CooldownPlannerColumns.cs	139	preserve	-	<			
 f2912cd9e7	BossMod/Timeline/CooldownPlannerColumns.cs	142	translate	P2	Current phase: {0}/{1}	Current Phase=返回最新公告#Addon:13210:0		framework detail, later round
 d133b679be	BossMod/Timeline/CooldownPlannerColumns.cs	144	preserve	-	>			
