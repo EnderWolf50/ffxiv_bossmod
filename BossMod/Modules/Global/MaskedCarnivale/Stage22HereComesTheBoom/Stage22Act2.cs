@@ -31,7 +31,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.Enemies(OID.Boss).FirstOrDefault()!.Name} spawns grenades and gas bombs during the fight. Just as in\nact 1 the grenades must be killed in one hit each or they will wipe you.\nUse Sticky Tongue to pull Gas Bombs to the boss so they interrupt the enrage.\nYou can start the Final Sting combination at about 50% health left.\n(Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add(Loc.F("{0} spawns grenades and gas bombs during the fight. Just as in\nact 1 the grenades must be killed in one hit each or they will wipe you.\nUse Sticky Tongue to pull Gas Bombs to the boss so they interrupt the enrage.\nYou can start the Final Sting combination at about 50% health left.\n(Off-guard->Bristle->Moonflute->Final Sting)", Module.Enemies(OID.Boss).FirstOrDefault()!.Name));
     }
 }
 
@@ -40,9 +40,9 @@ class Hints2(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (!Module.Enemies(OID.ArenaGrenade).All(e => e.IsDead))
-            hints.Add($"Kill the {Module.Enemies(OID.ArenaGrenade).FirstOrDefault()!.Name} in one hit or it will wipe you. It got 543 HP.");
+            hints.Add(Loc.F("Kill the {0} in one hit or it will wipe you. It got 543 HP.", Module.Enemies(OID.ArenaGrenade).FirstOrDefault()!.Name));
         if (!Module.Enemies(OID.ArenaGasBomb).All(e => e.IsDead))
-            hints.Add($"Use Sticky Tongue to pull the {Module.Enemies(OID.ArenaGasBomb).FirstOrDefault()!.Name} to the bos\nto interrupt the enrage!");
+            hints.Add(Loc.F("Use Sticky Tongue to pull the {0} to the bos\nto interrupt the enrage!", Module.Enemies(OID.ArenaGasBomb).FirstOrDefault()!.Name));
     }
 }
 

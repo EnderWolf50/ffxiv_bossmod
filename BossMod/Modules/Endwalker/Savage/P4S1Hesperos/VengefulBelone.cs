@@ -31,11 +31,11 @@ class VengefulBelone(BossModule module) : BossComponent(module)
         if (ruinCount < 2)
         {
             // TODO: stack check...
-            hints.Add($"Pop next orb {ruinCount + 1}/2!", false);
+            hints.Add(Loc.F("Pop next orb {0}/2!", ruinCount + 1), false);
         }
         else if (ruinCount == 2 && _playerActingRole[slot] == Role.None)
         {
-            hints.Add($"Avoid orbs", false);
+            hints.Add(Loc.F("Avoid orbs"), false);
         }
     }
 

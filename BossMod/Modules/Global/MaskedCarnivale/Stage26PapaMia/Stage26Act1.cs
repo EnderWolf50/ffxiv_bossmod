@@ -29,7 +29,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Alternate Plumage, which makes him almost\nimmune to damage. Use Eerie Soundwave to dispel it. Caber Toss must be\ninterrupted or you wipe.\nAdditionally Exuviation and earth spells are recommended for act 2.");
+        hints.Add(Loc.F("{0} will cast Alternate Plumage, which makes him almost\nimmune to damage. Use Eerie Soundwave to dispel it. Caber Toss must be\ninterrupted or you wipe.\nAdditionally Exuviation and earth spells are recommended for act 2.", Module.PrimaryActor.Name));
     }
 }
 
@@ -39,7 +39,7 @@ class Hints2(BossModule module) : BossComponent(module)
     {
         var armorbuff = Module.Enemies(OID.Boss).FirstOrDefault(x => x.FindStatus(SID.VulnerabilityDown) != null);
         if (armorbuff != null)
-            hints.Add($"Dispel {Module.PrimaryActor.Name} with Eerie Soundwave!");
+            hints.Add(Loc.F("Dispel {0} with Eerie Soundwave!", Module.PrimaryActor.Name));
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)

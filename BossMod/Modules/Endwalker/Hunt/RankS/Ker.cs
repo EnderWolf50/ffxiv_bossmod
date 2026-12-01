@@ -115,7 +115,7 @@ class MirroredIncantation(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Mirrorstacks > 0)
-            hints.Add($"Mirrored interments left: {Mirrorstacks}!");
+            hints.Add(Loc.F("Mirrored interments left: {0}!", Mirrorstacks));
         if (Type == Types.Mirroredx3)
             hints.Add("The next three interments will be mirrored!");
         if (Type == Types.Mirroredx4)

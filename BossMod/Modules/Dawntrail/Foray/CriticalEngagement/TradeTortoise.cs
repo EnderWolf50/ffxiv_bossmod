@@ -190,7 +190,7 @@ class CoinGame(BossModule module) : BossComponent(module)
             else
             {
                 var s = obj.Deficit == 1 ? "" : "s";
-                hints.Add($"Pick up {obj.Deficit} coin{s}!", false);
+                hints.Add(Loc.F("Pick up {0} coin{1}!", obj.Deficit, s), false);
             }
         }
     }

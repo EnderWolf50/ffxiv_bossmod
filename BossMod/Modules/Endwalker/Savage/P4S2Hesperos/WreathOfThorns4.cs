@@ -86,7 +86,7 @@ class WreathOfThorns4(BossModule module) : BossComponent(module)
         if (_darkOrder != null && _activeTethers > 0)
         {
             var skip = 4 - Math.Min(_activeTethers, 4);
-            hints.Add($"Dark order: {string.Join(" -> ", _darkOrder.Skip(skip).Select(src => WorldState.Actors.Find(src.Tether.Target)?.Name ?? "???"))}");
+            hints.Add(Loc.F("Dark order: {0}", string.Join(" -> ", _darkOrder.Skip(skip).Select(src => WorldState.Actors.Find(src.Tether.Target)?.Name ?? "???"))));
         }
     }
 

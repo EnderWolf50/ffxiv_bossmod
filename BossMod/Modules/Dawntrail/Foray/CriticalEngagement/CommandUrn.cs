@@ -89,7 +89,7 @@ class SelfDestruct(BossModule module) : BossComponent(module)
         if (_targets.Count > 0)
         {
             var left = Math.Max(0, (_targets[0].Item2 - WorldState.CurrentTime).TotalSeconds);
-            hints.Add($"Adds enrage in {left:f1}s!");
+            hints.Add(Loc.F("Adds enrage in {0:f1}s!", left));
         }
     }
 

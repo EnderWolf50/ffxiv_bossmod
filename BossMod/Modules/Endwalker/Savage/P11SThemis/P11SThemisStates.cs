@@ -59,7 +59,7 @@ class P11SThemisStates : StateMachineBuilder
         Cast(id, AID.Styx, delay, 5, "Stack hit 1")
             .ActivateOnEnter<Styx>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<Styx>(id + 0x10, 1.1f * numCasts - 1.0f, comp => comp.NumCasts >= numCasts, $"Stack hit {numCasts}")
+        ComponentCondition<Styx>(id + 0x10, 1.1f * numCasts - 1.0f, comp => comp.NumCasts >= numCasts, Loc.FDeferred("Stack hit {0}", numCasts))
             .DeactivateOnExit<Styx>()
             .SetHint(StateMachine.StateHint.Raidwide);
     }

@@ -82,9 +82,9 @@ class Chains(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (chaintarget != null && !chainsactive)
-            hints.Add($"{chaintarget.Name} is about to be chained!");
+            hints.Add(Loc.F("{0} is about to be chained!", chaintarget.Name));
         if (chaintarget != null && chainsactive)
-            hints.Add($"Destroy chains on {chaintarget.Name}!");
+            hints.Add(Loc.F("Destroy chains on {0}!", chaintarget.Name));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

@@ -36,7 +36,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will reflect all physical damage in act 1, all magic damage in act 2\nand switch between both in act 3. Loom, Exuviation and Diamondback\nare recommended. In act 3 can start the Final Sting combination\nat about 50% health left. (Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add(Loc.F("{0} will reflect all physical damage in act 1, all magic damage in act 2\nand switch between both in act 3. Loom, Exuviation and Diamondback\nare recommended. In act 3 can start the Final Sting combination\nat about 50% health left. (Off-guard->Bristle->Moonflute->Final Sting)", Module.PrimaryActor.Name));
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -51,7 +51,7 @@ class Hints2(BossModule module) : BossComponent(module)
     {
         var physicalreflect = Module.Enemies(OID.Boss).FirstOrDefault(x => x.FindStatus(SID.IceSpikes) != null);
         if (physicalreflect != null)
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all physical damage!");
+            hints.Add(Loc.F("{0} will reflect all physical damage!", Module.PrimaryActor.Name));
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)

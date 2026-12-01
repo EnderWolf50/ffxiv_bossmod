@@ -60,15 +60,15 @@ class Pinax(BossModule module) : BossComponent(module)
     {
         string order = _order switch
         {
-            Order.LUWU => "Lightning - ??? - Water - ???",
-            Order.WULU => "Water - ??? - Lightning - ???",
-            Order.LFWA => "Lightning - Fire - Water - Acid",
-            Order.LAWF => "Lightning - Acid - Water - Fire",
-            Order.WFLA => "Water - Fire - Lightning - Acid",
-            Order.WALF => "Water - Acid - Lightning - Fire",
+            Order.LUWU => Loc.T("Lightning - ??? - Water - ???"),
+            Order.WULU => Loc.T("Water - ??? - Lightning - ???"),
+            Order.LFWA => Loc.T("Lightning - Fire - Water - Acid"),
+            Order.LAWF => Loc.T("Lightning - Acid - Water - Fire"),
+            Order.WFLA => Loc.T("Water - Fire - Lightning - Acid"),
+            Order.WALF => Loc.T("Water - Acid - Lightning - Fire"),
             _ => "???"
         };
-        hints.Add($"Pinax order: {order}");
+        hints.Add(Loc.F("Pinax order: {0}", order));
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

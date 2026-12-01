@@ -19,7 +19,7 @@ class FlukeGale(BossModule module) : Components.Knockback(module)
     {
         base.AddHints(slot, actor, hints);
         if (_debuffs[slot] != Debuff.None)
-            hints.Add($"Debuff: {(_debuffs[slot] == Debuff.BubbleWeave ? "bubble" : "bind")}", false);
+            hints.Add(Loc.F("Debuff: {0}", (_debuffs[slot] == Debuff.BubbleWeave ? Loc.T("bubble") : Loc.T("bind"))), false);
         if (_resolution != Resolve.None && _debuffs[slot] != Debuff.None && Gales.Count == 4 && _crystals != null)
         {
             var finalPos = CalculateMovements(slot, actor).LastOrDefault((actor.Position, actor.Position)).Item2;

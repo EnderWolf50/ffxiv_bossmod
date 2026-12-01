@@ -30,7 +30,7 @@ class Wingblade(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_lastSeq.Count > 0)
-            hints.Add($"Sequence: {string.Join(" -> ", _lastSeq.Select(a => a.Rad < 0 ? "Right" : "Left"))}");
+            hints.Add(Loc.F("Sequence: {0}", string.Join(" -> ", _lastSeq.Select(a => a.Rad < 0 ? Loc.T("Right") : Loc.T("Left")))));
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

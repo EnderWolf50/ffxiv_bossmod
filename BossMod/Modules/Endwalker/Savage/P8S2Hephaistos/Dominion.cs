@@ -20,7 +20,7 @@ class Dominion : Components.UniformStackSpread
 
         if (NumDeformations >= 4)
         {
-            hints.Add($"Soak order: {(_secondOrder[slot] ? "2" : "1")}", ShouldSoak(slot) && !ActiveTowers().Any(t => actor.Position.InCircle(t.Position, _towerRadius)));
+            hints.Add(Loc.F("Soak order: {0}", (_secondOrder[slot] ? "2" : "1")), ShouldSoak(slot) && !ActiveTowers().Any(t => actor.Position.InCircle(t.Position, _towerRadius)));
         }
     }
 

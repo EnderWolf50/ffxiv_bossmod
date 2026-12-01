@@ -16,12 +16,12 @@ class TrinityOfSouls(BossModule module) : Components.GenericAOEs(module)
         {
             var hint = _moves switch
             {
-                0 => "stay",
-                1 => "move after first",
-                2 => "move before last",
-                _ => "move twice"
+                0 => Loc.T("stay"),
+                1 => Loc.T("move after first"),
+                2 => Loc.T("move before last"),
+                _ => Loc.T("move twice")
             };
-            hints.Add($"Trinity: {hint}");
+            hints.Add(Loc.F("Trinity: {0}", hint));
         }
     }
 

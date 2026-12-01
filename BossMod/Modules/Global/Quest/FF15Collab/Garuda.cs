@@ -64,7 +64,7 @@ class Microburst(BossModule module) : Components.StandardAOEs(module, AID.Microb
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (casting)
-            hints.Add($"Keep using duty action on the {Module.Enemies(OID.Monolith).FirstOrDefault()!.Name}s to stay out of the AOE!");
+            hints.Add(Loc.F("Keep using duty action on the {0}s to stay out of the AOE!", Module.Enemies(OID.Monolith).FirstOrDefault()!.Name));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -98,7 +98,7 @@ class MistralShriek(BossModule module) : Components.StandardAOEs(module, AID.Mis
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (casting)
-            hints.Add($"Use duty action to teleport to the {Module.Enemies(OID.Monolith).FirstOrDefault()!.Name} at the opposite side of Garuda!");
+            hints.Add(Loc.F("Use duty action to teleport to the {0} at the opposite side of Garuda!", Module.Enemies(OID.Monolith).FirstOrDefault()!.Name));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

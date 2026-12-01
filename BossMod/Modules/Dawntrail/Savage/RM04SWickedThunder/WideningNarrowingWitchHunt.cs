@@ -57,7 +57,7 @@ class WideningNarrowingWitchHuntBait(BossModule module) : Components.GenericBait
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (CurMechanic != Mechanic.None)
-            hints.Add($"Next bait: {CurMechanic}");
+            hints.Add(Loc.F("Next bait: {0}", CurMechanic switch { Mechanic.Near => Loc.T("Near"), Mechanic.Far => Loc.T("Far"), var m => m.ToString() }));
     }
 
     public override void OnStatusGain(Actor actor, ActorStatus status)

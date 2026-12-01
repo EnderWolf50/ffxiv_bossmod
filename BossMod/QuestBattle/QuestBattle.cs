@@ -410,21 +410,21 @@ public abstract class QuestBattle : ZoneModule
         ImGui.SameLine();
         UIMisc.HelpMarker("Attempt to leave duty by directly sending the \"abandon duty\" packet, which may be able to bypass the out-of-combat restriction. Only works in some duties.");
 
-        ImGui.Text($"Module: {GetType().Name}");
+        ImGui.Text(Loc.F("Module: {0}", GetType().Name));
         DrawObjectives();
 
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.TextUnformatted($"Zone: {World.CurrentZone} / CFC: {World.CurrentCFCID}");
+        ImGui.TextUnformatted(Loc.F("Zone: {0} / CFC: {1}", World.CurrentZone, World.CurrentCFCID));
         ImGui.SameLine();
         DrawGenerateModule();
         if (World.Party.Player() is Actor player)
         {
-            ImGui.TextUnformatted($"Position: {Utils.Vec3String(player.PosRot.XYZ())}");
+            ImGui.TextUnformatted(Loc.F("Position: {0}", Utils.Vec3String(player.PosRot.XYZ())));
             ImGui.SameLine();
-            if (ImGui.Button("Copy vec"))
+            if (ImGui.Button(Loc.Label("Copy vec")))
             {
                 var x = player.PosRot.X;
                 var y = player.PosRot.Y;
@@ -432,7 +432,7 @@ public abstract class QuestBattle : ZoneModule
                 ImGui.SetClipboardText($"new Vector3({x:F2}f, {y:F2}f, {z:F2}f)");
             }
             ImGui.SameLine();
-            if (ImGui.Button("Copy moveto"))
+            if (ImGui.Button(Loc.Label("Copy moveto")))
             {
                 var x = player.PosRot.X;
                 var y = player.PosRot.Y;
@@ -441,19 +441,19 @@ public abstract class QuestBattle : ZoneModule
             }
             if (World.Actors.Find(player.TargetID) is Actor tar)
             {
-                ImGui.TextUnformatted($"Target: {tar.Name} ({tar.Type}; {tar.OID:X}) (hb={tar.HitboxRadius})");
-                ImGui.TextUnformatted($"Distance: {player.DistanceToHitbox(tar)}");
-                ImGui.TextUnformatted($"Angle: {player.AngleTo(tar)}");
+                ImGui.TextUnformatted(Loc.F("Target: {0} ({1}; {2:X}) (hb={3})", tar.Name, tar.Type, tar.OID, tar.HitboxRadius));
+                ImGui.TextUnformatted(Loc.F("Distance: {0}", player.DistanceToHitbox(tar)));
+                ImGui.TextUnformatted(Loc.F("Angle: {0}", player.AngleTo(tar)));
             }
 
             ImGui.Spacing();
             ImGui.Separator();
             ImGui.Spacing();
 
-            if (ImGui.Button("Record position"))
+            if (ImGui.Button(Loc.Label("Record position")))
                 _debugWaymarks.Add(player.Position);
 
-            if (ImGui.Button("Copy all"))
+            if (ImGui.Button(Loc.Label("Copy all")))
                 ImGui.SetClipboardText(string.Join(", ", _debugWaymarks.Select(w => $"new({w.X:F2}f, {w.Z:F2}f)")));
 
             foreach (var w in _debugWaymarks)
@@ -641,15 +641,15 @@ public abstract class QuestBattle : ZoneModule
 
     private void DrawObjectives()
     {
-        if (ImGui.Button(Paused ? "Resume" : "Pause"))
+        if (ImGui.Button(Paused ? Loc.Label("Resume") : Loc.Label("Pause")))
             Paused ^= true;
 
         ImGui.SameLine();
 
-        if (ImGui.Button("Skip current step"))
+        if (ImGui.Button(Loc.Label("Skip current step")))
             CurrentObjectiveIndex++;
         ImGui.SameLine();
-        if (ImGui.Button("Restart from step 1"))
+        if (ImGui.Button(Loc.Label("Restart from step 1")))
             CurrentObjectiveIndex = 0;
 
         ImGui.Spacing();
@@ -661,7 +661,7 @@ public abstract class QuestBattle : ZoneModule
             var n = Objectives[i];
             var highlight = i == CurrentObjectiveIndex;
             using var c = ImRaii.PushColor(ImGuiCol.Text, highlight ? ImGuiColors.DalamudWhite : ImGuiColors.DalamudGrey);
-            ImGui.TextUnformatted($"#{i + 1} {n.DisplayName}");
+            ImGui.TextUnformatted($"#{i + 1} {Loc.T(n.DisplayName)}");
             if (highlight)
             {
                 foreach (var vec in CurrentWaypoints)
@@ -682,7 +682,7 @@ public abstract class QuestBattle : ZoneModule
         if (World.CurrentCFCID == 0)
             return;
 
-        if (ImGui.Button("Generate module stub"))
+        if (ImGui.Button(Loc.Label("Generate module stub")))
         {
             var cfc = Service.LuminaRow<Lumina.Excel.Sheets.ContentFinderCondition>(World.CurrentCFCID);
             if (cfc == null)

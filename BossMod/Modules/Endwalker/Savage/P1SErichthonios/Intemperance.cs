@@ -88,7 +88,7 @@ class Intemperance(BossModule module) : BossComponent(module)
 
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"Order: {_curState}, pattern: {_pattern}.");
+        hints.Add(Loc.F("Order: {0}, pattern: {1}.", _curState switch { State.Unknown => Loc.T("Unknown"), State.TopToBottom => Loc.T("TopToBottom"), State.BottomToTop => Loc.T("BottomToTop"), var s => s.ToString() }, _pattern switch { Pattern.Unknown => Loc.T("Unknown"), Pattern.Symmetrical => Loc.T("Symmetrical"), Pattern.Asymmetrical => Loc.T("Asymmetrical"), var p => p.ToString() }));
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

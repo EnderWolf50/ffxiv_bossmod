@@ -43,7 +43,7 @@ class RemedyBombEnrage(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_enrage != default)
-            hints.Add($"Remedy bomb is enraging in {(_enrage - WorldState.CurrentTime).TotalSeconds:f1}s, kill it!");
+            hints.Add(Loc.F("Remedy bomb is enraging in {0:f1}s, kill it!", (_enrage - WorldState.CurrentTime).TotalSeconds));
     }
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
@@ -68,7 +68,7 @@ class MassiveBurstEnrage(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_enrage != default)
-            hints.Add($"Boss will cast a roomwide in {(_enrage - WorldState.CurrentTime).TotalSeconds:f1}s, stun it with the Lavabomb!");
+            hints.Add(Loc.F("Boss will cast a roomwide in {0:f1}s, stun it with the Lavabomb!", (_enrage - WorldState.CurrentTime).TotalSeconds));
     }
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {

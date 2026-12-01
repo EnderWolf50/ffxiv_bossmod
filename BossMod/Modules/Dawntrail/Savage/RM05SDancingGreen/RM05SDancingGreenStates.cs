@@ -58,7 +58,7 @@ class LetsDance(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Frogs.Count > 0)
-            hints.Add(Loc.F("Order: {0}", string.Join(" -> ", Frogs.Select(s => s.ToString()))));
+            hints.Add(Loc.F("Order: {0}", string.Join(" -> ", Frogs.Select(s => s switch { Dir.Left => Loc.T("Left"), Dir.Right => Loc.T("Right"), Dir.Up => Loc.T("Up"), Dir.Down => Loc.T("Down"), var d => d.ToString() }))));
     }
 }
 

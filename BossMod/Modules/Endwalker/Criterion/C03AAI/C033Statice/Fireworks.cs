@@ -7,7 +7,7 @@ class Fireworks(BossModule module) : Components.UniformStackSpread(module, 3, 20
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (TetheredAdds[slot] is var add && add != null)
-            hints.Add($"Tether: {((OID)add.OID is OID.NSurprisingMissile or OID.SSurprisingMissile ? "missile" : "claw")}", false);
+            hints.Add(Loc.F("Tether: {0}", ((OID)add.OID is OID.NSurprisingMissile or OID.SSurprisingMissile ? Loc.T("missile") : Loc.T("claw"))), false);
         base.AddHints(slot, actor, hints);
     }
 
@@ -262,7 +262,7 @@ class Fireworks1Hints(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_pattern.Any())
-            hints.Add($"Pattern: {_pattern}");
+            hints.Add(Loc.F("Pattern: {0}", _pattern));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

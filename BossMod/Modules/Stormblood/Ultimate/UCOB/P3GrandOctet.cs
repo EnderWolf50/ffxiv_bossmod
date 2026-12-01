@@ -21,14 +21,14 @@ class P3GrandOctet(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_baitOrder[slot] >= NextBaitOrder)
-            hints.Add($"Bait {_baitOrder[slot]}", false);
+            hints.Add(Loc.F("Bait {0}", _baitOrder[slot]), false);
         base.AddHints(slot, actor, hints);
     }
 
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_diveOrder != 0)
-            hints.Add($"Move {(_diveOrder < 0 ? "CW" : "CCW")}");
+            hints.Add(Loc.F("Move {0}", (_diveOrder < 0 ? Loc.T("CW") : Loc.T("CCW"))));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

@@ -59,7 +59,7 @@ class ChestThump(BossModule module) : BossComponent(module)
         if (casting && NumCasts == 0)
             hints.Add(Loc.F("Raidwide"));
         if (casting && NumCasts > 0)
-            hints.Add($"Raidwide x5");
+            hints.Add(Loc.F("Raidwide x5"));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

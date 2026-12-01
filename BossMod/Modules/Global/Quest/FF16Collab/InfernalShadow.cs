@@ -173,7 +173,7 @@ class BurningStrike(BossModule module) : BossComponent(module)
         if (casting && defendtargetable == null)
             hints.Add("Prepare to defend Clive!");
         if (defendtargetable != null)
-            hints.Add($"Interact with {Module.Enemies(OID.DefendClive).FirstOrDefault()!.Name} and solve a QTE!");
+            hints.Add(Loc.F("Interact with {0} and solve a QTE!", Module.Enemies(OID.DefendClive).FirstOrDefault()!.Name));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

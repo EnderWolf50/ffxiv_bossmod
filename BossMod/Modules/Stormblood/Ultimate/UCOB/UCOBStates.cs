@@ -849,7 +849,7 @@ class UCOBStates : StateMachineBuilder
             .SetHint(StateMachine.StateHint.Tankbuster);
         ComponentCondition<P5AhkMorn>(id + 0x10, 2.1f, comp => comp.NumCasts >= 2)
             .SetHint(StateMachine.StateHint.Tankbuster);
-        ComponentCondition<P5AhkMorn>(id + 0x20, 1.1f * (count - 2), comp => comp.NumCasts >= count, $"Tankbuster hint {count}")
+        ComponentCondition<P5AhkMorn>(id + 0x20, 1.1f * (count - 2), comp => comp.NumCasts >= count, Loc.FDeferred("Tankbuster hint {0}", count))
             .DeactivateOnExit<P5AhkMorn>()
             .SetHint(StateMachine.StateHint.Tankbuster);
     }

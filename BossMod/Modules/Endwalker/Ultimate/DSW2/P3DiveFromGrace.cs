@@ -103,13 +103,13 @@ class P3DiveFromGrace(BossModule module) : Components.CastTowers(module, AID.Dar
         if (state.JumpOrder > 0)
             hints.Add(Loc.F("Order: {0}", state.JumpOrder), false);
         if (_haveDirections)
-            hints.Add($"Spot: {state.AssignedSpot switch
+            hints.Add(Loc.F("Spot: {0}", state.AssignedSpot switch
             {
                 1 => _config.P3DiveFromGraceLookWest ? "W" : "E",
                 2 => "S",
                 3 => _config.P3DiveFromGraceLookWest ? "E" : "W",
-                _ => "flex"
-            }}", false);
+                _ => Loc.T("flex")
+            }), false);
 
         base.AddHints(slot, actor, hints);
     }
@@ -123,7 +123,7 @@ class P3DiveFromGrace(BossModule module) : Components.CastTowers(module, AID.Dar
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_haveDirections)
-            hints.Add($"Arrows for: {(_ordersWithArrows.Any() ? string.Join(", ", _ordersWithArrows.SetBits()) : "none")}");
+            hints.Add(Loc.F("Arrows for: {0}", (_ordersWithArrows.Any() ? string.Join(", ", _ordersWithArrows.SetBits()) : Loc.T("none"))));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

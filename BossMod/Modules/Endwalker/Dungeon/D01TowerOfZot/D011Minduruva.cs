@@ -68,7 +68,7 @@ class Poison(BossModule module) : BossComponent(module)
             hints.Add("Cleanse yourself! (Poison).");
         foreach (var c in _poisoned)
             if (!_poisoned.Contains(actor) && (actor.Role == Role.Healer || actor.Class == Class.BRD))
-                hints.Add($"Cleanse {c.Name} (Poison)");
+                hints.Add(Loc.F("Cleanse {0} (Poison)", c.Name));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

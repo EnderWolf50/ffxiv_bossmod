@@ -677,7 +677,7 @@ class DSW2States : StateMachineBuilder
         ComponentCondition<P7FlamesIceOfAscalon>(id + 0x11, 0.1f, comp => comp.NumCasts > 0, "In/out")
             .DeactivateOnExit<P7FlamesIceOfAscalon>();
         ComponentCondition<P7AkhMornsEdge>(id + 0x20, 2.1f, comp => comp.NumCasts >= 2);
-        ComponentCondition<P7AkhMornsEdge>(id + 0x30, 1.1f * (count - 2) - 0.1f, comp => comp.NumCasts >= count, $"Towers {count}")
+        ComponentCondition<P7AkhMornsEdge>(id + 0x30, 1.1f * (count - 2) - 0.1f, comp => comp.NumCasts >= count, Loc.FDeferred("Towers {0}", count))
             .DeactivateOnExit<P7AkhMornsEdge>();
         P7Trinity(id + 0x100, 6.4f);
     }

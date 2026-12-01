@@ -62,10 +62,10 @@ class HeatingUpHints(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (SpreadAt[slot] != default)
-            hints.Add($"Defamation in {(SpreadAt[slot] - WorldState.CurrentTime).TotalSeconds:f1}s", false);
+            hints.Add(Loc.F("Defamation in {0:f1}s", (SpreadAt[slot] - WorldState.CurrentTime).TotalSeconds), false);
 
         if (StackAt[slot] != default)
-            hints.Add($"Party stack in {(StackAt[slot] - WorldState.CurrentTime).TotalSeconds:f1}s", false);
+            hints.Add(Loc.F("Party stack in {0:f1}s", (StackAt[slot] - WorldState.CurrentTime).TotalSeconds), false);
     }
 }
 

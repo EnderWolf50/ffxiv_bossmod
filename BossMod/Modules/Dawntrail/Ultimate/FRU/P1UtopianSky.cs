@@ -63,7 +63,7 @@ class P1UtopianSkySpreadStack(BossModule module) : Components.UniformStackSpread
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (CurMechanic != Mechanic.None)
-            hints.Add(Loc.F("Next: {0}", CurMechanic));
+            hints.Add(Loc.F("Next: {0}", CurMechanic switch { Mechanic.Spread => Loc.T("Spread"), Mechanic.Stack => Loc.T("Stack"), var m => m.ToString() }));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

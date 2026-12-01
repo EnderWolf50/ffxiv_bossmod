@@ -148,15 +148,15 @@ class HighConcept1(BossModule module) : HighConceptCommon(module)
             (Mechanic.Explosion1, PlayerRole.ShortAlpha) => "A -> N or chill",
             (Mechanic.Explosion1, PlayerRole.ShortBeta) => "B -> adjust or chill",
             (Mechanic.Explosion1, PlayerRole.ShortGamma) => "C -> S or chill",
-            (Mechanic.Explosion1, PlayerRole.LongAlpha) => $"2 -> A -> {longTowers}+N",
-            (Mechanic.Explosion1, PlayerRole.LongBeta) => $"3 -> B -> {longTowers}+adjust",
-            (Mechanic.Explosion1, PlayerRole.LongGamma) => $"3 -> C -> {longTowers}+S",
-            (Mechanic.Explosion1, PlayerRole.Stack2) => $"2 -> A/B -> {shortTowers}",
-            (Mechanic.Explosion1, PlayerRole.Stack3) => $"3 -> C/B -> {shortTowers}",
+            (Mechanic.Explosion1, PlayerRole.LongAlpha) => Loc.F("2 -> A -> {0}+N", longTowers),
+            (Mechanic.Explosion1, PlayerRole.LongBeta) => Loc.F("3 -> B -> {0}+adjust", longTowers),
+            (Mechanic.Explosion1, PlayerRole.LongGamma) => Loc.F("3 -> C -> {0}+S", longTowers),
+            (Mechanic.Explosion1, PlayerRole.Stack2) => Loc.F("2 -> A/B -> {0}", shortTowers),
+            (Mechanic.Explosion1, PlayerRole.Stack3) => Loc.F("3 -> C/B -> {0}", shortTowers),
 
             (Mechanic.Towers1, PlayerRole.ShortAlpha) => FirstTowers switch
             {
-                TowerColor.Purple => $"chill -> {shortTowers}+N",
+                TowerColor.Purple => Loc.F("chill -> {0}+N", shortTowers),
                 TowerColor.Blue or TowerColor.Green => "N -> chill",
                 _ => "N or chill"
             },
@@ -165,68 +165,68 @@ class HighConcept1(BossModule module) : HighConceptCommon(module)
             (Mechanic.Towers1, PlayerRole.ShortBeta) => FirstTowers switch
             {
                 TowerColor.Purple => "N -> chill",
-                TowerColor.Blue => $"chill -> {shortTowers}+adjust",
+                TowerColor.Blue => Loc.F("chill -> {0}+adjust", shortTowers),
                 TowerColor.Green => "S -> chill",
                 _ => "adjust or chill"
             },
-            (Mechanic.Explosion2, PlayerRole.ShortBeta) => FirstTowers == TowerColor.Blue ? $"{shortTowers}+adjust" : "chill",
+            (Mechanic.Explosion2, PlayerRole.ShortBeta) => FirstTowers == TowerColor.Blue ? Loc.F("{0}+adjust", shortTowers) : "chill",
             (Mechanic.Towers2, PlayerRole.ShortBeta) => FirstTowers != TowerColor.Blue ? "chill" : SecondTowersHC1 switch
             {
                 TowerColor.Purple => $"{shortTowers}+N",
                 TowerColor.Blue => "chill",
                 TowerColor.Green => $"{shortTowers}+S",
-                _ => $"{shortTowers}+adjust"
+                _ => Loc.F("{0}+adjust", shortTowers)
             },
 
             (Mechanic.Towers1, PlayerRole.ShortGamma) => FirstTowers switch
             {
                 TowerColor.Purple or TowerColor.Blue => "S -> chill",
-                TowerColor.Green => $"chill -> {shortTowers}+S",
+                TowerColor.Green => Loc.F("chill -> {0}+S", shortTowers),
                 _ => "S or chill"
             },
             (Mechanic.Explosion2 or Mechanic.Towers2, PlayerRole.ShortGamma) => FirstTowers == TowerColor.Green && SecondTowersHC1 != TowerColor.Green ? $"{shortTowers}+S" : "chill",
 
-            (Mechanic.Towers1 or Mechanic.Explosion2, PlayerRole.LongAlpha) => $"A -> {longTowers}+N",
+            (Mechanic.Towers1 or Mechanic.Explosion2, PlayerRole.LongAlpha) => Loc.F("A -> {0}+N", longTowers),
             (Mechanic.Towers2, PlayerRole.LongAlpha) => SecondTowersHC1 != TowerColor.Purple ? $"{longTowers}+N" : "chill",
 
-            (Mechanic.Towers1 or Mechanic.Explosion2, PlayerRole.LongBeta) => $"B -> {longTowers}+adjust",
+            (Mechanic.Towers1 or Mechanic.Explosion2, PlayerRole.LongBeta) => Loc.F("B -> {0}+adjust", longTowers),
             (Mechanic.Towers2, PlayerRole.LongBeta) => SecondTowersHC1 switch
             {
                 TowerColor.Purple => $"{longTowers}+N",
                 TowerColor.Blue => "chill",
                 TowerColor.Green => $"{longTowers}+S",
-                _ => $"{longTowers}+adjust"
+                _ => Loc.F("{0}+adjust", longTowers)
             },
 
-            (Mechanic.Towers1 or Mechanic.Explosion2, PlayerRole.LongGamma) => $"C -> {longTowers}+S",
+            (Mechanic.Towers1 or Mechanic.Explosion2, PlayerRole.LongGamma) => Loc.F("C -> {0}+S", longTowers),
             (Mechanic.Towers2, PlayerRole.LongGamma) => SecondTowersHC1 != TowerColor.Green ? $"{longTowers}+S" : "chill",
 
             (Mechanic.Towers1 or Mechanic.Explosion2, PlayerRole.Stack2) => FirstTowers switch
             {
-                TowerColor.Purple => $"B -> {shortTowers}+adjust",
-                TowerColor.Blue or TowerColor.Green => $"A -> {shortTowers}+N",
-                _ => $"A/B -> {shortTowers}"
+                TowerColor.Purple => Loc.F("B -> {0}+adjust", shortTowers),
+                TowerColor.Blue or TowerColor.Green => Loc.F("A -> {0}+N", shortTowers),
+                _ => Loc.F("A/B -> {0}", shortTowers)
             },
             (Mechanic.Towers2, PlayerRole.Stack2) => FirstTowers == TowerColor.Purple ? SecondTowersHC1 switch
             {
                 TowerColor.Purple => $"{shortTowers}+N",
                 TowerColor.Blue => "chill",
                 TowerColor.Green => $"{shortTowers}+S",
-                _ => $"{shortTowers}+adjust"
+                _ => Loc.F("{0}+adjust", shortTowers)
             } : SecondTowersHC1 != TowerColor.Purple ? $"{shortTowers}+N" : "chill",
 
             (Mechanic.Towers1 or Mechanic.Explosion2, PlayerRole.Stack3) => FirstTowers switch
             {
-                TowerColor.Purple or TowerColor.Blue => $"C -> {shortTowers}+S",
-                TowerColor.Green => $"B -> {shortTowers}+adjust",
-                _ => $"C/B -> {shortTowers}"
+                TowerColor.Purple or TowerColor.Blue => Loc.F("C -> {0}+S", shortTowers),
+                TowerColor.Green => Loc.F("B -> {0}+adjust", shortTowers),
+                _ => Loc.F("C/B -> {0}", shortTowers)
             },
             (Mechanic.Towers2, PlayerRole.Stack3) => FirstTowers == TowerColor.Green ? SecondTowersHC1 switch
             {
                 TowerColor.Purple => $"{shortTowers}+N",
                 TowerColor.Blue => "chill",
                 TowerColor.Green => $"{shortTowers}+S",
-                _ => $"{shortTowers}+adjust"
+                _ => Loc.F("{0}+adjust", shortTowers)
             } : SecondTowersHC1 != TowerColor.Green ? $"{shortTowers}+S" : "chill",
 
             _ => ""

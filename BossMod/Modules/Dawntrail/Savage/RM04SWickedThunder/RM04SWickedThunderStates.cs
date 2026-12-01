@@ -172,10 +172,10 @@ class RM04SWickedThunderStates : StateMachineBuilder
 
     private void ElectronStream(uint id, float delay, int count)
     {
-        CastMulti(id, [AID.ElectronStream1, AID.ElectronStream2], delay, 6, $"Side {count}")
+        CastMulti(id, [AID.ElectronStream1, AID.ElectronStream2], delay, 6, Loc.FDeferred("Side {0}", count))
             .ActivateOnEnter<ElectronStream>()
             .DeactivateOnExit<ElectronStream>();
-        ComponentCondition<ElectronStreamCurrent>(id + 2, 5.1f, comp => comp.NumCasts > 0, $"Debuffs {count}", checkDelay: 5) // if proximity debuff holder dies, everything explodes early
+        ComponentCondition<ElectronStreamCurrent>(id + 2, 5.1f, comp => comp.NumCasts > 0, Loc.FDeferred("Debuffs {0}", count), checkDelay: 5) // if proximity debuff holder dies, everything explodes early
             .ActivateOnEnter<ElectronStreamCurrent>()
             .DeactivateOnExit<ElectronStreamCurrent>();
     }

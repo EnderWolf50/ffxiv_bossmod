@@ -37,11 +37,11 @@ class FledglingFlight(BossModule module) : BossComponent(module)
 
         if (_playerAOECount[slot] < _playerDeathTollStacks[slot])
         {
-            hints.Add($"Enter more aoes ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
+            hints.Add(Loc.F("Enter more aoes ({0}/{1})!", _playerAOECount[slot], _playerDeathTollStacks[slot]));
         }
         else if (_playerAOECount[slot] > _playerDeathTollStacks[slot])
         {
-            hints.Add($"GTFO from eyes ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
+            hints.Add(Loc.F("GTFO from eyes ({0}/{1})!", _playerAOECount[slot], _playerDeathTollStacks[slot]));
         }
     }
 

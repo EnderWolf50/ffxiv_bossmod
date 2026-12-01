@@ -90,7 +90,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Trounce (Cone AOE) from the South and North wall. \nMake sure to stay near him to dodge the AOE. \n{Module.PrimaryActor.Name} will also cast Ecliptic Meteor at 15% HP, plan accordingly!");
+        hints.Add(Loc.F("{0} will cast Trounce (Cone AOE) from the South and North wall. \nMake sure to stay near him to dodge the AOE. \n{1} will also cast Ecliptic Meteor at 15% HP, plan accordingly!", Module.PrimaryActor.Name, Module.PrimaryActor.Name));
     }
 }
 

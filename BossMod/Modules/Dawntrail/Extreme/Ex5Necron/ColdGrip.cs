@@ -117,6 +117,6 @@ class ExistentialDread(BossModule module) : Components.GenericAOEs(module, AID.E
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_safeSide != default)
-            hints.Add($"Safe side: {_safeSide}");
+            hints.Add(Loc.F("Safe side: {0}", _safeSide switch { Side.Left => Loc.T("Left"), Side.Right => Loc.T("Right"), var side => side.ToString() }));
     }
 }

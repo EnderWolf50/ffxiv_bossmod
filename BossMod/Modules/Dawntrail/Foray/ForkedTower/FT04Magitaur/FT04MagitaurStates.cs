@@ -60,7 +60,7 @@ class FT04MagitaurStates : StateMachineBuilder
         for (var i = 1u; i < count; i++)
         {
             var cnt = 6 * i;
-            lastState = ComponentCondition<UnsealAutos>(id + 0x10 + i, 3.2f, a => a.NumCasts > cnt, $"Autos {i + 1}", maxOverdue: 1000);
+            lastState = ComponentCondition<UnsealAutos>(id + 0x10 + i, 3.2f, a => a.NumCasts > cnt, Loc.FDeferred("Autos {0}", i + 1), maxOverdue: 1000);
         }
         lastState.DeactivateOnExit<UnsealAutos>();
     }

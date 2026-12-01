@@ -91,7 +91,7 @@ class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTowers(mod
         // note: we're not showing standard 'soak/gtfo' hints, they are useless - player should know where to go based on other hints...
         if (_players[slot].PreyDistance is var dist && dist > 0)
         {
-            hints.Add($"Prey distance: {dist}deg", false);
+            hints.Add(Loc.F("Prey distance: {0}deg", dist), false);
         }
     }
 
@@ -216,8 +216,8 @@ class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTowers(mod
 
     private void InitAssignments()
     {
-        _preySwap = "unconfigured";
-        _preyHint = "unknown";
+        _preySwap = Loc.T("unconfigured");
+        _preyHint = Loc.T("unknown");
         var config = Service.Config.Get<DSW2Config>();
         if (InitQuadrantAssignments(config))
         {
@@ -308,7 +308,7 @@ class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTowers(mod
                     SwapPreyQuadrants(1, 2);
                     break;
             }
-            _preySwap = "both";
+            _preySwap = Loc.T("both");
         }
         else if (q1swap || q2swap)
         {
@@ -365,7 +365,7 @@ class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTowers(mod
                 //_assignmentDebug |= AssignmentDebug.OuterSync;
             }
         }
-        _preyHint = q12cw ? "cw" : "ccw";
+        _preyHint = q12cw ? Loc.T("cw") : Loc.T("ccw");
 
         // try individual mixed swap, if allowed
         // note that for 1-1 or 1-2 patterns, this can never be better than sync swap (since there are only 2 options anyway)
@@ -375,7 +375,7 @@ class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTowers(mod
         {
             q1selected = 1;
             q2selected = 1;
-            _preyHint = "center";
+            _preyHint = Loc.T("center");
             // note: q12cw is now meaningless, but it doesn't matter
             //_assignmentDebug |= AssignmentDebug.OuterCenter;
         }

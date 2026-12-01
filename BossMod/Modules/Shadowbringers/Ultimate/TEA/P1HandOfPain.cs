@@ -9,7 +9,7 @@ class P1HandOfPain(BossModule module) : Components.CastCounter(module, AID.HandO
         if (boss != null && hand != null)
         {
             var diff = (int)(hand.HPMP.CurHP - boss.HPMP.CurHP) * 100.0f / boss.HPMP.MaxHP;
-            hints.Add($"Hand HP: {(diff > 0 ? "+" : "")}{diff:f1}%");
+            hints.Add(Loc.F("Hand HP: {0}{1:f1}%", (diff > 0 ? "+" : ""), diff));
         }
     }
 }

@@ -64,7 +64,7 @@ public abstract class DuelFarm<Duel> : ZoneModule where Duel : struct, Enum
 
     public override bool WantDrawExtra() => _globalConfig.Enabled;
 
-    public override string WindowName() => $"{Zone}###Eureka module";
+    public override string WindowName() => $"{Loc.T(Zone)}###Eureka module";
 
     protected virtual void AddAIHints(int playerSlot, Actor player, AIHints hints) { }
 
@@ -107,19 +107,19 @@ public abstract class DuelFarm<Duel> : ZoneModule where Duel : struct, Enum
         var modified = false;
 
         ImGui.SetNextItemWidth(200);
-        modified |= ImGui.Checkbox("Enable", ref _globalConfig.Enabled);
+        modified |= ImGui.Checkbox(Loc.Label("Enable"), ref _globalConfig.Enabled);
 
         var tar = FarmTarget;
-        if (UICombo.Enum("Prep", ref tar, t => GetAttr(t)?.Label ?? t.ToString()))
+        if (UICombo.Enum(Loc.Label("Prep"), ref tar, t => GetAttr(t)?.Label ?? t.ToString()))
             FarmTarget = tar;
 
         ImGui.Spacing();
 
         ImGui.SetNextItemWidth(200);
-        modified |= ImGui.DragFloat("Max distance to look for new mobs", ref _globalConfig.MaxPullDistance, 1, 20, 120);
+        modified |= ImGui.DragFloat(Loc.Label("Max distance to look for new mobs"), ref _globalConfig.MaxPullDistance, 1, 20, 120);
         ImGui.SetNextItemWidth(200);
-        modified |= ImGui.DragInt("Max mobs to pull (set to 0 for no limit)", ref _globalConfig.MaxPullCount, 1, 0, 30);
-        modified |= ImGui.Checkbox("Assist mode (only attack mobs that are already in combat)", ref _globalConfig.AssistMode);
+        modified |= ImGui.DragInt(Loc.Label("Max mobs to pull (set to 0 for no limit)"), ref _globalConfig.MaxPullCount, 1, 0, 30);
+        modified |= ImGui.Checkbox(Loc.Label("Assist mode (only attack mobs that are already in combat)"), ref _globalConfig.AssistMode);
 
         if (modified)
             _globalConfig.Modified.Fire();

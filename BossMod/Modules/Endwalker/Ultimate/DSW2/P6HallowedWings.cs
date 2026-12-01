@@ -97,7 +97,7 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_caster != null)
-            hints.Add($"Tankbuster {(_far ? "far" : "near")}");
+            hints.Add(Loc.F("Tankbuster {0}", (_far ? Loc.T("far") : Loc.T("near"))));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

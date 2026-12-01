@@ -114,7 +114,7 @@ class LightningRod(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Mines.Count > 0)
-            hints.Add($"Detonate mines! {(Activation - WorldState.CurrentTime).TotalSeconds:f1}s remaining", false);
+            hints.Add(Loc.F("Detonate mines! {0:f1}s remaining", (Activation - WorldState.CurrentTime).TotalSeconds), false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

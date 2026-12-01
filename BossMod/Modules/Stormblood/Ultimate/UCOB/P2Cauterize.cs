@@ -17,7 +17,7 @@ class P2Cauterize(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (BaitOrder[slot] >= NextBaitOrder)
-            hints.Add($"Bait {BaitOrder[slot]}", false);
+            hints.Add(Loc.F("Bait {0}", BaitOrder[slot]), false);
         base.AddHints(slot, actor, hints);
     }
 

@@ -31,9 +31,9 @@ class Hints2(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (!Module.Enemies(OID.LeftClaw).All(e => e.IsDead))
-            hints.Add($"{Module.Enemies(OID.LeftClaw).FirstOrDefault()!.Name} counters magical damage!");
+            hints.Add(Loc.F("{0} counters magical damage!", Module.Enemies(OID.LeftClaw).FirstOrDefault()!.Name));
         if (!Module.Enemies(OID.RightClaw).All(e => e.IsDead))
-            hints.Add($"{Module.Enemies(OID.RightClaw).FirstOrDefault()!.Name} counters physical damage!");
+            hints.Add(Loc.F("{0} counters physical damage!", Module.Enemies(OID.RightClaw).FirstOrDefault()!.Name));
     }
 }
 
@@ -41,7 +41,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} is weak to lightning spells.\nDuring the fight he will spawn one of each claws as known from act 1.\nIf available use the Ram's Voice + Ultravibration combo for instant kill.");
+        hints.Add(Loc.F("{0} is weak to lightning spells.\nDuring the fight he will spawn one of each claws as known from act 1.\nIf available use the Ram's Voice + Ultravibration combo for instant kill.", Module.PrimaryActor.Name));
     }
 }
 

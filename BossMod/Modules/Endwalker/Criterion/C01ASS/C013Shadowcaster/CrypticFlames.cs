@@ -11,7 +11,7 @@ class CrypticFlames(BossModule module) : BossComponent(module)
     {
         var order = _playerOrder[slot];
         if (order != 0)
-            hints.Add($"Break order: {order}", order == CurrentBreakOrder);
+            hints.Add(Loc.F("Break order: {0}", order), order == CurrentBreakOrder);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

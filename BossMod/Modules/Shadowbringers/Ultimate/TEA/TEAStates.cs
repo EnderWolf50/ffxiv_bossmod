@@ -70,7 +70,7 @@ class TEAStates : StateMachineBuilder
 
     private State P1HandOfPain(uint id, float delay, int seq)
     {
-        return ComponentCondition<P1HandOfPain>(id, delay, comp => comp.NumCasts >= seq, $"HP check {seq}");
+        return ComponentCondition<P1HandOfPain>(id, delay, comp => comp.NumCasts >= seq, Loc.FDeferred("HP check {0}", seq));
     }
 
     private void P1HandsProteansDollsCleaves(uint id, float delay)

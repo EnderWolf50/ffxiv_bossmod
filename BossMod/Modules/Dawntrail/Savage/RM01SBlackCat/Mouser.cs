@@ -114,7 +114,7 @@ class ElevateAndEviscerate(BossModule module) : Components.CastCounter(module, A
 
         if (CurrentTarget == actor)
         {
-            hints.Add($"{(_currentKnockbackDistance > 0 ? "Knockback" : "Hit")} in {Math.Max(0, (_currentDeadline - Module.WorldState.CurrentTime).TotalSeconds):f1}s", false);
+            hints.Add(Loc.F("{0} in {1:f1}s", (_currentKnockbackDistance > 0 ? Loc.T("Knockback") : Loc.T("Hit")), Math.Max(0, (_currentDeadline - Module.WorldState.CurrentTime).TotalSeconds)), false);
 
             var adjPos = actor.Position;
             if (_currentKnockbackDistance > 0)

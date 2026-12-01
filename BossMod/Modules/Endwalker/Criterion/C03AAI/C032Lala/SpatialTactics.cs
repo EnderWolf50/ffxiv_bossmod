@@ -21,7 +21,7 @@ class SpatialTactics(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_remainingStacks[slot] > 0)
-            hints.Add($"Remaining stacks: {_remainingStacks[slot]}", false);
+            hints.Add(Loc.F("Remaining stacks: {0}", _remainingStacks[slot]), false);
         base.AddHints(slot, actor, hints);
     }
 

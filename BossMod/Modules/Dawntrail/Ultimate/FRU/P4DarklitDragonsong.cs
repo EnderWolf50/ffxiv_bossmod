@@ -13,7 +13,7 @@ class P4DarklitDragonsong(BossModule module) : BossComponent(module)
     {
         var southTower = TowerSoakers & AssignS;
         if (southTower.Any())
-            hints.Add($"Water in {((southTower & Stacks).Any() ? "S" : "N")} tower");
+            hints.Add(Loc.F("Water in {0} tower", ((southTower & Stacks).Any() ? "S" : "N")));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

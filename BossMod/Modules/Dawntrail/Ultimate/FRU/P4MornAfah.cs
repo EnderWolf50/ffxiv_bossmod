@@ -28,7 +28,7 @@ class P4MornAfahHPCheck(BossModule module) : BossComponent(module)
         if (usurper != null && oracle != null)
         {
             var diff = (int)(usurper.HPMP.CurHP - oracle.HPMP.CurHP) * 100.0f / usurper.HPMP.MaxHP;
-            hints.Add($"Usurper HP: {(diff > 0 ? "+" : "")}{diff:f1}%");
+            hints.Add(Loc.F("Usurper HP: {0}{1:f1}%", (diff > 0 ? "+" : ""), diff));
         }
     }
 }

@@ -84,7 +84,7 @@ class LightningCage(BossModule module) : Components.GenericAOEs(module, AID.Ligh
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (NumGleams >= 8)
-            hints.Add($"Order: {Order[slot]}, position: {_gleams[slot] + Order[slot] - 1}", Active && !SafeCells(slot).Any(i => _cell.Check(actor.Position, CellCenter(i), default)));
+            hints.Add(Loc.F("Order: {0}, position: {1}", Order[slot], _gleams[slot] + Order[slot] - 1), Active && !SafeCells(slot).Any(i => _cell.Check(actor.Position, CellCenter(i), default)));
         base.AddHints(slot, actor, hints);
     }
 

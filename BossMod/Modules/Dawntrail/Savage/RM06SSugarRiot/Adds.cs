@@ -130,7 +130,7 @@ class Adds(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (HuffyCat > 0)
-            hints.Add($"Cat stacks: {HuffyCat}");
+            hints.Add(Loc.F("Cat stacks: {0}", HuffyCat));
     }
 }
 

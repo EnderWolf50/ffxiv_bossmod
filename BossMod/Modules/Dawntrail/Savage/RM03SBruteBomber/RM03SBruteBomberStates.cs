@@ -47,7 +47,7 @@ class RM03SBruteBomberStates : StateMachineBuilder
     {
         Cast(id, AID.BrutalImpact, delay, 5, "Raidwide hit 1")
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<BrutalImpact>(id + 0x10, 1.1f * (count - 1) - 0.1f, comp => comp.NumCasts >= count - 1, $"Raidwide hit {count}")
+        ComponentCondition<BrutalImpact>(id + 0x10, 1.1f * (count - 1) - 0.1f, comp => comp.NumCasts >= count - 1, Loc.FDeferred("Raidwide hit {0}", count))
             .ActivateOnEnter<BrutalImpact>()
             .DeactivateOnExit<BrutalImpact>()
             .SetHint(StateMachine.StateHint.Raidwide);
@@ -58,7 +58,7 @@ class RM03SBruteBomberStates : StateMachineBuilder
         Cast(id, AID.KnuckleSandwich, delay, 5, "Shared tankbuster hit 1")
             .ActivateOnEnter<KnuckleSandwich>()
             .SetHint(StateMachine.StateHint.Tankbuster);
-        ComponentCondition<KnuckleSandwich>(id + 0x10, 1.1f * (count - 1) - 0.1f, comp => comp.NumCasts >= count, $"Shared tankbuster hit {count}")
+        ComponentCondition<KnuckleSandwich>(id + 0x10, 1.1f * (count - 1) - 0.1f, comp => comp.NumCasts >= count, Loc.FDeferred("Shared tankbuster hit {0}", count))
             .DeactivateOnExit<KnuckleSandwich>()
             .SetHint(StateMachine.StateHint.Tankbuster);
     }
@@ -71,7 +71,7 @@ class RM03SBruteBomberStates : StateMachineBuilder
             .ActivateOnEnter<QuadrupleLariatOut>(activateComponents && allowOut)
             .ActivateOnEnter<QuadrupleLariatIn>(activateComponents && allowIn)
             .ActivateOnEnter<BlazingLariat>(activateComponents);
-        ComponentCondition<BlazingLariat>(id + 1, 0.8f, comp => comp.NumCasts > 0, $"{(!allowIn ? "Out" : !allowOut ? "In" : "In/Out")} + Spread/Pairs")
+        ComponentCondition<BlazingLariat>(id + 1, 0.8f, comp => comp.NumCasts > 0, Loc.FDeferred("{0} + Spread/Pairs", (!allowIn ? "Out" : !allowOut ? "In" : "In/Out")))
             .DeactivateOnExit<OctupleLariatOut>(allowOut)
             .DeactivateOnExit<OctupleLariatIn>(allowIn)
             .DeactivateOnExit<QuadrupleLariatOut>(allowOut)

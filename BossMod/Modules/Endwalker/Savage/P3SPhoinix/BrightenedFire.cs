@@ -16,7 +16,7 @@ class BrightenedFire(BossModule module) : Components.CastCounter(module, AID.Bri
         var pos = PositionForOrder(_playerOrder[slot]);
         if (!actor.Position.InCircle(pos, 5))
         {
-            hints.Add($"Get to correct position {_playerOrder[slot]}!");
+            hints.Add(Loc.F("Get to correct position {0}!", _playerOrder[slot]));
         }
 
         int numHitAdds = Module.Enemies(OID.DarkenedFire).InRadius(actor.Position, _aoeRange).Count();

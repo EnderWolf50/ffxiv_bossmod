@@ -18,7 +18,7 @@ class TripleKasumiGiri(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_hints.Count > 0)
-            hints.Add($"Safespots: {string.Join(" > ", _hints)}");
+            hints.Add(Loc.F("Safespots: {0}", string.Join(" > ", _hints)));
     }
 
     public override void OnStatusGain(Actor actor, ActorStatus status)
@@ -27,14 +27,14 @@ class TripleKasumiGiri(BossModule module) : Components.GenericAOEs(module)
         {
             var (dir, donut, hint) = status.Extra switch
             {
-                0x24C => (0.Degrees(), false, "out/back"),
-                0x24D => (-90.Degrees(), false, "out/left"),
-                0x24E => (180.Degrees(), false, "out/front"),
-                0x24F => (90.Degrees(), false, "out/right"),
-                0x250 => (0.Degrees(), true, "in/back"),
-                0x251 => (-90.Degrees(), true, "in/left"),
-                0x252 => (180.Degrees(), true, "in/front"),
-                0x253 => (90.Degrees(), true, "in/right"),
+                0x24C => (0.Degrees(), false, Loc.T("out/back")),
+                0x24D => (-90.Degrees(), false, Loc.T("out/left")),
+                0x24E => (180.Degrees(), false, Loc.T("out/front")),
+                0x24F => (90.Degrees(), false, Loc.T("out/right")),
+                0x250 => (0.Degrees(), true, Loc.T("in/back")),
+                0x251 => (-90.Degrees(), true, Loc.T("in/left")),
+                0x252 => (180.Degrees(), true, Loc.T("in/front")),
+                0x253 => (90.Degrees(), true, Loc.T("in/right")),
                 _ => (0.Degrees(), false, "")
             };
             if (hint.Length == 0)
@@ -180,10 +180,10 @@ class IaiGiriBait : Components.GenericBaitAway
         {
             var (dir, hint) = status.Extra switch
             {
-                0x248 => (0.Degrees(), "back"),
-                0x249 => (-90.Degrees(), "left"),
-                0x24A => (180.Degrees(), "front"),
-                0x24B => (90.Degrees(), "right"),
+                0x248 => (0.Degrees(), Loc.T("back")),
+                0x249 => (-90.Degrees(), Loc.T("left")),
+                0x24A => (180.Degrees(), Loc.T("front")),
+                0x24B => (90.Degrees(), Loc.T("right")),
                 _ => (0.Degrees(), "")
             };
             if (hint.Length == 0)
@@ -335,7 +335,7 @@ class FleetingIaiGiriBait(BossModule module) : IaiGiriBait(module, 3, 60)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Instances.Count == 1 && Instances[0].Hints.Count == 1)
-            hints.Add($"Safespot: {Instances[0].Hints[0]}");
+            hints.Add(Loc.F("Safespot: {0}", Instances[0].Hints[0]));
     }
 }
 
@@ -345,6 +345,6 @@ class DoubleIaiGiriBait(BossModule module) : IaiGiriBait(module, 1, 23)
     {
         var safespots = string.Join(", ", Instances.Where(i => i.Hints.Count == 2).Select(i => i.Hints[1]));
         if (safespots.Length > 0)
-            hints.Add($"Second safespots: {safespots}");
+            hints.Add(Loc.F("Second safespots: {0}", safespots));
     }
 }

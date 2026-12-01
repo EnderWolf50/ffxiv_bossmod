@@ -246,10 +246,10 @@ class Shockwave(BossModule module) : Components.CastCounter(module, default)
         {
             var stacked = Raid.WithoutSlot().Exclude(actor).InShape(Shape4, Module.PrimaryActor.Position, Module.PrimaryActor.AngleTo(actor)).Count();
 
-            var roleName = actor.Class.IsSupport() ? "supports" : "DPS";
+            var roleName = actor.Class.IsSupport() ? Loc.T("supports") : "DPS";
 
             if (stacked > 1)
-                hints.Add($"Bait away from other {roleName}!");
+                hints.Add(Loc.F("Bait away from other {0}!", roleName));
             else
                 hints.Add("Stack with partner!", stacked == 0);
         }

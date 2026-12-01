@@ -171,7 +171,7 @@ class P4FateCalibrationBetaOpticalSight(BossModule module) : Components.UniformS
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_mechanic != Mechanic.Unknown)
-            hints.Add($"{_mechanic} after jumps");
+            hints.Add(Loc.F("{0} after jumps", _mechanic switch { Mechanic.Stack => Loc.T("Stack"), Mechanic.Spread => Loc.T("Spread"), var m => m.ToString() }));
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)

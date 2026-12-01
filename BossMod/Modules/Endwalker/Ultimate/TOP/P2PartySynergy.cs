@@ -17,7 +17,7 @@ class P2PartySynergy(BossModule module) : CommonAssignments(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (ActiveGlitch != Glitch.Unknown)
-            hints.Add($"Glitch: {ActiveGlitch}");
+            hints.Add(ActiveGlitch switch { Glitch.Mid => Loc.T("Glitch: Mid"), Glitch.Remote => Loc.T("Glitch: Remote"), _ => Loc.F("Glitch: {0}", ActiveGlitch) });
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)

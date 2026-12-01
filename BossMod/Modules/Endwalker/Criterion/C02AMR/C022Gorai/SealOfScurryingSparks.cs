@@ -12,7 +12,7 @@ class SealOfScurryingSparks(BossModule module) : Components.UniformStackSpread(m
     {
         if (_spreadResolve == default || _stackResolve == default)
             return;
-        var orderHint = _spreadResolve > _stackResolve ? $"Stack -> Spread" : $"Spread -> Stack";
+        var orderHint = _spreadResolve > _stackResolve ? Loc.T("Stack -> Spread") : Loc.T("Spread -> Stack");
         hints.Add(Loc.F("Debuff order: {0}", orderHint));
     }
 

@@ -24,9 +24,9 @@ class Hints2(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (!Module.PrimaryActor.IsDead)
-            hints.Add($"{Module.PrimaryActor.Name} is immune to magical damage!");
+            hints.Add(Loc.F("{0} is immune to magical damage!", Module.PrimaryActor.Name));
         if (!Module.Enemies(OID.ArenaViking).All(e => e.IsDead))
-            hints.Add($"{Module.Enemies(OID.ArenaViking).FirstOrDefault()!.Name} is immune to physical damage!");
+            hints.Add(Loc.F("{0} is immune to physical damage!", Module.Enemies(OID.ArenaViking).FirstOrDefault()!.Name));
     }
 }
 
@@ -34,7 +34,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"The {Module.PrimaryActor.Name} is immune to magic, the {Module.Enemies(OID.ArenaViking).FirstOrDefault()!.Name} is immune to\nphysical attacks. For the 2nd act Diamondback is highly recommended.\nFor the 3rd act a ranged physical spell such as Fire Angon\nis highly recommended.");
+        hints.Add(Loc.F("The {0} is immune to magic, the {1} is immune to\nphysical attacks. For the 2nd act Diamondback is highly recommended.\nFor the 3rd act a ranged physical spell such as Fire Angon\nis highly recommended.", Module.PrimaryActor.Name, Module.Enemies(OID.ArenaViking).FirstOrDefault()!.Name));
     }
 }
 

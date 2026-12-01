@@ -9,9 +9,9 @@ class TrickReload(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (SafeSlice > 0)
-            hints.Add($"Order: {(FirstStack ? "stack" : "spread")} -> {SafeSlice} -> {(FirstStack ? "spread" : "stack")}");
+            hints.Add(Loc.F("Order: {0} -> {1} -> {2}", (FirstStack ? Loc.T("stack") : Loc.T("spread")), SafeSlice, (FirstStack ? Loc.T("spread") : Loc.T("stack"))));
         else if (NumLoads > 0)
-            hints.Add($"Order: {(FirstStack ? "stack" : "spread")} -> ???");
+            hints.Add(Loc.F("Order: {0} -> ???", (FirstStack ? Loc.T("stack") : Loc.T("spread"))));
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)

@@ -10,7 +10,7 @@ class P6HPCheck(BossModule module) : BossComponent(module)
         if (_nidhogg != null && _hraesvelgr != null)
         {
             var diff = (int)(_nidhogg.HPMP.CurHP - _hraesvelgr.HPMP.CurHP) * 100.0f / _nidhogg.HPMP.MaxHP;
-            hints.Add($"Nidhogg HP: {(diff > 0 ? "+" : "")}{diff:f1}%");
+            hints.Add(Loc.F("Nidhogg HP: {0}{1:f1}%", (diff > 0 ? "+" : ""), diff));
         }
     }
 }

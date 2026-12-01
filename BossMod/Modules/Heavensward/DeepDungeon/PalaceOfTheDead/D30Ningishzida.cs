@@ -41,9 +41,9 @@ class Hints(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (NumCasts < 4)
-            hints.Add($"Bait the boss away from the middle of the arena. \n{Module.PrimaryActor.Name} will cast x2 Fire Puddles & x2 Ice Puddles. \nAfter the 4th puddle is dropped, run to the middle.");
+            hints.Add(Loc.F("Bait the boss away from the middle of the arena. \n{0} will cast x2 Fire Puddles & x2 Ice Puddles. \nAfter the 4th puddle is dropped, run to the middle.", Module.PrimaryActor.Name));
         if (NumCasts >= 4)
-            hints.Add($"Run to the middle of the arena! \n{Module.PrimaryActor.Name} is about to cast a donut AOE!");
+            hints.Add(Loc.F("Run to the middle of the arena! \n{0} is about to cast a donut AOE!", Module.PrimaryActor.Name));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

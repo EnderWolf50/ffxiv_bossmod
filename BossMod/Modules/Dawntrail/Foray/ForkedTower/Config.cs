@@ -56,13 +56,13 @@ class FTAllianceSelector(WorldState ws) : ZoneModule(ws)
     {
         var a = _config.PlayerAlliance;
 
-        if (UICombo.Enum("Alliance assignment for hints", ref a))
+        if (UICombo.Enum(Loc.Label("Alliance assignment for hints"), ref a))
         {
             _config.PlayerAlliance = a;
             _config.Modified.Fire();
         }
 
-        if (ImGui.Button("Hide this window"))
+        if (ImGui.Button(Loc.Label("Hide this window")))
         {
             _config.DrawOverlay = false;
             _config.Modified.Fire();

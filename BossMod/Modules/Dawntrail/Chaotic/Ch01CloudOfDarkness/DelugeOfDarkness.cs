@@ -146,7 +146,7 @@ class Phase2InnerCells(BossModule module) : BossComponent(module)
         if (breakTime != default)
         {
             var remaining = Math.Max(0, (breakTime - WorldState.CurrentTime).TotalSeconds);
-            hints.Add($"Cell breaks in {remaining:f1}s", remaining < 10);
+            hints.Add(Loc.F("Cell breaks in {0:f1}s", remaining), remaining < 10);
         }
     }
 

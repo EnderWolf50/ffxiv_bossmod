@@ -17,7 +17,7 @@ class CurtainCall(BossModule module) : BossComponent(module)
         if (_playerOrder[slot] > _numCasts)
         {
             var relOrder = _playerOrder[slot] - _numCasts;
-            hints.Add($"Tether break order: {relOrder}", relOrder == 1);
+            hints.Add(Loc.F("Tether break order: {0}", relOrder), relOrder == 1);
         }
     }
 

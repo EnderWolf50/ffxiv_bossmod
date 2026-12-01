@@ -33,7 +33,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"In this act {Module.PrimaryActor.Name} will reflect all magic attacks.\nHe will also spawn adds that need to be dealed with swiftly\nsince they will spam raidwides. The adds are immune against magic\nand fire attacks.");
+        hints.Add(Loc.F("In this act {0} will reflect all magic attacks.\nHe will also spawn adds that need to be dealed with swiftly\nsince they will spam raidwides. The adds are immune against magic\nand fire attacks.", Module.PrimaryActor.Name));
     }
 }
 
@@ -42,10 +42,10 @@ class Hints2(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (!Module.Enemies(OID.BlazingAngon).All(e => e.IsDead))
-            hints.Add($"Kill {Module.Enemies(OID.BlazingAngon).FirstOrDefault()!.Name}! Use physical attacks except fire aspected.");
+            hints.Add(Loc.F("Kill {0}! Use physical attacks except fire aspected.", Module.Enemies(OID.BlazingAngon).FirstOrDefault()!.Name));
         var magicreflect = Module.Enemies(OID.Boss).FirstOrDefault(x => x.FindStatus(SID.RepellingSpray) != null);
         if (magicreflect != null)
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all magic damage!");
+            hints.Add(Loc.F("{0} will reflect all magic damage!", Module.PrimaryActor.Name));
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)

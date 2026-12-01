@@ -107,7 +107,7 @@ class A14ShadowLordStates : StateMachineBuilder
             .ActivateOnEnter<EchoesOfAgony>();
         CastEnd(id + 1, 8);
         ComponentCondition<EchoesOfAgony>(id + 2, 1.1f, comp => comp.NumFinishedStacks > 0, "Stack 1");
-        ComponentCondition<EchoesOfAgony>(id + 0x10, numCasts == 7 ? 6.4f : 4.3f, comp => comp.NumFinishedStacks >= numCasts, $"Stack {numCasts}")
+        ComponentCondition<EchoesOfAgony>(id + 0x10, numCasts == 7 ? 6.4f : 4.3f, comp => comp.NumFinishedStacks >= numCasts, Loc.FDeferred("Stack {0}", numCasts))
             .DeactivateOnExit<EchoesOfAgony>();
     }
 

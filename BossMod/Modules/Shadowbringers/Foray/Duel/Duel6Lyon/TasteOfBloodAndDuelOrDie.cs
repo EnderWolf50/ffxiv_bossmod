@@ -47,6 +47,6 @@ class TasteOfBloodAndDuelOrDie(BossModule module) : Components.GenericAOEs(modul
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Duelers.Count > 0)
-            hints.Add($"Get hit by {Duelers.Count} Duel or Die Taste Of Blood");
+            hints.Add(Loc.F("Get hit by {0} Duel or Die Taste Of Blood", Duelers.Count));
     }
 }

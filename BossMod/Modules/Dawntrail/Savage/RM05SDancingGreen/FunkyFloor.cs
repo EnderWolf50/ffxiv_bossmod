@@ -128,7 +128,7 @@ class BurnBabyBurn(BossModule module) : BossComponent(module)
         switch (Orders[slot])
         {
             case Order.Short:
-                hints.Add($"Short timer", false);
+                hints.Add(Loc.F("Short timer"), false);
                 break;
             case Order.Long:
                 hints.Add("Long timer", false);

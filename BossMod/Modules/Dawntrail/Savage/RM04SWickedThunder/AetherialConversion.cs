@@ -10,7 +10,7 @@ class AetherialConversion(BossModule module) : Components.CastCounter(module, de
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (CurMechanic != default)
-            hints.Add($"{CurMechanic} {(FirstOffsetX < 0 ? "L->R" : "R->L")}");
+            hints.Add($"{(CurMechanic switch { Mechanic.AOE => Loc.T("AOE"), Mechanic.Knockback => Loc.T("Knockback"), var m => m.ToString() })} {(FirstOffsetX < 0 ? Loc.T("L->R") : Loc.T("R->L"))}");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

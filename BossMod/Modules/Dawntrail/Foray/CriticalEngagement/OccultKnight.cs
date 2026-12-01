@@ -235,7 +235,7 @@ class OccultKnightStates : StateMachineBuilder
             anyDead |= k.IsDead;
         }
         return anyDead;
-    }, $"Adds {order} enrage");
+    }, Loc.FDeferred("Adds {0} enrage", order));
 
     private void LineOfFire(uint id, float delay)
     {

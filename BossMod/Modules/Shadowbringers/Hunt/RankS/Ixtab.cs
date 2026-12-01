@@ -117,7 +117,7 @@ class Doom(BossModule module) : BossComponent(module)
         if (_doomed.Contains(actor) && (actor.Role == Role.Healer))
             hints.Add("Heal yourself to full! (Doom).");
         if (_doomed.Count > 0 && (actor.Role == Role.Healer) && !_doomed.Contains(actor))
-            hints.Add($"One or more players are affected by doom. Heal them to full.");
+            hints.Add(Loc.F("One or more players are affected by doom. Heal them to full."));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

@@ -9,7 +9,7 @@ class AzdajasShadow(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (CurMechanic != Mechanic.Unknown)
-            hints.Add($"Next mechanic: {(CurMechanic == Mechanic.CircleStack ? "out -> stack" : "in -> spread")}");
+            hints.Add(Loc.F("Next mechanic: {0}", (CurMechanic == Mechanic.CircleStack ? Loc.T("out -> stack") : Loc.T("in -> spread"))));
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

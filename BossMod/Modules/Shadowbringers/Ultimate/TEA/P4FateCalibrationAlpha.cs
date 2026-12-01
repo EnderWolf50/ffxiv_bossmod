@@ -9,7 +9,7 @@ class P4FateCalibrationAlphaStillnessMotion(BossModule module) : Components.Stay
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_first != Requirement.None)
-            hints.Add($"Movement: {_first} -> {(_second != Requirement.None ? _second.ToString() : "???")}");
+            hints.Add(Loc.F("Movement: {0} -> {1}", _first switch { Requirement.Move => Loc.T("Move"), Requirement.Stay => Loc.T("Stay"), var r => r.ToString() }, (_second != Requirement.None ? _second switch { Requirement.Move => Loc.T("Move"), Requirement.Stay => Loc.T("Stay"), var r => r.ToString() } : "???")));
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)

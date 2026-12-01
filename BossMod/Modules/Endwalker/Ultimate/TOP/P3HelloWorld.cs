@@ -17,7 +17,7 @@ class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_initialRoles[slot] != PlayerRole.None && NumCasts < 16)
-            hints.Add($"Next role: {RoleForNextTowers(slot)}", false);
+            hints.Add(Loc.F("Next role: {0}", RoleForNextTowers(slot) switch { PlayerRole.Defamation => Loc.T("Defamation"), PlayerRole.RemoteTether => Loc.T("RemoteTether"), PlayerRole.Stack => Loc.T("Stack"), PlayerRole.LocalTether => Loc.T("LocalTether"), var r => r.ToString() }), false);
 
         if (Towers.Count == 4)
         {
@@ -75,7 +75,7 @@ class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_defamationTowerColor != TowerColor.None && NumCasts < 16)
-            hints.Add($"Defamation color: {_defamationTowerColor}");
+            hints.Add(Loc.F("Defamation color: {0}", _defamationTowerColor switch { TowerColor.Red => Loc.T("Red"), TowerColor.Blue => Loc.T("Blue"), var c => c.ToString() }));
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

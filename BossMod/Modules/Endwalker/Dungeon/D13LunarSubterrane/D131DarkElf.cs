@@ -99,7 +99,7 @@ class Doom(BossModule module) : BossComponent(module)
             hints.Add("Cleanse yourself! (Doom).");
         foreach (var c in _doomed)
             if (!_doomed.Contains(actor) && (actor.Role == Role.Healer || actor.Class == Class.BRD))
-                hints.Add($"Cleanse {c.Name} (Doom)");
+                hints.Add(Loc.F("Cleanse {0} (Doom)", c.Name));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

@@ -28,7 +28,7 @@ class P1FallOfFaith(BossModule module) : Components.CastCounter(module, default)
     {
         var order = _playerOrder[slot];
         if (order > 4)
-            hints.Add($"Help group {(order < 7 ? 1 : 2)}", false);
+            hints.Add(Loc.F("Help group {0}", (order < 7 ? 1 : 2)), false);
         else if (order > 0)
             hints.Add(Loc.F("Order: {0}", order), false);
 

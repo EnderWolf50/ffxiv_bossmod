@@ -95,9 +95,9 @@ class PreyLancepoint(BossModule module) : BossComponent(module)
                 _ => false
             };
 
-            var stackStr = stackOutside ? "outside" : "inside";
+            var stackStr = stackOutside ? Loc.T("outside") : Loc.T("inside");
 
-            hints.Add($"Order: {t.Order}, platform: {PlatformNames[t.Platform]} {stackStr}", false);
+            hints.Add(Loc.F("Order: {0}, platform: {1} {2}", t.Order, PlatformNames[t.Platform], stackStr), false);
         }
     }
 }

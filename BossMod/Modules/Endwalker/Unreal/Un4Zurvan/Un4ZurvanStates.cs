@@ -199,7 +199,7 @@ class Un4ZurvanStates : StateMachineBuilder
             .ActivateOnEnter<P2WaveCannon>()
             .DeactivateOnExit<P2WaveCannon>();
 
-        ActorCast(id + 0x200, _module.BossP2, AID.Tyrfing, 4.4f, 3, true, $"Multi tankbuster ({tyrfings})")
+        ActorCast(id + 0x200, _module.BossP2, AID.Tyrfing, 4.4f, 3, true, Loc.FDeferred("Multi tankbuster ({0})", tyrfings))
             .SetHint(StateMachine.StateHint.Tankbuster);
         ComponentCondition<P2TyrfingFire>(id + 0x210, tyrfings * 1.0f + 0.3f, comp => comp.NumCasts > 0, "AOE tankbuster", 10) // 1: 4 hits, 5.3; 2: 5 hits, 6.3; 3: 6 hits, 7.3
             .ActivateOnEnter<P2TyrfingFire>()

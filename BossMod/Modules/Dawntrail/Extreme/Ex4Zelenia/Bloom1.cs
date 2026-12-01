@@ -51,6 +51,6 @@ class Bloom1AlexandrianThunderIII(BossModule module) : Components.SpreadFromIcon
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Spreads.Count > 0 && _tiles.InActiveTile(actor))
-            hints.Add($"GTFO from rose tile!");
+            hints.Add(Loc.F("GTFO from rose tile!"));
     }
 }

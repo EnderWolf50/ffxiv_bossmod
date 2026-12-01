@@ -95,7 +95,7 @@ class P2BahamutsFavorDeathstorm(BossModule module) : BossComponent(module)
     {
         var doomOrder = _dooms.FindIndex(d => d.player == actor);
         if (doomOrder >= 0 && !_dooms[doomOrder].cleansed)
-            hints.Add($"Doom {doomOrder + 1}", (_dooms[doomOrder].expiration - WorldState.CurrentTime).TotalSeconds < 3);
+            hints.Add(Loc.F("Doom {0}", doomOrder + 1), (_dooms[doomOrder].expiration - WorldState.CurrentTime).TotalSeconds < 3);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

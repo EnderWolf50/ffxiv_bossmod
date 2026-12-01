@@ -17,7 +17,7 @@ class EnaeroEndeath(BossModule module) : Components.Knockback(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_delayed != Kind.None)
-            hints.Add($"Delayed {(_delayed == Kind.TowardsOrigin ? "attract" : "knockback")}");
+            hints.Add(Loc.F("Delayed {0}", (_delayed == Kind.TowardsOrigin ? Loc.T("attract") : Loc.T("knockback"))));
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

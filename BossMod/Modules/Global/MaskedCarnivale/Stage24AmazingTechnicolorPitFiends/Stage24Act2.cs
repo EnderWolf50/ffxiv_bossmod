@@ -32,9 +32,9 @@ class Hints2(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (!Module.Enemies(OID.ArenaMagus).All(e => e.IsDead))
-            hints.Add($"{Module.Enemies(OID.ArenaMagus).FirstOrDefault()!.Name} is immune to magical damage!");
+            hints.Add(Loc.F("{0} is immune to magical damage!", Module.Enemies(OID.ArenaMagus).FirstOrDefault()!.Name));
         if (!Module.Enemies(OID.ArenaViking).All(e => e.IsDead))
-            hints.Add($"{Module.Enemies(OID.ArenaViking).FirstOrDefault()!.Name} is immune to physical damage!");
+            hints.Add(Loc.F("{0} is immune to physical damage!", Module.Enemies(OID.ArenaViking).FirstOrDefault()!.Name));
     }
 }
 
@@ -42,7 +42,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"The {Module.PrimaryActor.Name} casts Silence which should be interrupted.\nCondensed Libra puts a debuff on you. Use Diamondback to survive the\nfollowing attack. Alternatively you can cleanse the debuff with Exuviation.");
+        hints.Add(Loc.F("The {0} casts Silence which should be interrupted.\nCondensed Libra puts a debuff on you. Use Diamondback to survive the\nfollowing attack. Alternatively you can cleanse the debuff with Exuviation.", Module.PrimaryActor.Name));
     }
 }
 

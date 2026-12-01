@@ -46,6 +46,7 @@ Last verified build: 2026-11-29, commit `494ec5968`, through `scripts/build_plug
 This build supersedes the earlier record of 2026-08-08 (`Build succeeded.`, 17 warnings, 0 errors, package SHA-256 `b940fa44…`).
 
 An earlier deploy (date not recorded) copied 34 Release files to `<deployRoot>/BossMod` and hash-verified them. The earlier failed `2eb3b71` build had also deployed `Newtonsoft.Json.dll`, which this base does not emit, so it was removed as stale. The deploy folder then held the same file set as the Release root, without the packager's own `BossMod` subfolder and without a nested `BossMod/BossMod`. It was not redeployed on 2026-11-27. `<deployRoot>` is the machine's plugin collection folder, recorded in the home repo's gitignored `.local/dalamud.json`.
+- Traditional Chinese encounter modules: every expansion (2026-12-01). The Endwalker, Dawntrail, Shadowbringers and Stormblood module chunks are translated with BossModReborn's renderings wherever the same English occurs (`--seed-from BossModReborn`), 3832 rows: hints, state names and module settings show Chinese under `tw`. Interpolated hints go through `Loc.F`, state names through `Loc.FDeferred` with English arguments, enum values shown inside hints through literal mappings. Still English: hints with an English plural hole (`Pick up {0} coin{1}!`), timeline developer comments, waymarks and compass letters.
 
 ## Runtime verification
 
@@ -66,3 +67,5 @@ Pending for the encounter-module framework, pilot and shared text: with Dalamud'
 ## Rebase policy
 
 Take a newer upstream revision only up to `2eb3b71`, the last one on API 13, and only with evidence that its signatures resolve on the Taiwan client. For every candidate, list the `HookFromSignature` and `ScanText` patterns added since `f52507c` and check each against the Taiwan `ffxiv_dx11.exe` or an in-game load. A manifest that still declares API 13 is not evidence. `75f9a969f` added the `InventoryAck` signature that fails on the Taiwan client, so a candidate that still carries it fails the same way.
+
+Pending for every expansion: with `tw`, run or replay one duty per expansion (an Endwalker savage, a Dawntrail savage, a Shadowbringers or Stormblood ultimate, a deep dungeon floor with the VBM DD minimap) and check the hints, timers and module settings; check the same places in English.

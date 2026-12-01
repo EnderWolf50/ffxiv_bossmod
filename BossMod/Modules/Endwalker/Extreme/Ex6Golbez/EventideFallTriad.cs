@@ -10,7 +10,7 @@ class EventideFallTriad(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_curMechanic != Mechanic.None)
-            hints.Add($"Stack by: {_curMechanic}");
+            hints.Add(Loc.F("Stack by: {0}", _curMechanic switch { Mechanic.Parties => Loc.T("Parties"), Mechanic.Roles => Loc.T("Roles"), var m => m.ToString() }));
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
