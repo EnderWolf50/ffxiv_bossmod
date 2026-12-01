@@ -15,7 +15,7 @@ public abstract class GenericUtility(RotationModuleManager manager, Actor player
         var adata = adefs[action]!;
         def.Define(expectedIndex).As<SimpleOption>(internalName, displayName, uiPriority)
             .AddOption(SimpleOption.None, "None", "Do not use automatically")
-            .AddOption(SimpleOption.Use, "Use", Loc.F("Use {0}", action.Name()), adata.Cooldown, effect, adata.AllowedTargets, adefs.ActionMinLevel(action), defaultPriority: defaultPriority)
+            .AddOption(SimpleOption.Use, "Use", Loc.FDeferred("Use {0}", action.Name()), adata.Cooldown, effect, adata.AllowedTargets, adefs.ActionMinLevel(action), defaultPriority: defaultPriority)
             .AddAssociatedActions(aid);
     }
 

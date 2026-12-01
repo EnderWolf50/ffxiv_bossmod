@@ -41,14 +41,14 @@ public sealed class ModuleViewer : IDisposable
         _ws = ws;
 
         uint defaultIcon = 61762;
-        _expansions = [.. Enum.GetNames<BossModuleInfo.Expansion>().Take((int)BossModuleInfo.Expansion.Count).Select(n => (n == nameof(BossModuleInfo.Expansion.Global) ? Loc.T("Global") : n, defaultIcon))];
+        _expansions = [.. Enum.GetNames<BossModuleInfo.Expansion>().Take((int)BossModuleInfo.Expansion.Count).Select(n => (n == nameof(BossModuleInfo.Expansion.Global) ? "Global" : n, defaultIcon))];
         _categories = [.. Enum.GetNames<BossModuleInfo.Category>().Take((int)BossModuleInfo.Category.Count).Select(n => (n switch
         {
-            nameof(BossModuleInfo.Category.Uncategorized) => Loc.T("Uncategorized"),
-            nameof(BossModuleInfo.Category.Extreme) => Loc.T("Extreme"),
-            nameof(BossModuleInfo.Category.Savage) => Loc.T("Savage"),
-            nameof(BossModuleInfo.Category.Unreal) => Loc.T("Unreal"),
-            nameof(BossModuleInfo.Category.Alliance) => Loc.T("Alliance"),
+            nameof(BossModuleInfo.Category.Uncategorized) => "Uncategorized",
+            nameof(BossModuleInfo.Category.Extreme) => "Extreme",
+            nameof(BossModuleInfo.Category.Savage) => "Savage",
+            nameof(BossModuleInfo.Category.Unreal) => "Unreal",
+            nameof(BossModuleInfo.Category.Alliance) => "Alliance",
             _ => n
         }, defaultIcon))];
 
@@ -188,7 +188,7 @@ public sealed class ModuleViewer : IDisposable
             ref var expansion = ref _expansions[bit];
 
             DrawFilter(
-                expansion.name,
+                Loc.T(expansion.name),
                 expansion.icon,
                 _filterExpansions[bit],
                 click: () => _filterExpansions.Toggle(bit),
@@ -218,7 +218,7 @@ public sealed class ModuleViewer : IDisposable
             ref var category = ref _categories[bit];
 
             DrawFilter(
-                category.name,
+                Loc.T(category.name),
                 category.icon,
                 _filterCategories[bit],
                 disabled: isDisabledCategory,

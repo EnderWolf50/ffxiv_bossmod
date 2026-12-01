@@ -87,7 +87,7 @@ public static class UIStrategyValue
                     if (level < opt.MinLevel || level > opt.MaxLevel)
                         continue; // filter out options outside our level
 
-                    if (ImGui.Selectable(Loc.T(cfg.Options[i].UIName), i == value.Option))
+                    if (ImGui.Selectable(Loc.Label(cfg.Options[i].UIName), i == value.Option))
                     {
                         modified = true;
                         value.Option = i;
@@ -139,7 +139,7 @@ public static class UIStrategyValue
                 {
                     for (int i = 0; i < PriorityBaselines.Length; ++i)
                     {
-                        if (ImGui.Selectable(Loc.T(PriorityBaselines[i].Name), i == baselineIndex))
+                        if (ImGui.Selectable(Loc.Label(PriorityBaselines[i].Name), i == baselineIndex))
                         {
                             modified = true;
                             value.PriorityOverride = PriorityBaselines[i].Value + priorityDelta;
@@ -169,7 +169,7 @@ public static class UIStrategyValue
             {
                 for (var i = StrategyTarget.Automatic; i < StrategyTarget.Count; ++i)
                 {
-                    if (AllowTarget(i, supportedTargets, moduleInfo) && ImGui.Selectable(TargetName(i), i == value.Target))
+                    if (AllowTarget(i, supportedTargets, moduleInfo) && ImGui.Selectable(Loc.WithId(TargetName(i), i.ToString()), i == value.Target))
                     {
                         value.Target = i;
                         value.TargetParam = 0;

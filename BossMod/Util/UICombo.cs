@@ -21,7 +21,7 @@ public static class UICombo
         {
             foreach (var opt in System.Enum.GetValues(v.GetType()))
             {
-                if (ImGui.Selectable(print((T)opt), opt.Equals(v)))
+                if (ImGui.Selectable(Loc.WithId(print((T)opt), opt.ToString()!), opt.Equals(v)))
                 {
                     v = (T)opt;
                     res = true;

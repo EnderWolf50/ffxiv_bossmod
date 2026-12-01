@@ -395,35 +395,35 @@ d907059dd6	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	989	translate	P1	
 cb2d4ffd68	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	990	translate	P1	Use potion immediately without restriction		無限制地立即使用藥水	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 498485b7b9	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1004	preserve	-				
 7a8ffbb0eb	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1010	internal-id	-	Auto			strategy internal name, shown only by its display name
-909c516f10	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1010	review	-	Automatically use {0} when optimal			autorotation strategy table, later round
+909c516f10	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1010	translate	P1	Automatically use {0} when optimal		在最佳時機自動使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 c4605e2f49	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1011	internal-id	-	With Buffs			strategy internal name, shown only by its display name
-2b20b7c2a0	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1011	review	-	Use {0} when raid buffs are active			autorotation strategy table, later round
+2b20b7c2a0	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1011	translate	P1	Use {0} when raid buffs are active		團隊增益啟用時使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 d7ce9c7829	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1012	internal-id	-	Force			strategy internal name, shown only by its display name
-b1abd3bc84	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1012	review	-	Force use {0} ASAP			autorotation strategy table, later round
+b1abd3bc84	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1012	translate	P1	Force use {0} ASAP		盡快強制使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 9d6ee9a1c7	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1013	internal-id	-	Delay			strategy internal name, shown only by its display name
-74b46b30ce	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1013	review	-	Do NOT use {0}			autorotation strategy table, later round
+74b46b30ce	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1013	translate	P1	Do NOT use {0}		不要使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 df135b41ea	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1027	preserve	-				
 875069689a	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1033	internal-id	-	Auto			strategy internal name, shown only by its display name
-6516136695	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1033	review	-	Automatically use {0} when optimal			autorotation strategy table, later round
+6516136695	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1033	translate	P1	Automatically use {0} when optimal		在最佳時機自動使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 2fdaa644f5	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1034	internal-id	-	With Buffs			strategy internal name, shown only by its display name
-4c6222f608	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1034	review	-	Use {0} when raid buffs are active			autorotation strategy table, later round
+4c6222f608	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1034	translate	P1	Use {0} when raid buffs are active		團隊增益啟用時使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 dcfb184125	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1035	internal-id	-	Force			strategy internal name, shown only by its display name
-3686838aaa	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1035	review	-	Force use {0} ASAP			autorotation strategy table, later round
+3686838aaa	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1035	translate	P1	Force use {0} ASAP		盡快強制使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 43f4c911ef	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1036	preserve	-	AnyWeave			
-cdb954a97b	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1036	review	-	Force use {0} in next possible weave slot			autorotation strategy table, later round
+cdb954a97b	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1036	translate	P1	Force use {0} in next possible weave slot		在下一個可能的穿插能力技時機強制使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 9e6f302226	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1037	preserve	-	EarlyWeave			
-e2c6d5e093	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1037	review	-	Force use {0} in next possible early-weave slot			autorotation strategy table, later round
+e2c6d5e093	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1037	translate	P1	Force use {0} in next possible early-weave slot		在下一個可能的前段穿插能力技時機強制使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 13219b2b84	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1038	preserve	-	LateWeave			
-4603ef58ec	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1038	review	-	Force use {0} in next possible late-weave slot			autorotation strategy table, later round
+4603ef58ec	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1038	translate	P1	Force use {0} in next possible late-weave slot		在下一個可能的後段穿插能力技時機強制使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 5da91f2a6a	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1039	internal-id	-	Delay			strategy internal name, shown only by its display name
-74ac338170	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1039	review	-	Do NOT use {0}			autorotation strategy table, later round
+74ac338170	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1039	translate	P1	Do NOT use {0}		不要使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 823d58d636	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1043	preserve	-				
 e8515e2c4d	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1049	translate	P1	Allow		允許	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
-c3da85957a	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1049	translate	P1	Allow use of {0} when available		可用時允許使用{0}	
+c3da85957a	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1049	translate	P1	Allow use of {0} when available		可用時允許使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 1c14f9b406	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1050	internal-id	-	Force			strategy internal name, shown only by its display name
-628a97e486	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1050	translate	P1	Force use {0} ASAP		盡快強制使用{0}	
+628a97e486	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1050	translate	P1	Force use {0} ASAP		盡快強制使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 67c4c6a5a5	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1051	translate	P1	Forbid		禁止	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
-155ce41183	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1051	translate	P1	Forbid use of {0} entirely		完全禁止使用{0}	
+155ce41183	BossMod/Autorotation/Standard/akechi/AkechiTools.cs	1051	translate	P1	Forbid use of {0} entirely		完全禁止使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 fbe1d1ca02	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	22	translate	P1	Akechi BLM		Akechi BLM	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 2ba58a1cfa	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	22	translate	P1	Standard Rotation Module	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	標準技能循環模組	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 49728d1c57	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	22	translate	P1	Standard rotation (Akechi)|DPS	!DPS=單位傷害#Addon:511:0;!DPS=進攻職業#Addon:2786:0;!DPS=物攻系#Addon:10670:0	標準循環（Akechi）|DPS	module category; wrapped at use: BossMod/Autorotation/UIPresetEditor.cs AddAvailableModule
@@ -449,11 +449,11 @@ c35d43a14f	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	39	internal-id	
 05f28bb3cd	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	42	preserve	-	AF.Ender			
 b87456a973	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	42	translate	P1	Despair / Flare		絕望／火光	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 3a47f96016	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	43	internal-id	-	Auto			strategy internal name, shown only by its display name
-4bec388987	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	43	translate	P1	Automatically end fire phase with Despair or Flare based on targets nearby		依附近目標數自動以絕望或火光結束火靈階段	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+4bec388987	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	43	translate	P1	Automatically end fire phase with Despair or Flare based on targets nearby		依附近目標數自動以絕望或火光結束火階段	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 60d209bb2b	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	44	preserve	-	OnlyDespair			
-14596e483c	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	44	translate	P1	End fire phase with Despair only, regardless of targets		不論目標數，只以絕望結束火靈階段	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+14596e483c	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	44	translate	P1	End fire phase with Despair only, regardless of targets		不論目標數，只以絕望結束火階段	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 a4ea632e96	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	45	preserve	-	OnlyFlare			
-a0ccf211d4	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	45	translate	P1	End fire phase with Flare only, regardless of targets		不論目標數，只以火光結束火靈階段	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+a0ccf211d4	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	45	translate	P1	End fire phase with Flare only, regardless of targets		不論目標數，只以火光結束火階段	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 8eac3b4da5	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	46	preserve	-	ForceDespair			
 4fbde461ce	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	46	translate	P1	Force the use of Despair if possible		盡可能強制使用絕望	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 de8e2b73d2	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	47	preserve	-	ForceFlare			
@@ -509,7 +509,7 @@ aa2cebb108	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	74	translate	P1
 4538eaf2ed	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	78	preserve	-	3xCast			
 fe6fb3b013	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	78	translate	P1	Triplecast		三連詠唱	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 5d1865457a	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	79	internal-id	-	Auto			strategy internal name, shown only by its display name
-8b8c95f8e3	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	79	translate	P1	Use any charges available to maintain swift rotation by instant-casting Blizzard III after Fire Phase (e.g. Despair->Transpose->Triplecast->B3 etc.)	Blizzard III=大暴雪#Action:154:0;Blizzard III=冰封柱#BNpcName:6934:0;Fire=火#Addon:243:0;!Phase=工程#Addon:6638:0	使用任何可用的充能，在火靈階段後即時詠唱大暴雪以維持快速循環（例如 絕望->星靈移位->三連詠唱->B3 等）	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+8b8c95f8e3	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	79	translate	P1	Use any charges available to maintain swift rotation by instant-casting Blizzard III after Fire Phase (e.g. Despair->Transpose->Triplecast->B3 etc.)	Blizzard III=大暴雪#Action:154:0;Blizzard III=冰封柱#BNpcName:6934:0;Fire=火#Addon:243:0;!Phase=工程#Addon:6638:0	使用任何可用的充能，在火階段後即時詠唱大暴雪以維持快速循環（例如 絕望->星靈移位->三連詠唱->B3 等）	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 df4efebf59	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	80	internal-id	-	Force			strategy internal name, shown only by its display name
 21c63ae12a	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	80	translate	P1	Force the use of Triplecast; uses all charges		強制使用三連詠唱；用掉所有充能	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 b66df805ad	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	81	internal-id	-	Force1			strategy internal name, shown only by its display name
@@ -523,7 +523,7 @@ ba6c6ef4c4	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	84	internal-id	
 b397d63a04	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	87	internal-id	-	Swift			strategy internal name, shown only by its display name
 a82f1f9bd0	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	87	translate	P1	Swiftcast		即刻詠唱	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 1f92c8c4b4	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	88	internal-id	-	Auto			strategy internal name, shown only by its display name
-d0002dedd8	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	88	translate	P1	Use Swiftcast to maintain swift rotation by instant-casting Blizzard III after Fire Phase (e.g. Despair->Transpose->Swiftcast->B3 etc.)	Blizzard III=大暴雪#Action:154:0;Blizzard III=冰封柱#BNpcName:6934:0;Fire=火#Addon:243:0;!Phase=工程#Addon:6638:0	使用即刻詠唱，在火靈階段後即時詠唱大暴雪以維持快速循環（例如 絕望->星靈移位->即刻詠唱->B3 等）	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+d0002dedd8	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	88	translate	P1	Use Swiftcast to maintain swift rotation by instant-casting Blizzard III after Fire Phase (e.g. Despair->Transpose->Swiftcast->B3 etc.)	Blizzard III=大暴雪#Action:154:0;Blizzard III=冰封柱#BNpcName:6934:0;Fire=火#Addon:243:0;!Phase=工程#Addon:6638:0	使用即刻詠唱，在火階段後即時詠唱大暴雪以維持快速循環（例如 絕望->星靈移位->即刻詠唱->B3 等）	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 be2c6e5dd4	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	89	internal-id	-	Force			strategy internal name, shown only by its display name
 3f6d5ac548	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	89	translate	P1	Force the use of Swiftcast (60s cooldown), regardless of weaving conditions	weaving=穿插能力技#glossary	不論穿插能力技條件，強制使用即刻詠唱（冷卻 60 秒）	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 b1ac622cde	BossMod/Autorotation/Standard/akechi/DPS/AkechiBLM.cs	90	preserve	-	ForceWeave			
@@ -845,7 +845,7 @@ fc0273741a	BossMod/Autorotation/Standard/akechi/DPS/AkechiMCH.cs	75	translate	P1
 a643f19dd2	BossMod/Autorotation/Standard/akechi/DPS/AkechiMCH.cs	77	preserve	-	ForceWeave			
 03d931d4e5	BossMod/Autorotation/Standard/akechi/DPS/AkechiMCH.cs	77	translate	P1	Force use of Wildfire in next possible weave window		在下一個可能的穿插能力技時機強制使用野火	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 33b3288a8c	BossMod/Autorotation/Standard/akechi/DPS/AkechiMCH.cs	78	internal-id	-	End			strategy internal name, shown only by its display name
-5d47bd7360	BossMod/Autorotation/Standard/akechi/DPS/AkechiMCH.cs	78	translate	P1	End Wildfire early with Detonator		以 Detonator 提早結束野火	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+5d47bd7360	BossMod/Autorotation/Standard/akechi/DPS/AkechiMCH.cs	78	translate	P1	End Wildfire early with Detonator		以起爆提早結束野火	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 fc4b4b9916	BossMod/Autorotation/Standard/akechi/DPS/AkechiMCH.cs	79	internal-id	-	Delay			strategy internal name, shown only by its display name
 e511513b9f	BossMod/Autorotation/Standard/akechi/DPS/AkechiMCH.cs	79	translate	P1	Delay use of Wildfire		延後使用野火	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 1a7091f19a	BossMod/Autorotation/Standard/akechi/DPS/AkechiMCH.cs	81	internal-id	-	Barrel Stabilizer	Barrel Stabilizer=槍管加熱#Action:7414:0		strategy internal name, shown only by its display name
@@ -1051,7 +1051,7 @@ aa6b830c14	BossMod/Autorotation/Standard/akechi/PvP/AkechiMCHPvP.cs	41	internal-
 16b2bab3a1	BossMod/Autorotation/Standard/akechi/PvP/AkechiMCHPvP.cs	42	internal-id	-	Drill			strategy internal name, shown only by its display name
 aba3d96e94	BossMod/Autorotation/Standard/akechi/PvP/AkechiMCHPvP.cs	42	translate	P1	Use Analysis to buff Drill and Air Anchor only	Air Anchor=空氣錨#Action:16500:0	只用分析強化鑽頭與空氣錨	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 eb6df1575f	BossMod/Autorotation/Standard/akechi/PvP/AkechiMCHPvP.cs	43	internal-id	-	Bioblaster			strategy internal name, shown only by its display name
-b593b2337f	BossMod/Autorotation/Standard/akechi/PvP/AkechiMCHPvP.cs	43	translate	P1	Use Analysis to buff Bioblaster and ChainSaw only		只用分析強化毒化衝擊與鏈鋸	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+b593b2337f	BossMod/Autorotation/Standard/akechi/PvP/AkechiMCHPvP.cs	43	translate	P1	Use Analysis to buff Bioblaster and ChainSaw only		只用分析強化毒化衝擊與迴轉飛鋸	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 bbb90f4529	BossMod/Autorotation/Standard/akechi/PvP/AkechiMCHPvP.cs	44	internal-id	-	Forbid			strategy internal name, shown only by its display name
 ae3717b350	BossMod/Autorotation/Standard/akechi/PvP/AkechiMCHPvP.cs	44	translate	P1	Do not use Analysis		不使用分析	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 1d0031a5be	BossMod/Autorotation/Standard/akechi/PvP/AkechiMCHPvP.cs	47	translate	P1	Tools	!Tools=其他#Addon:14286:0	Tools	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -1119,9 +1119,9 @@ a1744c7a63	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	29	internal-
 4fd8cb8256	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	32	translate	P1	LB Summon	Summon=召喚#Addon:4963:0	LB 召喚	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 c91cfed8f4	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	32	preserve	-				
 5e67180778	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	33	internal-id	-	Bahamut			strategy internal name, shown only by its display name
-95b52027c8	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	33	translate	P1	Allow use of Bahamut only for Limit Break when available	Limit Break=極限爆發#Addon:1190:0	只在極限爆發可用時允許使用 Bahamut	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+95b52027c8	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	33	translate	P1	Allow use of Bahamut only for Limit Break when available	Limit Break=極限爆發#Addon:1190:0	極限爆發可用時只允許使用巴哈姆特	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 df8eda2dc1	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	34	internal-id	-	Phoenix			strategy internal name, shown only by its display name
-00752b7d54	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	34	translate	P1	Allow use of Phoenix only for Limit Break when available	Limit Break=極限爆發#Addon:1190:0	只在極限爆發可用時允許使用鳳凰	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+00752b7d54	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	34	translate	P1	Allow use of Phoenix only for Limit Break when available	Limit Break=極限爆發#Addon:1190:0	極限爆發可用時只允許使用鳳凰	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 dc7626f058	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	35	internal-id	-	Forbid			strategy internal name, shown only by its display name
 1576e192c9	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	35	translate	P1	Do not use Limit Break	Limit Break=極限爆發#Addon:1190:0	不使用極限爆發	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 74331e304f	BossMod/Autorotation/Standard/akechi/PvP/AkechiSMNPvP.cs	38	translate	P1	LB Placement		LB 位置	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -1389,7 +1389,7 @@ e4b15cc529	BossMod/Autorotation/Standard/akechi/Tank/AkechiDRK.cs	80	internal-id
 76f5905044	BossMod/Autorotation/Standard/akechi/Tank/AkechiDRK.cs	81	internal-id	-	SE			strategy internal name, shown only by its display name
 88d6d7587b	BossMod/Autorotation/Standard/akechi/Tank/AkechiDRK.cs	81	translate	P1	Salted Earth	Salted Earth=腐穢大地#Action:3639:0	腐穢大地	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 7b18caca58	BossMod/Autorotation/Standard/akechi/Tank/AkechiDRK.cs	82	internal-id	-	S&D			strategy internal name, shown only by its display name
-632d57e370	BossMod/Autorotation/Standard/akechi/Tank/AkechiDRK.cs	82	translate	P1	Salt & Darkness		Salt & Darkness	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+632d57e370	BossMod/Autorotation/Standard/akechi/Tank/AkechiDRK.cs	82	translate	P1	Salt & Darkness		腐穢黑暗	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 a49ea87e7a	BossMod/Autorotation/Standard/akechi/Tank/AkechiDRK.cs	83	internal-id	-	LS			strategy internal name, shown only by its display name
 7da9648a97	BossMod/Autorotation/Standard/akechi/Tank/AkechiDRK.cs	83	translate	P1	Living Shadow	Living Shadow=掠影示現#Action:16472:0	掠影示現	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 75f5190632	BossMod/Autorotation/Standard/akechi/Tank/AkechiDRK.cs	84	internal-id	-	SB			strategy internal name, shown only by its display name
@@ -1558,7 +1558,7 @@ ad0dcac307	BossMod/Autorotation/Standard/akechi/Tank/AkechiGNB.cs	118	internal-i
 f1205f2024	BossMod/Autorotation/Standard/akechi/Tank/AkechiGNB.cs	119	internal-id	-	Force			strategy internal name, shown only by its display name
 154112aa7e	BossMod/Autorotation/Standard/akechi/Tank/AkechiGNB.cs	119	translate	P1	Force use of Noble Blood	Noble Blood=支配之心#Action:36938:0	強制使用支配之心	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 bcca0d3cc5	BossMod/Autorotation/Standard/akechi/Tank/AkechiGNB.cs	120	internal-id	-	Force			strategy internal name, shown only by its display name
-8593e90186	BossMod/Autorotation/Standard/akechi/Tank/AkechiGNB.cs	120	translate	P1	Force use of Lion Heart	Lion Heart=雄獅之心#Item:25233:0;Lion Heart=終結之心#Action:36939:0	強制使用雄獅之心	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+8593e90186	BossMod/Autorotation/Standard/akechi/Tank/AkechiGNB.cs	120	translate	P1	Force use of Lion Heart	Lion Heart=雄獅之心#Item:25233:0;Lion Heart=終結之心#Action:36939:0	強制使用終結之心	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 4faac1711f	BossMod/Autorotation/Standard/akechi/Tank/AkechiGNB.cs	121	internal-id	-	Delay			strategy internal name, shown only by its display name
 b1dd7c29bc	BossMod/Autorotation/Standard/akechi/Tank/AkechiGNB.cs	121	translate	P1	Delay use of Reign of Beasts	Reign of Beasts=崛起之心#Action:36937:0	延後使用崛起之心	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 e0845c9fb2	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	20	translate	P1	Akechi PLD		Akechi PLD	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -1578,7 +1578,7 @@ a41a7e4b7f	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	26	internal-id
 fd324bd128	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	31	internal-id	-	Delay			strategy internal name, shown only by its display name
 985d90aea3	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	31	translate	P1	Delay use of Atonement & its combo chain		延後使用贖罪劍及其連擊	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 cd24191e5f	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	34	internal-id	-	Blades			strategy internal name, shown only by its display name
-8aa546c87c	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	34	translate	P1	Confiteor + Blade Combo	Combo=連擊#Addon:1041:0	悔罪＋鐮擊連擊	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+8aa546c87c	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	34	translate	P1	Confiteor + Blade Combo	Combo=連擊#Addon:1041:0	悔罪＋Blade 連擊	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs; Blade(s) is the author's short name for the Blade of Faith/Truth/Valor chain, kept English as in the other Blades rows
 5ce34ddecb	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	35	internal-id	-	Automatic			strategy internal name, shown only by its display name
 624886693d	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	35	translate	P1	Normal use of Confiteor & Blades combo chain		正常使用悔罪與 Blades 連擊	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 375e5eb43d	BossMod/Autorotation/Standard/akechi/Tank/AkechiPLD.cs	36	internal-id	-	Force			strategy internal name, shown only by its display name
@@ -1715,7 +1715,7 @@ fe3d9f709d	BossMod/Autorotation/Standard/veyn/VeynBRD.cs	35	translate	P1	Extend 
 c2a07d7cf9	BossMod/Autorotation/Standard/veyn/VeynBRD.cs	36	internal-id	-	Overextend			strategy internal name, shown only by its display name
 e122a4c2fd	BossMod/Autorotation/Standard/veyn/VeynBRD.cs	36	translate	P1	Extend until last possible moment		延長到最後可能的時機	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 19c843f980	BossMod/Autorotation/Standard/veyn/VeynBRD.cs	37	preserve	-	ForceWM			
-741c9bde36	BossMod/Autorotation/Standard/veyn/VeynBRD.cs	37	translate	P1	Force switch to Wanderer's Minuet	Wanderer's Minuet=戰歌#Status:2009:0	強制切換到戰歌	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+741c9bde36	BossMod/Autorotation/Standard/veyn/VeynBRD.cs	37	translate	P1	Force switch to Wanderer's Minuet	Wanderer's Minuet=放浪神的小步舞曲#Action:3559:0	強制切換到放浪神的小步舞曲	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 83237738f7	BossMod/Autorotation/Standard/veyn/VeynBRD.cs	38	preserve	-	ForceMB			
 54c7388976	BossMod/Autorotation/Standard/veyn/VeynBRD.cs	38	translate	P1	Force switch to Mage's Ballad	Mage's Ballad=賢者的敘事謠#Action:114:0	強制切換到賢者的敘事謠	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 6c85163963	BossMod/Autorotation/Standard/veyn/VeynBRD.cs	39	preserve	-	ForceAP			
@@ -1868,13 +1868,13 @@ f107d8bb6c	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	41	internal-id	-	Immedi
 d193f6e4ca	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	41	translate	P1	Use ASAP, even if without ST and with IR on cd (0/4:30/9)	!ST=服#Addon:1131:0	盡快使用，即使沒有 ST 且 IR 在冷卻中（0/4:30/9）	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 e332c973d4	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	44	translate	P1	PR		PR	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 509cc348af	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	45	internal-id	-	Automatic			strategy internal name, shown only by its display name
-b5521b43b6	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	45	translate	P1	Use normally: rend only when already in melee range, delay until raidbuffs if possible		正常使用：只在已在近戰範圍內時撕碎，盡可能延後到團隊增益	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+b5521b43b6	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	45	translate	P1	Use normally: rend only when already in melee range, delay until raidbuffs if possible		正常使用：只在已在近戰範圍內時使用蠻荒崩裂，盡可能延後到團隊增益	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 7b580b2bc1	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	46	internal-id	-	Forbid			strategy internal name, shown only by its display name
 ba7da84e17	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	46	translate	P1	Do not use automatically		不自動使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 92fef2b13f	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	47	internal-id	-	Force			strategy internal name, shown only by its display name
 7d3d726209	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	47	translate	P1	Force use ASAP		盡快強制使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 d127705ae0	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	48	preserve	-	GapClose			
-fdb7961b6c	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	48	translate	P1	Use Rend if outside melee range as a gap-closer		在近戰範圍外時使用撕碎作為接近技	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+fdb7961b6c	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	48	translate	P1	Use Rend if outside melee range as a gap-closer		在近戰範圍外時使用蠻荒崩裂作為接近技	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 3ecddfb40e	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	49	preserve	-	SmuggleNextPotion			
 f7c2dce440	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	49	translate	P1	Delay until last possible GCD, if potion will be ready by the time ruin expires (useful for smuggling ruin into unaligned pot window)	GCD=GCD#glossary	若藥水能在 ruin 結束前準備好，延後到最後可能的 GCD（適合把 ruin 塞進未對齊的藥水期間）	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 92009e7db3	BossMod/Autorotation/Standard/veyn/VeynWAR.cs	50	preserve	-	SmuggleAlignedPotion			
@@ -1976,7 +1976,7 @@ cc603f5e8a	BossMod/Autorotation/Standard/xan/AI/Eureka.cs	21	translate	P1	Eureka
 50a9aa8350	BossMod/Autorotation/Standard/xan/AI/Eureka.cs	21	translate	P1	AI (xan)		AI (xan)	module category; wrapped at use: BossMod/Autorotation/UIPresetEditor.cs AddAvailableModule
 674880e0fa	BossMod/Autorotation/Standard/xan/AI/Eureka.cs	21	preserve	-	xan			module author names
 a36f4cebe2	BossMod/Autorotation/Standard/xan/AI/Eureka.cs	23	internal-id	-	PB			strategy internal name, shown only by its display name
-dbeccb3f7a	BossMod/Autorotation/Standard/xan/AI/Eureka.cs	23	translate	P1	Ignore all AOEs while Platebearer is active		Platebearer 啟用時忽略所有 AOE	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+dbeccb3f7a	BossMod/Autorotation/Standard/xan/AI/Eureka.cs	23	translate	P1	Ignore all AOEs while Platebearer is active		重騎兵的記憶啟用時忽略所有 AOE	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 652ef637d8	BossMod/Autorotation/Standard/xan/AI/Eureka.cs	24	translate	P1	Disabled		停用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 96128199eb	BossMod/Autorotation/Standard/xan/AI/Eureka.cs	25	translate	P1	Enabled		啟用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 efea8c24eb	BossMod/Autorotation/Standard/xan/AI/Eureka.cs	26	translate	P1	Potion		藥水	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -2003,9 +2003,9 @@ ebc31f77c5	BossMod/Autorotation/Standard/xan/AI/Healer.cs	45	internal-id	-	Esuna
 70cf52c757	BossMod/Autorotation/Standard/xan/AI/Healer.cs	46	internal-id	-	Disabled			strategy internal name, shown only by its display name
 34e0c68347	BossMod/Autorotation/Standard/xan/AI/Healer.cs	46	translate	P1	Don't use		不使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 8aab3ca3a6	BossMod/Autorotation/Standard/xan/AI/Healer.cs	47	preserve	-	HintOnly			
-c29bcf0077	BossMod/Autorotation/Standard/xan/AI/Healer.cs	47	translate	P1	Cleanse targets suggested by active module		除垢當前模組建議的目標	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+c29bcf0077	BossMod/Autorotation/Standard/xan/AI/Healer.cs	47	translate	P1	Cleanse targets suggested by active module		淨化目前模組建議的目標	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 38b79781a7	BossMod/Autorotation/Standard/xan/AI/Healer.cs	48	internal-id	-	Enabled			strategy internal name, shown only by its display name
-c8132d3265	BossMod/Autorotation/Standard/xan/AI/Healer.cs	48	translate	P1	Cleanse all eligible party members	Party Members=小隊隊員#Addon:960:0;Party Members=小隊#Addon:3992:0;Party Members=隊員介紹#Addon:14946:0;Party Members=允許小隊成員入場#Addon:15345:0	除垢所有符合條件的小隊隊員	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+c8132d3265	BossMod/Autorotation/Standard/xan/AI/Healer.cs	48	translate	P1	Cleanse all eligible party members	Party Members=小隊隊員#Addon:960:0;Party Members=小隊#Addon:3992:0;Party Members=隊員介紹#Addon:14946:0;Party Members=允許小隊成員入場#Addon:15345:0	淨化所有符合條件的小隊隊員	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 7db3a68808	BossMod/Autorotation/Standard/xan/AI/Healer.cs	51	translate	P1	Stay near party		留在小隊附近	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 efb91c6aa8	BossMod/Autorotation/Standard/xan/AI/Healer.cs	52	preserve	-	OutOfCombat			
 0593b8c1d1	BossMod/Autorotation/Standard/xan/AI/Healer.cs	52	translate	P1	Allow generic out-of-combat predictive heals on tank (Excogitation, Divine Benison, etc)	Divine Benison=神祝禱#Action:7432:0	允許在非戰鬥中對坦克使用一般預判治療（深謀遠慮之策、神祝禱等）	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -2022,11 +2022,11 @@ eb67d27074	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	55	translate	P1	Basic
 669274e723	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	55	translate	P1	AI (xan)		AI (xan)	module category; wrapped at use: BossMod/Autorotation/UIPresetEditor.cs AddAvailableModule
 b3621cf857	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	55	preserve	-	xan			module author names
 70bfdd9991	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	57	internal-id	-	Cannoneer			strategy internal name, shown only by its display name
-92b639579e	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	57	translate	P1	Cannoneer: Use cannon actions on best AOE target as soon as they become available		砲擊士：AOE 技能一可用就對最佳 AOE 目標使用砲擊技能	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+92b639579e	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	57	translate	P1	Cannoneer: Use cannon actions on best AOE target as soon as they become available		砲擊士：砲擊技能一可用就對最佳 AOE 目標使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 adbd8d28c3	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	60	internal-id	-	Ranger			strategy internal name, shown only by its display name
-dc60aa211a	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	60	translate	P1	Ranger: Use Phantom Aim on cooldown	Phantom Aim=狙擊#Action:41599:0	遊俠：冷卻結束就使用狙擊	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+dc60aa211a	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	60	translate	P1	Ranger: Use Phantom Aim on cooldown	Phantom Aim=狙擊#Action:41599:0	獵人：冷卻結束就使用狙擊	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 b6e4f026bf	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	63	preserve	-	TimeMage			
-46e8be2a00	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	63	translate	P1	Time Mage: Use Comet ASAP if it will be instant		時魔導士：若可即時詠唱則盡快使用隕星	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+46e8be2a00	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	63	translate	P1	Time Mage: Use Comet ASAP if it will be instant		時魔道士：若可即時詠唱則盡快使用魔彗星	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 bd4824d296	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	66	internal-id	-	Chemist			strategy internal name, shown only by its display name
 b0f3a1ab5a	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	66	translate	P1	Chemist: Raise		藥劑師：復活	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 f49ead7363	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	67	internal-id	-	Never			strategy internal name, shown only by its display name
@@ -2042,7 +2042,7 @@ d609c71aa0	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	75	translate	P1	Bard:
 28d47e60be	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	78	internal-id	-	Monk	Monk=武僧#ClassJob:20:0		strategy internal name, shown only by its display name
 261c6dd3ef	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	78	translate	P1	Monk: Use Kick to maintain buff, use Counterstance during downtime	Monk=武僧#ClassJob:20:0	武僧：使用踢擊維持增益，停手期間使用架招	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 baba7e52ea	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	81	internal-id	-	Predict			strategy internal name, shown only by its display name
-9e1dc83627	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	81	translate	P1	Oracle: Predict		神諭：預言	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+9e1dc83627	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	81	translate	P1	Oracle: Predict		預言士：預言	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 e315469e3f	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	82	translate	P1	Use first available damage action that isn't Starfall		使用第一個可用的非隕石傷害技能	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 ce0a3246d4	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	83	translate	P1	Use first available damage action; allow Starfall if HP is high enough		使用第一個可用的傷害技能；HP 夠高時允許隕石	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 e33ac85048	BossMod/Autorotation/Standard/xan/AI/Phantom.cs	84	translate	P1	Use Starfall, regardless of HP		不論 HP 使用隕石	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -2073,14 +2073,14 @@ e3aede2302	BossMod/Autorotation/Standard/xan/AI/Tank.cs	18	translate	P1	Tank AI	
 2beb238198	BossMod/Autorotation/Standard/xan/AI/Tank.cs	21	translate	P1	Enabled		啟用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 cf09d0e714	BossMod/Autorotation/Standard/xan/AI/Tank.cs	22	translate	P1	Disabled		停用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 1eec10def7	BossMod/Autorotation/Standard/xan/AI/Tank.cs	23	internal-id	-	Leech			strategy internal name, shown only by its display name
-69e3f8bda2	BossMod/Autorotation/Standard/xan/AI/Tank.cs	23	translate	P1	Leech mode: enable stance only in FATEs	FATEs=F.A.T.E.#Addon:2275:0	吸血模式：只在 F.A.T.E. 中啟用姿態	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+69e3f8bda2	BossMod/Autorotation/Standard/xan/AI/Tank.cs	23	translate	P1	Leech mode: enable stance only in FATEs	FATEs=F.A.T.E.#Addon:2275:0	蹭怪模式：只在 F.A.T.E. 中啟用姿態	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 bc1b270f13	BossMod/Autorotation/Standard/xan/AI/Tank.cs	24	translate	P1	Ranged GCD	GCD=GCD#glossary	遠程 GCD	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 94d19716e6	BossMod/Autorotation/Standard/xan/AI/Tank.cs	26	internal-id	-	Interject2			strategy internal name, shown only by its display name
 6a03b1ea00	BossMod/Autorotation/Standard/xan/AI/Tank.cs	26	translate	P1	Interject		插言	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 3e5002dcd4	BossMod/Autorotation/Standard/xan/AI/Tank.cs	27	internal-id	-	Disabled			strategy internal name, shown only by its display name
 3468e222c1	BossMod/Autorotation/Standard/xan/AI/Tank.cs	27	translate	P1	Don't use		不使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 2783a39d2b	BossMod/Autorotation/Standard/xan/AI/Tank.cs	28	preserve	-	HintOnly			
-a70f77fb4e	BossMod/Autorotation/Standard/xan/AI/Tank.cs	28	translate	P1	Interrupt enemies if the current module suggests doing it		當前模組建議時打斷敵人	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+a70f77fb4e	BossMod/Autorotation/Standard/xan/AI/Tank.cs	28	translate	P1	Interrupt enemies if the current module suggests doing it		目前模組建議時打斷敵人	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 859869633b	BossMod/Autorotation/Standard/xan/AI/Tank.cs	29	internal-id	-	Enabled			strategy internal name, shown only by its display name
 cb74843c62	BossMod/Autorotation/Standard/xan/AI/Tank.cs	29	translate	P1	Interrupt all interruptable enemies		打斷所有可打斷的敵人	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 314ed04b91	BossMod/Autorotation/Standard/xan/AI/Tank.cs	32	translate	P1	Low Blow	Low Blow=下踢#Action:3622:0	下踢	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -2228,11 +2228,11 @@ dddee25356	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	58	translate	P1	Stan
 2a28cc452c	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	58	preserve	-	xan			module author names
 d98f710fa9	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	62	translate	P1	Cyclone		Cyclone	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 361814ee1f	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	63	internal-id	-	Auto			strategy internal name, shown only by its display name
-a7603f4527	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	63	translate	P1	Use when Ifrit is summoned		召喚 Ifrit 時使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+a7603f4527	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	63	translate	P1	Use when Ifrit is summoned		召喚伊弗利特時使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 0f0fe6a8b1	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	64	internal-id	-	Delay			strategy internal name, shown only by its display name
-ea26d83c89	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	64	translate	P1	Delay automatic use, but do not overwrite Ifrit with any other summon		延後自動使用，但不以其他召喚覆蓋 Ifrit	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+ea26d83c89	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	64	translate	P1	Delay automatic use, but do not overwrite Ifrit with any other summon		延後自動使用，但不以其他召喚覆蓋伊弗利特	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 a6376c6769	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	65	preserve	-	DelayMove			
-ec851908ae	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	65	translate	P1	Delay automatic use until player is not holding a movement key - do not overwrite Ifrit with any other summon		延後自動使用，直到玩家沒有按住移動鍵——不以其他召喚覆蓋 Ifrit	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+ec851908ae	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	65	translate	P1	Delay automatic use until player is not holding a movement key - do not overwrite Ifrit with any other summon		延後自動使用，直到玩家沒有按住移動鍵——不以其他召喚覆蓋伊弗利特	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 a9b1cb2b93	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	66	preserve	-	SkipMove			
 cbd1b35f85	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	66	translate	P1	Skip if a movement key is held, otherwise use		按住移動鍵時跳過，否則使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 e8248cd6c6	BossMod/Autorotation/Standard/xan/Casters/SMN.cs	67	internal-id	-	Skip			strategy internal name, shown only by its display name
@@ -2296,7 +2296,7 @@ e8b168ace8	BossMod/Autorotation/Standard/xan/Melee/DRG.cs	36	preserve	-	NoLock
 0253f8e339	BossMod/Autorotation/Standard/xan/Melee/DRG.cs	38	internal-id	-	Iainuki			strategy internal name, shown only by its display name
 665a9c13ee	BossMod/Autorotation/Standard/xan/Melee/DRG.cs	38	translate	P1	Phantom Samurai: Use Iainuki during burst	Phantom Samurai=輔助武士#Status:4362:0;Phantom Samurai=Phantom Samurai#MKDSupportJob:5:4	輔助武士：爆發期間使用居合斬	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 6a0ec012ca	BossMod/Autorotation/Standard/xan/Melee/DRG.cs	39	internal-id	-	Zeninage			strategy internal name, shown only by its display name
-4e101f7d2b	BossMod/Autorotation/Standard/xan/Melee/DRG.cs	39	translate	P1	Phantom Samurai: Use Zeninage during burst - requires a coffer	Phantom Samurai=輔助武士#Status:4362:0;Phantom Samurai=Phantom Samurai#MKDSupportJob:5:4	輔助武士：爆發期間使用扔錢——需要寶箱	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+4e101f7d2b	BossMod/Autorotation/Standard/xan/Melee/DRG.cs	39	translate	P1	Phantom Samurai: Use Zeninage during burst - requires a coffer	Phantom Samurai=輔助武士#Status:4362:0;Phantom Samurai=Phantom Samurai#MKDSupportJob:5:4	輔助武士：爆發期間使用扔錢——需要錢箱	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 c25c053410	BossMod/Autorotation/Standard/xan/Melee/DRG.cs	41	internal-id	-	LC			strategy internal name, shown only by its display name
 d66a3c6d57	BossMod/Autorotation/Standard/xan/Melee/DRG.cs	41	translate	P1	Lance Charge	Lance Charge=猛槍#Action:85:0	猛槍	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 5904e5c1ee	BossMod/Autorotation/Standard/xan/Melee/DRG.cs	42	internal-id	-	Automatic			strategy internal name, shown only by its display name
@@ -2373,7 +2373,7 @@ d3814a9a8a	BossMod/Autorotation/Standard/xan/Melee/MNK.cs	159	translate	P1	Do no
 b05c42280f	BossMod/Autorotation/Standard/xan/Melee/MNK.cs	160	translate	P1	Use ~4 GCDs before raid buff window		在團隊增益期間前約 4 個 GCD 使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 c9c99bb923	BossMod/Autorotation/Standard/xan/Melee/MNK.cs	161	translate	P1	Use ASAP		盡快使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 ca1bc6bb02	BossMod/Autorotation/Standard/xan/Melee/MNK.cs	164	translate	P1	Engage	!Engage=戰鬥開始#Addon:13800:0	交戰	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
-d2521817c2	BossMod/Autorotation/Standard/xan/Melee/MNK.cs	165	translate	P1	Thunderclap to target		對目標使用雷神驚天	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+d2521817c2	BossMod/Autorotation/Standard/xan/Melee/MNK.cs	165	translate	P1	Thunderclap to target		對目標使用輕身步法	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 2b4638c8dc	BossMod/Autorotation/Standard/xan/Melee/MNK.cs	166	translate	P1	Sprint to melee range	Sprint=衝刺#Addon:9147:0	衝刺到近戰範圍	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 7dee3a5f6a	BossMod/Autorotation/Standard/xan/Melee/MNK.cs	167	translate	P1	Precast Dragon Kick from melee range	Dragon Kick=雙龍腳#Action:74:0	在近戰範圍預先施放雙龍腳	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 79c18431ac	BossMod/Autorotation/Standard/xan/Melee/MNK.cs	168	translate	P1	Precast Demolish from melee range		在近戰範圍預先施放破碎拳	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -2383,7 +2383,7 @@ a6dd6972db	BossMod/Autorotation/Standard/xan/Melee/NIN.cs	17	translate	P1	xan NI
 b202893cf1	BossMod/Autorotation/Standard/xan/Melee/NIN.cs	17	translate	P1	Ninja	Ninja=忍者#ClassJob:30:0	忍者	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 025c543071	BossMod/Autorotation/Standard/xan/Melee/NIN.cs	17	translate	P1	Standard rotation (xan)|Melee	Melee=近戰職業#Addon:1621:0	標準循環（xan）|近戰職業	module category; wrapped at use: BossMod/Autorotation/UIPresetEditor.cs AddAvailableModule
 b516980000	BossMod/Autorotation/Standard/xan/Melee/NIN.cs	17	preserve	-	xan			module author names
-2936708c53	BossMod/Autorotation/Standard/xan/Melee/NIN.cs	21	translate	P1	Hide		隱藏	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+2936708c53	BossMod/Autorotation/Standard/xan/Melee/NIN.cs	21	translate	P1	Hide		隱遁	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 9b69f355a5	BossMod/Autorotation/Standard/xan/Melee/NIN.cs	22	internal-id	-	Auto			strategy internal name, shown only by its display name
 318a18467c	BossMod/Autorotation/Standard/xan/Melee/NIN.cs	22	translate	P1	Use when out of combat to restore charges		在非戰鬥中使用以恢復充能	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 de2ce58677	BossMod/Autorotation/Standard/xan/Melee/NIN.cs	23	internal-id	-	Manual			strategy internal name, shown only by its display name
@@ -2458,7 +2458,7 @@ ff175efa89	BossMod/Autorotation/Standard/xan/Ranged/DNC.cs	14	translate	P1	xan D
 75f3b29596	BossMod/Autorotation/Standard/xan/Ranged/DNC.cs	14	translate	P1	Dancer	Dancer=舞者#ClassJob:38:0	舞者	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 ff9502ac6f	BossMod/Autorotation/Standard/xan/Ranged/DNC.cs	14	translate	P1	Standard rotation (xan)|Ranged		標準循環（xan）|遠程	module category; wrapped at use: BossMod/Autorotation/UIPresetEditor.cs AddAvailableModule
 93ad84e25c	BossMod/Autorotation/Standard/xan/Ranged/DNC.cs	14	preserve	-	xan			module author names
-9bd3b71dd3	BossMod/Autorotation/Standard/xan/Ranged/DNC.cs	18	translate	P1	Partner	!Partner=對方拿著花束#Addon:1523:0	搭檔	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+9bd3b71dd3	BossMod/Autorotation/Standard/xan/Ranged/DNC.cs	18	translate	P1	Partner	!Partner=對方拿著花束#Addon:1523:0	舞伴	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 f557f550d1	BossMod/Autorotation/Standard/xan/Ranged/DNC.cs	19	internal-id	-	Auto			strategy internal name, shown only by its display name
 f94d3a0cbf	BossMod/Autorotation/Standard/xan/Ranged/DNC.cs	19	translate	P1	Choose dance partner automatically (based on job aDPS)	Dance Partner=舞伴#Status:1824:0	自動選擇舞伴（依職業 aDPS）	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 0b55e746df	BossMod/Autorotation/Standard/xan/Ranged/DNC.cs	20	internal-id	-	Manual			strategy internal name, shown only by its display name
@@ -2584,38 +2584,39 @@ d35fe3338e	BossMod/Autorotation/UIPresetDatabaseEditor.cs	160	translate	P1	Curre
 0151bf73f1	BossMod/Autorotation/UIPresetDatabaseEditor.cs	215	log	-	[PD] Delete called default or no preset is selected (index={0}, default={1})			
 2e2e6daa56	BossMod/Autorotation/UIPresetDatabaseEditor.cs	236	log	-	[PD] Export called no preset is selected			
 2aff972519	BossMod/Autorotation/UIPresetDatabaseEditor.cs	251	log	-	Failed to parse preset: {0}			
-b57cb73861	BossMod/Autorotation/UIPresetEditor.cs	40	preserve	-	New			default preset name saved to JSON
-cad9555b51	BossMod/Autorotation/UIPresetEditor.cs	78	translate	P1	Name		名稱	
-6ecbe9916d	BossMod/Autorotation/UIPresetEditor.cs	85	internal-id	-	preset_details			
-95f71878c5	BossMod/Autorotation/UIPresetEditor.cs	88	translate	P1	Modules		模組	
-e8e8f3d9cf	BossMod/Autorotation/UIPresetEditor.cs	89	translate	P1	Strategies		策略	
-4e15bbe756	BossMod/Autorotation/UIPresetEditor.cs	90	translate	P1	Details		詳細資料	
-e1b2e052fb	BossMod/Autorotation/UIPresetEditor.cs	113	preserve	-	{0} ({1})			
-b52aa41419	BossMod/Autorotation/UIPresetEditor.cs	122	preserve	-	add_module			
-de7a1fcd61	BossMod/Autorotation/UIPresetEditor.cs	128	internal-id	-				
-9a15a59114	BossMod/Autorotation/UIPresetEditor.cs	163	translate	P1	Add		新增	
-33ccd115a9	BossMod/Autorotation/UIPresetEditor.cs	164	internal-id	-	add_module			
-b3ac1fd1be	BossMod/Autorotation/UIPresetEditor.cs	166	translate	P1	Remove##module		移除	wrapped at use: UIMisc.Button
-b6ba730c3d	BossMod/Autorotation/UIPresetEditor.cs	166	translate	P1	Select any module to remove		請選擇要移除的模組	wrapped at use: UIMisc.Button
-f757b0ee2f	BossMod/Autorotation/UIPresetEditor.cs	166	translate	P1	Hold shift	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	按住 Shift	wrapped at use: UIMisc.Button
-e22587b859	BossMod/Autorotation/UIPresetEditor.cs	217	translate	P1	Add or select rotation module to configure its strategies		新增或選擇技能循環模組以設定其策略	
-e40145014c	BossMod/Autorotation/UIPresetEditor.cs	227	internal-id	-				
-2734a38d49	BossMod/Autorotation/UIPresetEditor.cs	235	preserve	-	[{0}] {1} [{2}] = {3}			
-485b731872	BossMod/Autorotation/UIPresetEditor.cs	258	translate	P1	Add##setting		新增	wrapped at use: UIMisc.Button
-cc83da7f07	BossMod/Autorotation/UIPresetEditor.cs	258	translate	P1	Module does not support configuration		此模組不支援設定	wrapped at use: UIMisc.Button
-27c16106f7	BossMod/Autorotation/UIPresetEditor.cs	259	internal-id	-	add_setting			
-07ef1c9580	BossMod/Autorotation/UIPresetEditor.cs	261	translate	P1	Remove##setting		移除	wrapped at use: UIMisc.Button
-397a0b83bd	BossMod/Autorotation/UIPresetEditor.cs	261	translate	P1	Select any strategy to remove		請選擇要移除的策略	wrapped at use: UIMisc.Button
-726c3a0208	BossMod/Autorotation/UIPresetEditor.cs	261	translate	P1	Hold shift	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	按住 Shift	wrapped at use: UIMisc.Button
-4e933a014d	BossMod/Autorotation/UIPresetEditor.cs	272	preserve	-	add_setting			
-a6fa134f15	BossMod/Autorotation/UIPresetEditor.cs	293	translate	P1	Select module to preview resulting strategies with different modifiers		選擇模組以預覽不同修飾鍵下的最終策略	
-71aa32a547	BossMod/Autorotation/UIPresetEditor.cs	294	translate	P1	Select strategy to edit its preferences		選擇策略以編輯其偏好設定	
-601a4f003d	BossMod/Autorotation/UIPresetEditor.cs	308	translate	P1	Current modifiers: {0}		目前的修飾鍵：{0}	
-1795cdffee	BossMod/Autorotation/UIPresetEditor.cs	314	preserve	-	{0} = {1}			
-1aaba7ccce	BossMod/Autorotation/UIPresetEditor.cs	324	translate	P1	Setting: {0}		設定：{0}	
-1ee8534e8b	BossMod/Autorotation/UIPresetEditor.cs	325	translate	P1	Shift		Shift	wrapped at use: UIPresetEditor.DrawModifier
-09bb51ae0f	BossMod/Autorotation/UIPresetEditor.cs	326	translate	P1	Ctrl		Ctrl	wrapped at use: UIPresetEditor.DrawModifier
-98d7e04371	BossMod/Autorotation/UIPresetEditor.cs	327	translate	P1	Alt		Alt	wrapped at use: UIPresetEditor.DrawModifier
+fb05e26326	BossMod/Autorotation/UIPresetEditor.cs	11	preserve	-				
+b57cb73861	BossMod/Autorotation/UIPresetEditor.cs	42	preserve	-	New			default preset name saved to JSON
+cad9555b51	BossMod/Autorotation/UIPresetEditor.cs	80	translate	P1	Name		名稱	
+6ecbe9916d	BossMod/Autorotation/UIPresetEditor.cs	87	internal-id	-	preset_details			
+95f71878c5	BossMod/Autorotation/UIPresetEditor.cs	90	translate	P1	Modules		模組	
+e8e8f3d9cf	BossMod/Autorotation/UIPresetEditor.cs	91	translate	P1	Strategies		策略	
+4e15bbe756	BossMod/Autorotation/UIPresetEditor.cs	92	translate	P1	Details		詳細資料	
+e1b2e052fb	BossMod/Autorotation/UIPresetEditor.cs	115	preserve	-	{0} ({1})			
+b52aa41419	BossMod/Autorotation/UIPresetEditor.cs	124	preserve	-	add_module			
+de7a1fcd61	BossMod/Autorotation/UIPresetEditor.cs	130	internal-id	-				
+9a15a59114	BossMod/Autorotation/UIPresetEditor.cs	165	translate	P1	Add		新增	
+33ccd115a9	BossMod/Autorotation/UIPresetEditor.cs	166	internal-id	-	add_module			
+b3ac1fd1be	BossMod/Autorotation/UIPresetEditor.cs	168	translate	P1	Remove##module		移除	wrapped at use: UIMisc.Button
+b6ba730c3d	BossMod/Autorotation/UIPresetEditor.cs	168	translate	P1	Select any module to remove		請選擇要移除的模組	wrapped at use: UIMisc.Button
+f757b0ee2f	BossMod/Autorotation/UIPresetEditor.cs	168	translate	P1	Hold shift	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	按住 Shift	wrapped at use: UIMisc.Button
+e22587b859	BossMod/Autorotation/UIPresetEditor.cs	225	translate	P1	Add or select rotation module to configure its strategies		新增或選擇技能循環模組以設定其策略	
+e40145014c	BossMod/Autorotation/UIPresetEditor.cs	235	internal-id	-				
+2734a38d49	BossMod/Autorotation/UIPresetEditor.cs	243	preserve	-	[{0}] {1} [{2}] = {3}			
+485b731872	BossMod/Autorotation/UIPresetEditor.cs	266	translate	P1	Add##setting		新增	wrapped at use: UIMisc.Button
+cc83da7f07	BossMod/Autorotation/UIPresetEditor.cs	266	translate	P1	Module does not support configuration		此模組不支援設定	wrapped at use: UIMisc.Button
+27c16106f7	BossMod/Autorotation/UIPresetEditor.cs	267	internal-id	-	add_setting			
+07ef1c9580	BossMod/Autorotation/UIPresetEditor.cs	269	translate	P1	Remove##setting		移除	wrapped at use: UIMisc.Button
+397a0b83bd	BossMod/Autorotation/UIPresetEditor.cs	269	translate	P1	Select any strategy to remove		請選擇要移除的策略	wrapped at use: UIMisc.Button
+726c3a0208	BossMod/Autorotation/UIPresetEditor.cs	269	translate	P1	Hold shift	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	按住 Shift	wrapped at use: UIMisc.Button
+4e933a014d	BossMod/Autorotation/UIPresetEditor.cs	280	preserve	-	add_setting			
+a6fa134f15	BossMod/Autorotation/UIPresetEditor.cs	301	translate	P1	Select module to preview resulting strategies with different modifiers		選擇模組以預覽不同修飾鍵下的最終策略	
+71aa32a547	BossMod/Autorotation/UIPresetEditor.cs	302	translate	P1	Select strategy to edit its preferences		選擇策略以編輯其偏好設定	
+601a4f003d	BossMod/Autorotation/UIPresetEditor.cs	316	translate	P1	Current modifiers: {0}		目前的修飾鍵：{0}	
+1795cdffee	BossMod/Autorotation/UIPresetEditor.cs	322	preserve	-	{0} = {1}			
+1aaba7ccce	BossMod/Autorotation/UIPresetEditor.cs	332	translate	P1	Setting: {0}		設定：{0}	
+1ee8534e8b	BossMod/Autorotation/UIPresetEditor.cs	333	translate	P1	Shift		Shift	wrapped at use: UIPresetEditor.DrawModifier
+09bb51ae0f	BossMod/Autorotation/UIPresetEditor.cs	334	translate	P1	Ctrl		Ctrl	wrapped at use: UIPresetEditor.DrawModifier
+98d7e04371	BossMod/Autorotation/UIPresetEditor.cs	335	translate	P1	Alt		Alt	wrapped at use: UIPresetEditor.DrawModifier
 1607f43b47	BossMod/Autorotation/UIRotationModule.cs	13	preserve	-	L{0}-{1} {2}			
 f041ab81ac	BossMod/Autorotation/UIRotationModule.cs	13	preserve	-	 			
 2ca8ab32f4	BossMod/Autorotation/UIRotationModule.cs	14	translate	P1	Author/contributors: {0}		作者／貢獻者：{0}	
@@ -2759,7 +2760,7 @@ d9fc0a7ee0	BossMod/Autorotation/Utility/ClassASTUtility.cs	48	translate	P1	Sect	
 1e8b1d3b51	BossMod/Autorotation/Utility/ClassASTUtility.cs	49	internal-id	-	Exaltation			strategy internal name, shown only by its display name
 bef948c0c5	BossMod/Autorotation/Utility/ClassASTUtility.cs	49	translate	P1	Exalt		Exalt	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 1badd2ba6a	BossMod/Autorotation/Utility/ClassASTUtility.cs	51	internal-id	-	Macrocosmos			strategy internal name, shown only by its display name
-069fa907c3	BossMod/Autorotation/Utility/ClassASTUtility.cs	51	translate	P1	Macro	macro=巨集#glossary	巨集	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+069fa907c3	BossMod/Autorotation/Utility/ClassASTUtility.cs	51	translate	P1	Macro	!macro=巨集#glossary	Macro	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 2ea5dafad9	BossMod/Autorotation/Utility/ClassASTUtility.cs	52	internal-id	-	None			strategy internal name, shown only by its display name
 c10ae21225	BossMod/Autorotation/Utility/ClassASTUtility.cs	52	translate	P1	Do not use automatically		不自動使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 494b39094a	BossMod/Autorotation/Utility/ClassASTUtility.cs	53	internal-id	-	Use			strategy internal name, shown only by its display name
@@ -2774,7 +2775,7 @@ d8decccdcc	BossMod/Autorotation/Utility/ClassBLMUtility.cs	12	translate	P1	Utili
 590e7822ab	BossMod/Autorotation/Utility/ClassBLMUtility.cs	12	preserve	-	Akechi			module author names
 c7738eeea5	BossMod/Autorotation/Utility/ClassBLMUtility.cs	15	translate	P1	Manaward		魔法護盾	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 5f0c718f51	BossMod/Autorotation/Utility/ClassBLMUtility.cs	15	preserve	-				
-3a9696c24c	BossMod/Autorotation/Utility/ClassBLMUtility.cs	17	translate	P1	Dash		衝刺	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+3a9696c24c	BossMod/Autorotation/Utility/ClassBLMUtility.cs	17	translate	P1	Dash		突進	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs; glossary: Dash=突進 (Sprint is 衝刺 in the same planner)
 3c95b13c08	BossMod/Autorotation/Utility/ClassBLMUtility.cs	17	preserve	-				
 1f91f74515	BossMod/Autorotation/Utility/ClassBLMUtility.cs	18	internal-id	-	None			strategy internal name, shown only by its display name
 b29c18a919	BossMod/Autorotation/Utility/ClassBLMUtility.cs	18	translate	P1	No use.		不使用。	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -2923,9 +2924,9 @@ c8a85be5b1	BossMod/Autorotation/Utility/ClassDRKUtility.cs	36	translate	P1	Do no
 0c007d7429	BossMod/Autorotation/Utility/ClassDRKUtility.cs	37	internal-id	-	Use			strategy internal name, shown only by its display name
 8b7a2575ea	BossMod/Autorotation/Utility/ClassDRKUtility.cs	37	translate	P1	Use Oblation		使用獻奉	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 3674217889	BossMod/Autorotation/Utility/ClassDRKUtility.cs	40	preserve	-	DarkMissionary			
-19199de44c	BossMod/Autorotation/Utility/ClassDRKUtility.cs	40	translate	P1	Mission		任務	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+19199de44c	BossMod/Autorotation/Utility/ClassDRKUtility.cs	40	translate	P1	Mission		Mission	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 fd93147ff9	BossMod/Autorotation/Utility/ClassDRKUtility.cs	42	internal-id	-	Shadowstride			strategy internal name, shown only by its display name
-efa293a760	BossMod/Autorotation/Utility/ClassDRKUtility.cs	42	translate	P1	Dash		衝刺	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+efa293a760	BossMod/Autorotation/Utility/ClassDRKUtility.cs	42	translate	P1	Dash		突進	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs; glossary: Dash=突進 (Sprint is 衝刺 in the same planner)
 ade36242b6	BossMod/Autorotation/Utility/ClassDRKUtility.cs	43	internal-id	-	None			strategy internal name, shown only by its display name
 5888ecb439	BossMod/Autorotation/Utility/ClassDRKUtility.cs	43	translate	P1	No use		不使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 8e444b7c30	BossMod/Autorotation/Utility/ClassDRKUtility.cs	44	preserve	-	GapClose			
@@ -2961,7 +2962,7 @@ c84aa26dd7	BossMod/Autorotation/Utility/ClassGNBUtility.cs	33	translate	P1	Use H
 397a17e924	BossMod/Autorotation/Utility/ClassGNBUtility.cs	34	preserve	-	HoC			
 46955633ff	BossMod/Autorotation/Utility/ClassGNBUtility.cs	34	translate	P1	Use Heart of Corundum	Heart of Corundum=剛玉之心#Action:25758:0	使用剛玉之心	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 60fa2bef25	BossMod/Autorotation/Utility/ClassGNBUtility.cs	37	internal-id	-	Trajectory			strategy internal name, shown only by its display name
-404e6ef55f	BossMod/Autorotation/Utility/ClassGNBUtility.cs	37	translate	P1	Dash		衝刺	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+404e6ef55f	BossMod/Autorotation/Utility/ClassGNBUtility.cs	37	translate	P1	Dash		突進	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs; glossary: Dash=突進 (Sprint is 衝刺 in the same planner)
 ddf4c94687	BossMod/Autorotation/Utility/ClassGNBUtility.cs	38	internal-id	-	None			strategy internal name, shown only by its display name
 66e83db4e6	BossMod/Autorotation/Utility/ClassGNBUtility.cs	38	translate	P1	No use		不使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 ea0af13742	BossMod/Autorotation/Utility/ClassGNBUtility.cs	39	preserve	-	GapClose			
@@ -2995,7 +2996,7 @@ f9fda816b2	BossMod/Autorotation/Utility/ClassMNKUtility.cs	12	translate	P1	Utili
 484116c4a3	BossMod/Autorotation/Utility/ClassMNKUtility.cs	16	preserve	-	RiddleOfEarth			
 5e9352f159	BossMod/Autorotation/Utility/ClassMNKUtility.cs	16	preserve	-	RoE			
 5206e68071	BossMod/Autorotation/Utility/ClassMNKUtility.cs	18	internal-id	-	Thunderclap			strategy internal name, shown only by its display name
-eea177577b	BossMod/Autorotation/Utility/ClassMNKUtility.cs	18	translate	P1	Dash		衝刺	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+eea177577b	BossMod/Autorotation/Utility/ClassMNKUtility.cs	18	translate	P1	Dash		突進	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs; glossary: Dash=突進 (Sprint is 衝刺 in the same planner)
 e5f218e272	BossMod/Autorotation/Utility/ClassMNKUtility.cs	19	internal-id	-	None			strategy internal name, shown only by its display name
 e030c4a95a	BossMod/Autorotation/Utility/ClassMNKUtility.cs	19	translate	P1	No use		不使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 72c797cead	BossMod/Autorotation/Utility/ClassMNKUtility.cs	20	preserve	-	GapClose			
@@ -3011,7 +3012,7 @@ a28de467cb	BossMod/Autorotation/Utility/ClassNINUtility.cs	12	translate	P1	Coold
 32c8fbe5ac	BossMod/Autorotation/Utility/ClassNINUtility.cs	15	translate	P1	Shade		Shade	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 740f30be77	BossMod/Autorotation/Utility/ClassNINUtility.cs	15	preserve	-				
 301cf85f7e	BossMod/Autorotation/Utility/ClassNINUtility.cs	17	internal-id	-	Shukuchi			strategy internal name, shown only by its display name
-4b0b5a352f	BossMod/Autorotation/Utility/ClassNINUtility.cs	17	translate	P1	Dash		衝刺	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
+4b0b5a352f	BossMod/Autorotation/Utility/ClassNINUtility.cs	17	translate	P1	Dash		突進	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs; glossary: Dash=突進 (Sprint is 衝刺 in the same planner)
 ff44e1e583	BossMod/Autorotation/Utility/ClassNINUtility.cs	18	internal-id	-	Automatic			strategy internal name, shown only by its display name
 a73d06264f	BossMod/Autorotation/Utility/ClassNINUtility.cs	18	translate	P1	No use.		不使用。	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 b3069e0e6b	BossMod/Autorotation/Utility/ClassNINUtility.cs	19	preserve	-	GapClose			
@@ -3306,7 +3307,7 @@ cab9a226d4	BossMod/Autorotation/Utility/ClassWARUtility.cs	36	translate	P1	SIO		
 73a8a9d5ea	BossMod/Autorotation/Utility/GenericUtility.cs	17	internal-id	-	None			strategy internal name, shown only by its display name
 eb644b180a	BossMod/Autorotation/Utility/GenericUtility.cs	17	translate	P1	Do not use automatically		不自動使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 ef4afe8586	BossMod/Autorotation/Utility/GenericUtility.cs	18	internal-id	-	Use			strategy internal name, shown only by its display name
-e8136e4740	BossMod/Autorotation/Utility/GenericUtility.cs	18	translate	P1	Use {0}		使用{0}	
+e8136e4740	BossMod/Autorotation/Utility/GenericUtility.cs	18	translate	P1	Use {0}		使用{0}	wrapped at use: Loc.FDeferred keeps the English; Loc.T/Loc.Label translate it where drawn (UIStrategyValue.cs, UIPresetEditor.cs, UIRotationModule.cs)
 5ed1232024	BossMod/Autorotation/Utility/GenericUtility.cs	25	translate	P1	LB		LB	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
 bb87327023	BossMod/Autorotation/Utility/GenericUtility.cs	26	internal-id	-	None			strategy internal name, shown only by its display name
 94ed5ee5e9	BossMod/Autorotation/Utility/GenericUtility.cs	26	translate	P1	Do not use automatically		不自動使用	wrapped at use: Loc.T(UIName/DisplayName/Description) in BossMod/Autorotation/UIPresetEditor.cs, UIStrategyValue.cs, UIRotationModule.cs
@@ -4118,12 +4119,12 @@ f07cca6f7a	BossMod/Config/ConfigUI.cs	419	internal-id	-
 f5ac2ea93b	BossMod/Config/ConfigUI.cs	426	internal-id	-				
 69c4332a05	BossMod/Config/ConfigUI.cs	434	preserve	-	 ({0})			
 29e29190bd	BossMod/Config/ModuleViewer.cs	36	preserve	-				
-75e445a283	BossMod/Config/ModuleViewer.cs	44	translate	P1	Global		全域	
-49ebe0e8d0	BossMod/Config/ModuleViewer.cs	47	translate	P1	Uncategorized		未分類	
-19c3bef028	BossMod/Config/ModuleViewer.cs	48	translate	P1	Extreme		極神	
-bcd36471f4	BossMod/Config/ModuleViewer.cs	49	translate	P1	Savage		零式	
-e8aa09dcd8	BossMod/Config/ModuleViewer.cs	50	translate	P1	Unreal		幻巧	
-f3b3959cdb	BossMod/Config/ModuleViewer.cs	51	translate	P1	Alliance	Alliance=團隊#Addon:648:0	團隊	
+75e445a283	BossMod/Config/ModuleViewer.cs	44	translate	P1	Global		全域	wrapped at use: Loc.T(expansion.name/category.name) in BossMod/Config/ModuleViewer.cs filters
+49ebe0e8d0	BossMod/Config/ModuleViewer.cs	47	translate	P1	Uncategorized		未分類	wrapped at use: Loc.T(expansion.name/category.name) in BossMod/Config/ModuleViewer.cs filters
+19c3bef028	BossMod/Config/ModuleViewer.cs	48	translate	P1	Extreme		極神	wrapped at use: Loc.T(expansion.name/category.name) in BossMod/Config/ModuleViewer.cs filters
+bcd36471f4	BossMod/Config/ModuleViewer.cs	49	translate	P1	Savage		零式	wrapped at use: Loc.T(expansion.name/category.name) in BossMod/Config/ModuleViewer.cs filters
+e8aa09dcd8	BossMod/Config/ModuleViewer.cs	50	translate	P1	Unreal		幻巧	wrapped at use: Loc.T(expansion.name/category.name) in BossMod/Config/ModuleViewer.cs filters
+f3b3959cdb	BossMod/Config/ModuleViewer.cs	51	translate	P1	Alliance	Alliance=團隊#Addon:648:0	團隊	wrapped at use: Loc.T(expansion.name/category.name) in BossMod/Config/ModuleViewer.cs filters
 3b3c336432	BossMod/Config/ModuleViewer.cs	109	log	-	[ModuleViewer] Group properties mismatch between {0} and {1}			
 c39fcb6817	BossMod/Config/ModuleViewer.cs	119	log	-	[ModuleViewer] Same sort order between groups {0} and {1}			
 2bc5111e08	BossMod/Config/ModuleViewer.cs	126	log	-	[ModuleViewer] Same sort order between modules {0} and {1}			

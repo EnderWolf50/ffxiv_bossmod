@@ -1007,10 +1007,10 @@ static class ModuleExtensions
     {
         var action = ActionID.MakeSpell(aid);
         return res.Define(track).As<GCDStrategy>(internalName, displayName: displayName, uiPriority: uiPriority)
-            .AddOption(GCDStrategy.Automatic, "Auto", Loc.F("Automatically use {0} when optimal", action.Name()), cooldown, effectDuration, supportedTargets, minLevel, maxLevel)
-            .AddOption(GCDStrategy.RaidBuffsOnly, "With Buffs", Loc.F("Use {0} when raid buffs are active", action.Name()), cooldown, effectDuration, supportedTargets, minLevel, maxLevel)
-            .AddOption(GCDStrategy.Force, "Force", Loc.F("Force use {0} ASAP", action.Name()), cooldown, effectDuration, supportedTargets, minLevel, maxLevel)
-            .AddOption(GCDStrategy.Delay, "Delay", Loc.F("Do NOT use {0}", action.Name()), 0, 0, ActionTargets.None, minLevel, maxLevel)
+            .AddOption(GCDStrategy.Automatic, "Auto", Loc.FDeferred("Automatically use {0} when optimal", action.Name()), cooldown, effectDuration, supportedTargets, minLevel, maxLevel)
+            .AddOption(GCDStrategy.RaidBuffsOnly, "With Buffs", Loc.FDeferred("Use {0} when raid buffs are active", action.Name()), cooldown, effectDuration, supportedTargets, minLevel, maxLevel)
+            .AddOption(GCDStrategy.Force, "Force", Loc.FDeferred("Force use {0} ASAP", action.Name()), cooldown, effectDuration, supportedTargets, minLevel, maxLevel)
+            .AddOption(GCDStrategy.Delay, "Delay", Loc.FDeferred("Do NOT use {0}", action.Name()), 0, 0, ActionTargets.None, minLevel, maxLevel)
             .AddAssociatedActions(aid);
     }
 
@@ -1030,13 +1030,13 @@ static class ModuleExtensions
     {
         var action = ActionID.MakeSpell(aid);
         return res.Define(track).As<OGCDStrategy>(internalName, displayName: displayName, uiPriority: uiPriority)
-            .AddOption(OGCDStrategy.Automatic, "Auto", Loc.F("Automatically use {0} when optimal", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
-            .AddOption(OGCDStrategy.RaidBuffsOnly, "With Buffs", Loc.F("Use {0} when raid buffs are active", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
-            .AddOption(OGCDStrategy.Force, "Force", Loc.F("Force use {0} ASAP", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
-            .AddOption(OGCDStrategy.AnyWeave, "AnyWeave", Loc.F("Force use {0} in next possible weave slot", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
-            .AddOption(OGCDStrategy.EarlyWeave, "EarlyWeave", Loc.F("Force use {0} in next possible early-weave slot", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
-            .AddOption(OGCDStrategy.LateWeave, "LateWeave", Loc.F("Force use {0} in next possible late-weave slot", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
-            .AddOption(OGCDStrategy.Delay, "Delay", Loc.F("Do NOT use {0}", action.Name()), 0, 0, ActionTargets.None, minLevel: minLevel, maxLevel)
+            .AddOption(OGCDStrategy.Automatic, "Auto", Loc.FDeferred("Automatically use {0} when optimal", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
+            .AddOption(OGCDStrategy.RaidBuffsOnly, "With Buffs", Loc.FDeferred("Use {0} when raid buffs are active", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
+            .AddOption(OGCDStrategy.Force, "Force", Loc.FDeferred("Force use {0} ASAP", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
+            .AddOption(OGCDStrategy.AnyWeave, "AnyWeave", Loc.FDeferred("Force use {0} in next possible weave slot", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
+            .AddOption(OGCDStrategy.EarlyWeave, "EarlyWeave", Loc.FDeferred("Force use {0} in next possible early-weave slot", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
+            .AddOption(OGCDStrategy.LateWeave, "LateWeave", Loc.FDeferred("Force use {0} in next possible late-weave slot", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
+            .AddOption(OGCDStrategy.Delay, "Delay", Loc.FDeferred("Do NOT use {0}", action.Name()), 0, 0, ActionTargets.None, minLevel: minLevel, maxLevel)
             .AddAssociatedActions(aid);
     }
 
@@ -1046,9 +1046,9 @@ static class ModuleExtensions
     {
         var action = ActionID.MakeSpell(aid);
         return res.Define(track).As<AllowOrForbid>(internalName, displayName: displayName, uiPriority: uiPriority)
-            .AddOption(AllowOrForbid.Allow, "Allow", Loc.F("Allow use of {0} when available", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
-            .AddOption(AllowOrForbid.Force, "Force", Loc.F("Force use {0} ASAP", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
-            .AddOption(AllowOrForbid.Forbid, "Forbid", Loc.F("Forbid use of {0} entirely", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
+            .AddOption(AllowOrForbid.Allow, "Allow", Loc.FDeferred("Allow use of {0} when available", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
+            .AddOption(AllowOrForbid.Force, "Force", Loc.FDeferred("Force use {0} ASAP", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
+            .AddOption(AllowOrForbid.Forbid, "Forbid", Loc.FDeferred("Forbid use of {0} entirely", action.Name()), cooldown, effectDuration, supportedTargets, minLevel: minLevel, maxLevel)
             .AddAssociatedActions(aid);
     }
     #endregion

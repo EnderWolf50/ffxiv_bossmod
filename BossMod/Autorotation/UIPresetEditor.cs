@@ -8,6 +8,8 @@ public sealed class UIPresetEditor
     private class ModuleCategory
     {
         public ModuleCategory? Parent;
+        public string Category = ""; // English category this level was first built from, translated where drawn
+        public int Depth;
         public SortedDictionary<string, ModuleCategory> Subcategories = [];
         public List<(Type type, RotationModuleDefinition def, Func<RotationModuleManager, Actor, RotationModule> builder)> Leafs = [];
     }
@@ -177,7 +179,7 @@ public sealed class UIPresetEditor
     {
         foreach (var sub in cat.Subcategories)
         {
-            if (ImGui.BeginMenu(sub.Key))
+            if (ImGui.BeginMenu(CategoryLabel(sub.Key, sub.Value)))
             {
                 DrawModuleAddPopup(sub.Value, ref actions);
                 ImGui.EndMenu();
@@ -196,9 +198,15 @@ public sealed class UIPresetEditor
         }
     }
 
+    private static string CategoryLabel(string key, ModuleCategory cat)
+    {
+        var parts = Loc.T(cat.Category).Split('|', StringSplitOptions.RemoveEmptyEntries);
+        return cat.Depth < parts.Length ? Loc.WithId(parts[cat.Depth], key) : key;
+    }
+
     private bool DrawModule(Type type, RotationModuleDefinition definition, bool selected = false)
     {
-        var res = ImGui.Selectable(Loc.T(definition.DisplayName), selected); // note: this assumes display names are unique
+        var res = ImGui.Selectable(Loc.Label(definition.DisplayName), selected); // note: this assumes display names are unique
         if (ImGui.IsItemHovered())
         {
             using var tooltip = ImRaii.Tooltip();
@@ -276,7 +284,7 @@ public sealed class UIPresetEditor
         foreach (var i in _orderedTrackList)
         {
             var cfg = def.Configs[i];
-            if (ImGui.Selectable(Loc.T(cfg.UIName)))
+            if (ImGui.Selectable(Loc.Label(cfg.UIName)))
             {
                 _selectedSettingIndex = ms.SerializedSettings.Count;
                 ms.SerializedSettings.Add(new(Preset.Modifier.None, i, new() { Option = cfg.Options.Count > 1 ? 1 : 0 }));
@@ -381,10 +389,12 @@ public sealed class UIPresetEditor
     private void AddAvailableModule(Type type, RotationModuleDefinition def, Func<RotationModuleManager, Actor, RotationModule> builder, ModuleCategory root)
     {
         var cat = root;
-        foreach (var part in Loc.T(def.Category).Split('|', StringSplitOptions.RemoveEmptyEntries))
+        var depth = 0;
+        foreach (var part in def.Category.Split('|', StringSplitOptions.RemoveEmptyEntries))
         {
             if (!cat.Subcategories.TryGetValue(part, out var sub))
-                sub = cat.Subcategories[part] = new() { Parent = cat };
+                sub = cat.Subcategories[part] = new() { Parent = cat, Category = def.Category, Depth = depth };
+            ++depth;
             cat = sub;
         }
         cat.Leafs.Add((type, def, builder));
