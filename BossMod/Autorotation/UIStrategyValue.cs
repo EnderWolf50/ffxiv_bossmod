@@ -18,7 +18,7 @@ public static class UIStrategyValue
     {
         var opt = cfg.Options[value.Option];
         return [
-            Loc.F("Option: {0}", opt.UIName),
+            Loc.F("Option: {0}", Loc.T(opt.UIName)),
             Loc.F("Comment: {0}", value.Comment),
             Loc.F("Priority: {0}", float.IsNaN(value.PriorityOverride) ? Loc.F("default ({0:f})", opt.DefaultPriority) : value.PriorityOverride.ToString("f")),
             Loc.F("Target: {0}", PreviewTarget(ref value, moduleInfo))
@@ -31,14 +31,38 @@ public static class UIStrategyValue
         {
             StrategyTarget.PartyByAssignment => ((PartyRolesConfig.Assignment)value.TargetParam).ToString(),
             StrategyTarget.PartyWithLowestHP => PreviewParam((StrategyPartyFiltering)value.TargetParam),
-            StrategyTarget.EnemyWithHighestPriority => $"{(StrategyEnemySelection)value.TargetParam}",
+            StrategyTarget.EnemyWithHighestPriority => EnemySelectionName((StrategyEnemySelection)value.TargetParam),
             StrategyTarget.EnemyByOID => $"{(moduleInfo?.ObjectIDType != null ? Enum.ToObject(moduleInfo.ObjectIDType, (uint)value.TargetParam).ToString() : "???")} (0x{value.TargetParam:X})",
             StrategyTarget.PointWaymark => $"{(Waymark)value.TargetParam}",
             _ => ""
         };
         var offsetDetails = value.Target == StrategyTarget.PointAbsolute ? $" {value.Offset1}x{value.Offset2}" : value.Offset1 != 0 ? $" + R{value.Offset1}, dir={value.Offset2}" : "";
-        return (targetDetails.Length > 0 ? $"{value.Target} ({targetDetails})" : $"{value.Target}") + offsetDetails;
+        return (targetDetails.Length > 0 ? $"{TargetName(value.Target)} ({targetDetails})" : TargetName(value.Target)) + offsetDetails;
     }
+
+    public static string TargetName(StrategyTarget target) => target switch
+    {
+        StrategyTarget.Automatic => Loc.T("Automatic"),
+        StrategyTarget.Self => Loc.T("Self"),
+        StrategyTarget.PartyByAssignment => Loc.T("PartyByAssignment"),
+        StrategyTarget.PartyWithLowestHP => Loc.T("PartyWithLowestHP"),
+        StrategyTarget.EnemyWithHighestPriority => Loc.T("EnemyWithHighestPriority"),
+        StrategyTarget.EnemyByOID => Loc.T("EnemyByOID"),
+        StrategyTarget.PointAbsolute => Loc.T("PointAbsolute"),
+        StrategyTarget.PointCenter => Loc.T("PointCenter"),
+        StrategyTarget.PointWaymark => Loc.T("PointWaymark"),
+        _ => target.ToString()
+    };
+
+    public static string EnemySelectionName(StrategyEnemySelection selection) => selection switch
+    {
+        StrategyEnemySelection.Closest => Loc.T("Closest"),
+        StrategyEnemySelection.LowestCurHP => Loc.T("LowestCurHP"),
+        StrategyEnemySelection.HighestCurHP => Loc.T("HighestCurHP"),
+        StrategyEnemySelection.LowestMaxHP => Loc.T("LowestMaxHP"),
+        StrategyEnemySelection.HighestMaxHP => Loc.T("HighestMaxHP"),
+        _ => selection.ToString()
+    };
 
     public static bool DrawEditor(ref StrategyValue value, StrategyConfig cfg, BossModuleRegistry.Info? moduleInfo, int? level)
     {
@@ -53,7 +77,7 @@ public static class UIStrategyValue
     public static bool DrawEditorOption(ref StrategyValue value, StrategyConfig cfg, int? level, string label = "Option")
     {
         var modified = false;
-        using (var combo = ImRaii.Combo(Loc.T(label), cfg.Options[value.Option].UIName))
+        using (var combo = ImRaii.Combo(Loc.T(label), Loc.T(cfg.Options[value.Option].UIName)))
         {
             if (combo)
             {
@@ -63,7 +87,7 @@ public static class UIStrategyValue
                     if (level < opt.MinLevel || level > opt.MaxLevel)
                         continue; // filter out options outside our level
 
-                    if (ImGui.Selectable(cfg.Options[i].UIName, i == value.Option))
+                    if (ImGui.Selectable(Loc.T(cfg.Options[i].UIName), i == value.Option))
                     {
                         modified = true;
                         value.Option = i;
@@ -139,13 +163,13 @@ public static class UIStrategyValue
     public static bool DrawEditorTarget(ref StrategyValue value, ActionTargets supportedTargets, BossModuleRegistry.Info? moduleInfo)
     {
         var modified = false;
-        using (var combo = ImRaii.Combo(Loc.T("Target"), value.Target.ToString()))
+        using (var combo = ImRaii.Combo(Loc.T("Target"), TargetName(value.Target)))
         {
             if (combo)
             {
                 for (var i = StrategyTarget.Automatic; i < StrategyTarget.Count; ++i)
                 {
-                    if (AllowTarget(i, supportedTargets, moduleInfo) && ImGui.Selectable(i.ToString(), i == value.Target))
+                    if (AllowTarget(i, supportedTargets, moduleInfo) && ImGui.Selectable(TargetName(i), i == value.Target))
                     {
                         value.Target = i;
                         value.TargetParam = 0;
@@ -171,7 +195,7 @@ public static class UIStrategyValue
                 modified |= DrawEditorTargetParamFlags(ref value.TargetParam, StrategyPartyFiltering.ExcludeNoPredictedDamage, Loc.T("Only if more damage is expected"), false);
                 break;
             case StrategyTarget.EnemyWithHighestPriority:
-                modified |= DrawEditorTargetParamCombo<StrategyEnemySelection>(ref value.TargetParam, Loc.T("Criterion"));
+                modified |= DrawEditorTargetParamCombo<StrategyEnemySelection>(ref value.TargetParam, Loc.T("Criterion"), EnemySelectionName);
                 break;
             case StrategyTarget.EnemyByOID:
                 if (moduleInfo?.ObjectIDType != null)
@@ -226,19 +250,19 @@ public static class UIStrategyValue
 
     private static string PreviewParam(StrategyPartyFiltering pf)
     {
-        string excludeIfSet(StrategyPartyFiltering flag, string value) => pf.HasFlag(flag) ? $", exclude {value}" : "";
-        return $"{(pf.HasFlag(StrategyPartyFiltering.IncludeSelf) ? "include" : "exclude")} self"
-            + excludeIfSet(StrategyPartyFiltering.ExcludeTanks, "tanks")
-            + excludeIfSet(StrategyPartyFiltering.ExcludeHealers, "healers")
-            + excludeIfSet(StrategyPartyFiltering.ExcludeMelee, "melee")
-            + excludeIfSet(StrategyPartyFiltering.ExcludeRanged, "ranged")
-            + excludeIfSet(StrategyPartyFiltering.ExcludeNoPredictedDamage, "players not expecting damage");
+        string excludeIfSet(StrategyPartyFiltering flag, string value) => pf.HasFlag(flag) ? Loc.F(", exclude {0}", value) : "";
+        return Loc.F("{0} self", pf.HasFlag(StrategyPartyFiltering.IncludeSelf) ? Loc.T("include") : Loc.T("exclude"))
+            + excludeIfSet(StrategyPartyFiltering.ExcludeTanks, Loc.T("tanks"))
+            + excludeIfSet(StrategyPartyFiltering.ExcludeHealers, Loc.T("healers"))
+            + excludeIfSet(StrategyPartyFiltering.ExcludeMelee, Loc.T("melee"))
+            + excludeIfSet(StrategyPartyFiltering.ExcludeRanged, Loc.T("ranged"))
+            + excludeIfSet(StrategyPartyFiltering.ExcludeNoPredictedDamage, Loc.T("players not expecting damage"));
     }
 
-    private static bool DrawEditorTargetParamCombo<E>(ref int current, string text) where E : Enum
+    private static bool DrawEditorTargetParamCombo<E>(ref int current, string text, Func<E, string>? print = null) where E : Enum
     {
         var value = (E)(object)current;
-        if (!UICombo.Enum(text, ref value))
+        if (!UICombo.Enum(text, ref value, print))
             return false;
         current = (int)(object)value;
         return true;

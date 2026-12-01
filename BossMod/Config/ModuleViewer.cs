@@ -41,8 +41,16 @@ public sealed class ModuleViewer : IDisposable
         _ws = ws;
 
         uint defaultIcon = 61762;
-        _expansions = [.. Enum.GetNames<BossModuleInfo.Expansion>().Take((int)BossModuleInfo.Expansion.Count).Select(n => (n, defaultIcon))];
-        _categories = [.. Enum.GetNames<BossModuleInfo.Category>().Take((int)BossModuleInfo.Category.Count).Select(n => (n, defaultIcon))];
+        _expansions = [.. Enum.GetNames<BossModuleInfo.Expansion>().Take((int)BossModuleInfo.Expansion.Count).Select(n => (n == nameof(BossModuleInfo.Expansion.Global) ? Loc.T("Global") : n, defaultIcon))];
+        _categories = [.. Enum.GetNames<BossModuleInfo.Category>().Take((int)BossModuleInfo.Category.Count).Select(n => (n switch
+        {
+            nameof(BossModuleInfo.Category.Uncategorized) => Loc.T("Uncategorized"),
+            nameof(BossModuleInfo.Category.Extreme) => Loc.T("Extreme"),
+            nameof(BossModuleInfo.Category.Savage) => Loc.T("Savage"),
+            nameof(BossModuleInfo.Category.Unreal) => Loc.T("Unreal"),
+            nameof(BossModuleInfo.Category.Alliance) => Loc.T("Alliance"),
+            _ => n
+        }, defaultIcon))];
 
         var exVersion = Service.LuminaSheet<ExVersion>()!;
         Customize(BossModuleInfo.Expansion.RealmReborn, 61875, exVersion.GetRow(0).Name);

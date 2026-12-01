@@ -198,7 +198,7 @@ public sealed class UIPresetEditor
 
     private bool DrawModule(Type type, RotationModuleDefinition definition, bool selected = false)
     {
-        var res = ImGui.Selectable(definition.DisplayName, selected); // note: this assumes display names are unique
+        var res = ImGui.Selectable(Loc.T(definition.DisplayName), selected); // note: this assumes display names are unique
         if (ImGui.IsItemHovered())
         {
             using var tooltip = ImRaii.Tooltip();
@@ -232,7 +232,7 @@ public sealed class UIPresetEditor
                 {
                     ref var m = ref ms.SerializedSettings.Ref(i);
                     var cfg = ms.Definition.Configs[m.Track];
-                    if (ImGui.Selectable($"[{i + 1}] {cfg.UIName} [{m.Mod}] = {cfg.Options[m.Value.Option].UIName}###setting{_settingGuids[i]}", i == _selectedSettingIndex))
+                    if (ImGui.Selectable($"[{i + 1}] {Loc.T(cfg.UIName)} [{m.Mod}] = {Loc.T(cfg.Options[m.Value.Option].UIName)}###setting{_settingGuids[i]}", i == _selectedSettingIndex))
                     {
                         _selectedSettingIndex = i;
                     }
@@ -276,7 +276,7 @@ public sealed class UIPresetEditor
         foreach (var i in _orderedTrackList)
         {
             var cfg = def.Configs[i];
-            if (ImGui.Selectable(cfg.UIName))
+            if (ImGui.Selectable(Loc.T(cfg.UIName)))
             {
                 _selectedSettingIndex = ms.SerializedSettings.Count;
                 ms.SerializedSettings.Add(new(Preset.Modifier.None, i, new() { Option = cfg.Options.Count > 1 ? 1 : 0 }));
@@ -311,7 +311,7 @@ public sealed class UIPresetEditor
         foreach (var i in _orderedTrackList)
         {
             ref var val = ref values.Values[i];
-            ImGui.TextUnformatted($"{ms.Definition.Configs[i].UIName} = {ms.Definition.Configs[i].Options[val.Option].UIName}");
+            ImGui.TextUnformatted($"{Loc.T(ms.Definition.Configs[i].UIName)} = {Loc.T(ms.Definition.Configs[i].Options[val.Option].UIName)}");
         }
     }
 
@@ -321,7 +321,7 @@ public sealed class UIPresetEditor
         var ms = Preset.Modules[_selectedModuleIndex];
         ref var s = ref ms.SerializedSettings.Ref(_selectedSettingIndex);
         var cfg = ms.Definition.Configs[s.Track];
-        ImGui.TextUnformatted(Loc.F("Setting: {0}", cfg.UIName));
+        ImGui.TextUnformatted(Loc.F("Setting: {0}", Loc.T(cfg.UIName)));
         Modified |= DrawModifier(ref s.Mod, Preset.Modifier.Shift, "Shift");
         Modified |= DrawModifier(ref s.Mod, Preset.Modifier.Ctrl, "Ctrl");
         Modified |= DrawModifier(ref s.Mod, Preset.Modifier.Alt, "Alt");
@@ -381,7 +381,7 @@ public sealed class UIPresetEditor
     private void AddAvailableModule(Type type, RotationModuleDefinition def, Func<RotationModuleManager, Actor, RotationModule> builder, ModuleCategory root)
     {
         var cat = root;
-        foreach (var part in def.Category.Split('|', StringSplitOptions.RemoveEmptyEntries))
+        foreach (var part in Loc.T(def.Category).Split('|', StringSplitOptions.RemoveEmptyEntries))
         {
             if (!cat.Subcategories.TryGetValue(part, out var sub))
                 sub = cat.Subcategories[part] = new() { Parent = cat };
